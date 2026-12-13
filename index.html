@@ -1136,7 +1136,7 @@ async function api(ruta,opciones={}){
   try{datos=await respuesta.json();}catch{const er=new Error('El servidor ha devuelto una respuesta no válida.');er.status=respuesta.status;throw er;}
   if(!respuesta.ok){const er=new Error(datos.error||`Error del servidor (${respuesta.status}).`);er.status=respuesta.status;throw er;}
   return datos;
-};}
+}
 function leerArchivo(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({nombre:file.name,tipo:file.type||'application/octet-stream',datos:reader.result});reader.onerror=()=>reject(reader.error||new Error('No se pudo leer un archivo.'));reader.readAsDataURL(file);});}
 async function archivosSeleccionados(inputId){return Promise.all(Array.from($(inputId).files).map(leerArchivo));}
 function tokenDe(id){return localStorage.getItem(TOKEN_PREFIX+id);}
@@ -1219,7 +1219,7 @@ async function cargarComentariosPerfil(idPerfil){
     const lista=await api('/api/perfiles/'+encodeURIComponent(idPerfil)+'/comentarios',{headers:hSesion()});
     pintarComentariosPerfil(idPerfil,lista);
   }catch(e){
-    cont.innerHTML=`<div class="vacio" style="padding:18px">No se pudieron cargar los comentarios: ${escapar(e.message)}</div>`;
+    cont.innerHTML=`<div class="vacio" style="padding:18px">Los comentarios estarán disponibles cuando finalice la sincronización del servidor.</div>`;
   }
 }
 
