@@ -1105,7 +1105,38 @@ function escapar(valor=''){return String(valor).replace(/[&<>"']/g,c=>({'&':'&am
 function valor(id){return $(id).value.trim();}
 function urlArchivo(archivo){if(!archivo)return '';if(archivo.datos)return archivo.datos;if(archivo.url){try{return new URL(archivo.url,API_URL).href;}catch{return '';}}return '';}
 function urlSegura(enlace){try{const u=new URL(enlace);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}}
-async function api(ruta,opciones={}){const respuesta=await fetch(API_URL+ruta,{...opciones,headers:{...(opciones.headers||{}),...(opciones.body?{'Content-Type':'application/json'}:{})}});let datos;try{datos=await respuesta.json();}catch{const er=new Error('El servidor ha devuelto una respuesta no válida.');er.status=respuesta.status;throw er;}if(!respuesta.ok){const er=new Error(datos.error||`Error del servidor (${respuesta.status}).`);er.status=respuesta.status;throw er;}return datos;}
+async function api(ruta,opciones={}){
+  const metodo=(opciones.method||'GET').toUpperCase();
+  const mapasGitHub={
+    '/api/noticias':'./datos/noticias.json',
+    '/api/actividades':'./datos/actividades.json',
+    '/api/cartelera':'./datos/cartelera.json',
+    '/api/galeria':'./datos/galeria.json',
+    '/api/perfiles':'./datos/perfiles.json'
+  };
+  if(metodo==='GET' && mapasGitHub[ruta]){
+    try{
+      const rGh=await fetch(mapasGitHub[ruta]+'?t='+Math.floor(Date.now()/60000));
+      if(rGh.ok) return await rGh.json();
+    }catch{}
+  }
+  const matchPerfil=metodo==='GET' && ruta.match(/^\/api\/perfiles\/(\d+)$/);
+  if(matchPerfil){
+    try{
+      const rGh=await fetch('./datos/perfiles.json?t='+Math.floor(Date.now()/60000));
+      if(rGh.ok){
+        const lista=await rGh.json();
+        const encontrado=lista.find(p=>String(p.id)===String(matchPerfil[1]));
+        if(encontrado) return encontrado;
+      }
+    }catch{}
+  }
+  const respuesta=await fetch(API_URL+ruta,{...opciones,headers:{...(opciones.headers||{}),...(opciones.body?{'Content-Type':'application/json'}:{})}});
+  let datos;
+  try{datos=await respuesta.json();}catch{const er=new Error('El servidor ha devuelto una respuesta no válida.');er.status=respuesta.status;throw er;}
+  if(!respuesta.ok){const er=new Error(datos.error||`Error del servidor (${respuesta.status}).`);er.status=respuesta.status;throw er;}
+  return datos;
+};}
 function leerArchivo(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({nombre:file.name,tipo:file.type||'application/octet-stream',datos:reader.result});reader.onerror=()=>reject(reader.error||new Error('No se pudo leer un archivo.'));reader.readAsDataURL(file);});}
 async function archivosSeleccionados(inputId){return Promise.all(Array.from($(inputId).files).map(leerArchivo));}
 function tokenDe(id){return localStorage.getItem(TOKEN_PREFIX+id);}

@@ -9,7 +9,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api-miscelaneas.tuvecinoyamigo.workers.dev" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap">
 
 <style>
@@ -48,7 +47,6 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .misc-badge.dorado{background:#65502f;color:#f3e5ab}
 .misc-card h2{font-family:Cinzel,serif;color:var(--dorado);font-size:21px;margin-bottom:18px;border-bottom:1px solid #332a1e;padding-bottom:12px}
 
-/* Santoral y extras diarios */
 .santoral-lista{list-style:none;display:flex;flex-direction:column;gap:12px}
 .santoral-item{background:#100e0c;border:1px solid #2e261c;padding:12px 14px}
 .santoral-item.hoy{border-left:4px solid var(--dorado);background:#17130e}
@@ -62,7 +60,6 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .diario-etiqueta{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--dorado);font-weight:700;margin-bottom:6px}
 .diario-texto{font-size:13px;color:#e8e1d5;line-height:1.6}
 
-/* Cuponazo */
 .cupon-caja{background:linear-gradient(145deg,#131814,#0d0c0a);border:1px solid #2d5a36;padding:24px 18px;text-align:center;margin-bottom:16px}
 .cupon-etiqueta{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#9fc9a7;margin-bottom:10px}
 .cupon-numero{font-family:Cinzel,serif;font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:6px;color:#fff;text-shadow:0 0 15px rgba(197,164,94,.35);margin-bottom:12px}
@@ -70,7 +67,6 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .cupon-reintegros{margin-top:10px;font-size:12px;color:#c8decb;letter-spacing:0.8px}
 .cupon-nota{font-size:13px;color:#aaa;line-height:1.6;text-align:center;margin-top:auto}
 
-/* Fútbol Sevilla y Betis */
 .partidos-lista{display:flex;flex-direction:column;gap:14px}
 .partido-item{background:#100e0c;border:1px solid #2e261c;padding:14px;border-left:4px solid #493b26}
 .partido-item.sevilla{border-left-color:#b71c1c}
@@ -79,7 +75,6 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .partido-equipos{font-family:Cinzel,serif;font-size:15px;color:var(--dorado);font-weight:700;margin-bottom:6px}
 .partido-fecha{font-size:13px;color:#ccc}
 
-/* RETO SEMANAL DE LA TABERNA */
 .reto-caja{background:#100e0c;border:1px solid #3d3122;padding:20px;margin-bottom:16px;position:relative}
 .reto-rango{display:inline-block;font-size:11px;color:#f3e5ab;background:#3a2d1c;padding:5px 11px;border:1px solid var(--dorado);margin-bottom:14px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
 .reto-pregunta{font-size:15px;color:#e8e1d5;line-height:1.7;font-style:italic;margin-bottom:16px}
@@ -91,7 +86,6 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .btn-secundario:hover:not(:disabled){background:var(--dorado);color:#111}
 .btn-secundario:disabled{opacity:.75;cursor:default}
 
-/* TABLÓN DE SE BUSCA (CARTELES DE PERGAMINO) */
 .tablon-seccion{max-width:1280px;margin:48px auto 0;background:#16120e;border:2px solid #493b26;padding:34px;box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.75)}
 .tablon-cabecera{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-bottom:1px solid #393126;padding-bottom:18px;margin-bottom:26px}
 .tablon-cabecera h2{font-family:Cinzel,serif;color:var(--dorado);font-size:24px}
@@ -112,7 +106,6 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .cartel-desc{font-size:13px;line-height:1.55;color:#2f2215;margin-bottom:14px}
 .cartel-pie{border-top:1px dashed #8c7047;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#4a351f}
 
-/* FORMULARIO PARA CLAVAR CARTEL */
 .tablon-form-caja{background:#100e0c;border:1px solid #393126;padding:24px}
 .tablon-form-caja h3{font-family:Cinzel,serif;color:var(--dorado);font-size:18px;margin-bottom:16px}
 .tablon-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -130,7 +123,6 @@ footer strong{color:var(--dorado)}
 .legal-enlaces{display:flex;justify-content:center;gap:12px 22px;flex-wrap:wrap;margin:20px auto}
 .legal-enlaces a{color:var(--dorado);text-decoration:underline}
 
-/* BOTÓN DE MÚSICA MEDIEVAL DE TABERNA */
 #svj-tavern-widget{position:fixed;bottom:20px;left:20px;z-index:85;display:flex;align-items:center;gap:8px;background:#1c1510;border:1px solid var(--dorado);border-radius:50px;padding:6px 14px 6px 8px;box-shadow:0 4px 15px rgba(0,0,0,.65),inset 0 0 8px rgba(197,164,94,.15);font-family:Cinzel,serif;color:#f3e5ab;transition:all .3s ease}
 #svj-tavern-btn{background:radial-gradient(circle at 30% 30%,#d99b26,#8a5314);border:1px solid #f3e5ab;color:#1c1510;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:transform .2s ease,box-shadow .2s ease;flex-shrink:0}
 #svj-tavern-btn:hover{transform:scale(1.08);box-shadow:0 0 12px rgba(217,155,38,.7)}
@@ -142,94 +134,24 @@ footer strong{color:var(--dorado)}
 #svj-tavern-vol{width:55px;accent-color:#d99b26;cursor:pointer;margin-left:4px}
 #svj-yt-host{position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;left:-9999px;bottom:0;overflow:hidden}
 
-/* ============================================================
-   DECORACIÓN NAVIDEÑA AUTOMÁTICA (12 DICIEMBRE - 9 ENERO)
-   ============================================================ */
-body.navidad{
-  background-image:radial-gradient(circle at top,rgba(142,41,41,.16),transparent 65%)
-}
-body.navidad::before{
-  content:"";
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:5px;
-  background:repeating-linear-gradient(90deg,#9b1c1c 0px,#9b1c1c 22px,#166534 22px,#166534 44px,#c5a45e 44px,#c5a45e 56px);
-  z-index:95;
-  pointer-events:none;
-  box-shadow:0 2px 10px rgba(197,164,94,.45)
-}
-body.navidad header{
-  background:linear-gradient(180deg,#140b0b,#090909);
-  border-bottom:2px solid #c5a45e;
-  box-shadow:0 4px 20px rgba(142,41,41,.28)
-}
-body.navidad .logo::before{
-  content:"🎄 ";
-  font-size:0.9em
-}
-body.navidad main{
-  background:radial-gradient(ellipse at top,#2a1616 0%,#141c16 45%,#11100e 80%)
-}
-body.navidad .misc-card,
-body.navidad .tablon-seccion{
-  border-color:rgba(197,164,94,.45);
-  box-shadow:0 10px 28px rgba(142,41,41,.18)
-}
-body.navidad footer{
-  background:linear-gradient(180deg,#120b0b,#080808);
-  border-top:2px solid #c5a45e
-}
-body.navidad #svj-tavern-widget{
-  background:linear-gradient(135deg,#2b1313,#162419);
-  border-color:#c5a45e;
-  box-shadow:0 4px 18px rgba(142,41,41,.45),inset 0 0 8px rgba(197,164,94,.25)
-}
-.svj-luces-navidad{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:-9px;
-  display:flex;
-  justify-content:space-around;
-  pointer-events:none;
-  z-index:10;
-  overflow:hidden
-}
-.svj-luz{
-  width:9px;
-  height:13px;
-  border-radius:50% 50% 50% 50% / 35% 35% 65% 65%;
-  animation:svj-brillo-navidad 1.8s infinite alternate
-}
+body.navidad{background-image:radial-gradient(circle at top,rgba(142,41,41,.16),transparent 65%)}
+body.navidad::before{content:"";position:fixed;top:0;left:0;width:100%;height:5px;background:repeating-linear-gradient(90deg,#9b1c1c 0px,#9b1c1c 22px,#166534 22px,#166534 44px,#c5a45e 44px,#c5a45e 56px);z-index:95;pointer-events:none;box-shadow:0 2px 10px rgba(197,164,94,.45)}
+body.navidad header{background:linear-gradient(180deg,#140b0b,#090909);border-bottom:2px solid #c5a45e;box-shadow:0 4px 20px rgba(142,41,41,.28)}
+body.navidad .logo::before{content:"🎄 ";font-size:0.9em}
+body.navidad main{background:radial-gradient(ellipse at top,#2a1616 0%,#141c16 45%,#11100e 80%)}
+body.navidad .misc-card,body.navidad .tablon-seccion{border-color:rgba(197,164,94,.45);box-shadow:0 10px 28px rgba(142,41,41,.18)}
+body.navidad footer{background:linear-gradient(180deg,#120b0b,#080808);border-top:2px solid #c5a45e}
+body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#162419);border-color:#c5a45e;box-shadow:0 4px 18px rgba(142,41,41,.45),inset 0 0 8px rgba(197,164,94,.25)}
+.svj-luces-navidad{position:absolute;left:0;right:0;bottom:-9px;display:flex;justify-content:space-around;pointer-events:none;z-index:10;overflow:hidden}
+.svj-luz{width:9px;height:13px;border-radius:50% 50% 50% 50% / 35% 35% 65% 65%;animation:svj-brillo-navidad 1.8s infinite alternate}
 .svj-luz:nth-child(4n+1){background:#ef4444;box-shadow:0 0 10px #ef4444;animation-delay:0s}
 .svj-luz:nth-child(4n+2){background:#22c55e;box-shadow:0 0 10px #22c55e;animation-delay:.45s}
 .svj-luz:nth-child(4n+3){background:#f59e0b;box-shadow:0 0 10px #f59e0b;animation-delay:.9s}
 .svj-luz:nth-child(4n+4){background:#38bdf8;box-shadow:0 0 10px #38bdf8;animation-delay:1.35s}
-@keyframes svj-brillo-navidad{
-  0%{opacity:.45;transform:scale(.9)}
-  100%{opacity:1;transform:scale(1.1)}
-}
-#svj-nieve-contenedor{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:80;
-  overflow:hidden
-}
-.svj-copo{
-  position:absolute;
-  top:-24px;
-  color:#fff;
-  text-shadow:0 0 6px rgba(255,255,255,.75),0 0 2px rgba(0,0,0,.35);
-  user-select:none;
-  animation:svj-caer-nieve linear infinite
-}
-@keyframes svj-caer-nieve{
-  0%{transform:translateY(-24px) rotate(0deg)}
-  100%{transform:translateY(105vh) rotate(360deg)}
-}
+@keyframes svj-brillo-navidad{0%{opacity:.45;transform:scale(.9)}100%{opacity:1;transform:scale(1.1)}}
+#svj-nieve-contenedor{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.svj-copo{position:absolute;top:-24px;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.75),0 0 2px rgba(0,0,0,.35);user-select:none;animation:svj-caer-nieve linear infinite}
+@keyframes svj-caer-nieve{0%{transform:translateY(-24px) rotate(0deg)}100%{transform:translateY(105vh) rotate(360deg)}}
 
 @media(max-width:960px){.misc-grid{grid-template-columns:1fr}}
 @media(max-width:850px){header{flex-direction:column;gap:25px}.cabecera-nav{justify-content:center;flex-direction:column;gap:20px}nav{justify-content:center}.logo{font-size:20px}}
@@ -267,7 +189,6 @@ body.navidad #svj-tavern-widget{
   <p class="actualizado-info" id="estadoActualizacion">Consultando pergaminos automáticos...</p>
 
   <div class="misc-grid">
-    <!-- BLOQUE 1: SANTORAL, FIESTAS PATRONALES, FRASE Y CHISTE DEL DÍA -->
     <article class="misc-card">
       <span class="misc-badge dorado">Calendario</span>
       <h2>SANTORAL Y FIESTAS PATRONALES</h2>
@@ -286,7 +207,6 @@ body.navidad #svj-tavern-widget{
       </div>
     </article>
 
-    <!-- BLOQUE 2: CUPONAZO DE LA ONCE -->
     <article class="misc-card">
       <span class="misc-badge verde">Sorteo del Viernes</span>
       <h2>CUPONAZO DE LA ONCE</h2>
@@ -295,7 +215,6 @@ body.navidad #svj-tavern-widget{
       </div>
     </article>
 
-    <!-- BLOQUE 3: SEVILLA FC Y REAL BETIS -->
     <article class="misc-card">
       <span class="misc-badge">Fútbol Sevillano</span>
       <h2>SEVILLA FC Y REAL BETIS</h2>
@@ -304,7 +223,6 @@ body.navidad #svj-tavern-widget{
       </div>
     </article>
 
-    <!-- BLOQUE 4: RETO O ACERTIJO DE LA SEMANA -->
     <article class="misc-card">
       <span class="misc-badge dorado">Desafío Semanal</span>
       <h2>EL ACERTIJO DEL TABERNERO</h2>
@@ -321,7 +239,6 @@ body.navidad #svj-tavern-widget{
     </article>
   </div>
 
-  <!-- TABLÓN DE SE BUSCA: JUGADORES Y MÁSTERES -->
   <section class="tablon-seccion" id="tablon-se-busca" aria-label="Tablón de anuncios de partidas">
     <div class="tablon-cabecera">
       <div>
@@ -370,7 +287,6 @@ body.navidad #svj-tavern-widget{
   <p><a href="mailto:tuvecinoyamigo@gmail.com" style="color:var(--dorado)">Contactar con el responsable</a></p>
 </footer>
 
-<!-- MÚSICA DE TABERNA (CAMBIA A NAVIDAD DEL 12 DIC AL 9 ENE) -->
 <div id="svj-tavern-widget" role="region" aria-label="Música ambiental de taberna">
   <button id="svj-tavern-btn" type="button" title="Activar música de taberna" aria-label="Activar o pausar música ambiental de taberna">
     <span id="svj-tavern-icon" aria-hidden="true">🎵</span>
@@ -384,18 +300,14 @@ body.navidad #svj-tavern-widget{
 <div id="svj-yt-host" aria-hidden="true"><div id="svj-yt-player"></div></div>
 
 <script>
-/* AUTOMATIZACIÓN NAVIDEÑA (12 DE DICIEMBRE A 9 DE ENERO) */
 (function(){
   const hoy = new Date();
-  const mes = hoy.getMonth(); // Enero = 0, Diciembre = 11
+  const mes = hoy.getMonth();
   const dia = hoy.getDate();
-
   window.SVJ_ES_NAVIDAD = (mes === 11 && dia >= 12) || (mes === 0 && dia <= 9);
-
   if (!window.SVJ_ES_NAVIDAD) return;
 
   document.body.classList.add('navidad');
-
   const header = document.querySelector('header');
   if (header) {
     const tiraLuces = document.createElement('div');
@@ -415,7 +327,6 @@ body.navidad #svj-tavern-widget{
   contenedorNieve.setAttribute('aria-hidden', 'true');
   const coposSimbolos = ['❄', '❅', '❆'];
   const totalCopos = window.innerWidth < 650 ? 22 : 40;
-
   for (let i = 0; i < totalCopos; i++) {
     const copo = document.createElement('div');
     copo.className = 'svj-copo';
@@ -446,6 +357,23 @@ function escapar(valor = '') {
   }[c]));
 }
 
+function obtenerTokenSesionActual() {
+  try {
+    const admin = localStorage.getItem('svj_admin_clave');
+    if (admin) return admin;
+    const ses = JSON.parse(localStorage.getItem('svj_sesion') || 'null');
+    if (ses && ses.id) {
+      const tok = localStorage.getItem('svj_perfil_token_' + ses.id);
+      if (tok) return tok;
+    }
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('svj_perfil_token_')) return localStorage.getItem(k);
+    }
+  } catch {}
+  return '';
+}
+
 function pintarSantoral(datos) {
   const cont = document.getElementById('bloqueSantoral');
   if (Array.isArray(datos.santoralSemanal) && datos.santoralSemanal.length) {
@@ -467,23 +395,14 @@ function pintarSantoral(datos) {
 }
 
 function pintarDiario(datos) {
-  const fraseEl = document.getElementById('textoFraseDia');
-  const chisteEl = document.getElementById('textoChisteDia');
-
-  fraseEl.textContent = datos.fraseMotivadora || 'Cada día trae una oportunidad nueva de hacerlo un poco mejor.';
-  chisteEl.textContent = datos.chisteDia || '—¿Cuál es el colmo de un electricista? —No encontrar su corriente.';
+  document.getElementById('textoFraseDia').textContent = datos.fraseMotivadora || 'Cada día trae una oportunidad nueva de hacerlo un poco mejor.';
+  document.getElementById('textoChisteDia').textContent = datos.chisteDia || '—¿Cuál es el colmo de un electricista? —No encontrar su corriente.';
 }
 
 function pintarCuponazo(cupon) {
   const cont = document.getElementById('bloqueCuponazo');
-  const valido = cupon && cupon.numero && !/pendiente/i.test(cupon.numero)
-    ? cupon
-    : CUPONAZO_RESPALDO;
-
-  const reintegrosTexto = Array.isArray(valido.reintegros) && valido.reintegros.length
-    ? `Reintegros: ${valido.reintegros.join(' y ')}`
-    : '';
-
+  const valido = cupon && cupon.numero && !/pendiente/i.test(cupon.numero) ? cupon : CUPONAZO_RESPALDO;
+  const reintegrosTexto = Array.isArray(valido.reintegros) && valido.reintegros.length ? `Reintegros: ${valido.reintegros.join(' y ')}` : '';
   cont.innerHTML = `
     <div class="cupon-caja">
       <div class="cupon-etiqueta">${escapar(valido.fecha || valido.fechaSorteo || 'Último sorteo del viernes')}</div>
@@ -527,13 +446,14 @@ function pintarFutbol(sevilla = [], betis = []) {
 async function cargarMiscelaneas() {
   const estadoEl = document.getElementById('estadoActualizacion');
   try {
-    const res = await fetch(WORKER_MISCELANEAS_URL);
+    let res = await fetch(`./datos/miscelaneas.json?t=${Math.floor(Date.now() / 300000)}`);
+    if (!res.ok) res = await fetch(WORKER_MISCELANEAS_URL);
     if (!res.ok) throw new Error('Error de conexión con el servidor');
     const datos = await res.json();
 
     estadoEl.textContent = datos.actualizado
       ? `Última renovación automática: ${datos.actualizado}`
-      : 'Conectado con el servidor automático';
+      : 'Conectado con los pergaminos de la taberna';
 
     pintarSantoral(datos);
     pintarDiario(datos);
@@ -552,29 +472,13 @@ cargarMiscelaneas();
 </script>
 
 <script>
-/* RETO O ACERTIJO SEMANAL DE LA TABERNA */
 (function(){
   const ACERTIJOS = [
-    {
-      pregunta: "No tengo boca, pero hablo cuando me lanzan. Tengo veinte caras, pero no tengo cabeza. Puedo darte la gloria con un veinte o condenarte con un uno. ¿Qué soy?",
-      respuesta: "Un dado de veinte caras (d20)."
-    },
-    {
-      pregunta: "En una mazmorra hay tres cofres: uno tiene oro, otro un mímico y otro está vacío. Sus inscripciones mienten todas: Cofre A: 'El oro está aquí'. Cofre B: 'El mímico no está aquí'. Cofre C: 'El oro está en el A'. ¿Qué cofre debes abrir?",
-      respuesta: "El Cofre C. Como todas mienten: el oro no está en A (descarta A y C) y el mímico sí está en B. Por tanto, el oro está en C."
-    },
-    {
-      pregunta: "Cuanto más me quitas, más grande me vuelvo. Los enanos me temen cuando cavan demasiado profundo en la montaña. ¿Qué soy?",
-      respuesta: "Un agujero o un abismo."
-    },
-    {
-      pregunta: "Tengo ciudades sin casas, bosques sin árboles y ríos sin agua, pero sin mí ningún aventurero sabría hacia dónde cabalgar. ¿Qué soy?",
-      respuesta: "Un mapa."
-    },
-    {
-      pregunta: "Un grupo entra en una taberna: un guerrero, un pícaro, un clérigo y un mago. El tabernero sirve 4 jarras; tres llevan hidromiel y una poción de sueño. El mago detecta magia en la primera y la cuarta, y el pícaro cambia la segunda por la tercera. ¿Cuál es segura si el mago solo detectó un aura verdadera y otra residual?",
-      respuesta: "Cualquiera menos la que tenga el aura verdadera; en cualquier partida clásica de rol, ¡nunca bebas lo que el tabernero ofrece gratis!"
-    }
+    { pregunta: "No tengo boca, pero hablo cuando me lanzan. Tengo veinte caras, pero no tengo cabeza. Puedo darte la gloria con un veinte o condenarte con un uno. ¿Qué soy?", respuesta: "Un dado de veinte caras (d20)." },
+    { pregunta: "En una mazmorra hay tres cofres: uno tiene oro, otro un mímico y otro está vacío. Sus inscripciones mienten todas: Cofre A: 'El oro está aquí'. Cofre B: 'El mímico no está aquí'. Cofre C: 'El oro está en el A'. ¿Qué cofre debes abrir?", respuesta: "El Cofre C. Como todas mienten: el oro no está en A (descarta A y C) y el mímico sí está en B. Por tanto, el oro está en C." },
+    { pregunta: "Cuanto más me quitas, más grande me vuelvo. Los enanos me temen cuando cavan demasiado profundo en la montaña. ¿Qué soy?", respuesta: "Un agujero o un abismo." },
+    { pregunta: "Tengo ciudades sin casas, bosques sin árboles y ríos sin agua, pero sin mí ningún aventurero sabría hacia dónde cabalgar. ¿Qué soy?", respuesta: "Un mapa." },
+    { pregunta: "Un grupo entra en una taberna: un guerrero, un pícaro, un clérigo y un mago. El tabernero sirve 4 jarras; tres llevan hidromiel y una poción de sueño. El mago detecta magia en la primera y la cuarta, y el pícaro cambia la segunda por la tercera. ¿Cuál es segura si el mago solo detectó un aura verdadera y otra residual?", respuesta: "Cualquiera menos la que tenga el aura verdadera; en cualquier partida clásica de rol, ¡nunca bebas lo que el tabernero ofrece gratis!" }
   ];
 
   const hoy = new Date();
@@ -587,7 +491,6 @@ cargarMiscelaneas();
   const btnRevelar = document.getElementById('btnRevelarReto');
   const btnAcierto = document.getElementById('btnMarcarResuelto');
   const rangoEl = document.getElementById('retoRango');
-
   if (!preguntaEl) return;
 
   preguntaEl.textContent = `«${retoHoy.pregunta}»`;
@@ -607,9 +510,7 @@ cargarMiscelaneas();
   btnRevelar.addEventListener('click', () => {
     respuestaEl.classList.add('visible');
     btnRevelar.style.display = 'none';
-    if (!localStorage.getItem(claveSemana)) {
-      btnAcierto.style.display = 'inline-block';
-    }
+    if (!localStorage.getItem(claveSemana)) btnAcierto.style.display = 'inline-block';
   });
 
   btnAcierto.addEventListener('click', () => {
@@ -626,7 +527,6 @@ cargarMiscelaneas();
 </script>
 
 <script>
-/* TABLÓN DE SE BUSCA (JUGADORES Y MÁSTERES) */
 (function(){
   const TABLON_ENDPOINT = `${WORKER_MISCELANEAS_URL}/tablon`;
   const CARTELES_EJEMPLO = [
@@ -688,8 +588,9 @@ cargarMiscelaneas();
   async function cargarCarteles() {
     const locales = JSON.parse(localStorage.getItem('svj_carteles_locales') || '[]');
     try {
-      const res = await fetch(TABLON_ENDPOINT);
-      if (!res.ok) throw new Error('Sin ruta /tablon aún');
+      let res = await fetch(`./datos/tablon.json?t=${Math.floor(Date.now() / 60000)}`);
+      if (!res.ok) res = await fetch(TABLON_ENDPOINT);
+      if (!res.ok) throw new Error('Sin datos');
       const data = await res.json();
       cartelesActuales = Array.isArray(data.carteles) && data.carteles.length
         ? data.carteles
@@ -722,11 +623,15 @@ cargarMiscelaneas();
     };
 
     estado.textContent = 'Clavando pergamino...';
+    const token = obtenerTokenSesionActual();
 
     try {
       const res = await fetch(TABLON_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { 'Authorization': 'Bearer ' + token } : {})
+        },
         body: JSON.stringify(nuevoCartel)
       });
       if (!res.ok) throw new Error('Guardado local');
@@ -749,7 +654,6 @@ cargarMiscelaneas();
 </script>
 
 <script>
-/* MÚSICA DE TABERNA (MEDIEVAL TODO EL AÑO / NAVIDEÑA DEL 12 DIC AL 9 ENE) */
 (function(){
   const ES_NAVIDAD = !!window.SVJ_ES_NAVIDAD;
   const VIDEO_ID = ES_NAVIDAD ? 'lh1pUP-D8-8' : 'pgLjYsVP4H0';
