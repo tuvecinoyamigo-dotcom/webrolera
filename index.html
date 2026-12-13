@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Comunidad de juegos de rol y mesa: descubre próximas partidas, campañas, noticias y aventuras compartidas alrededor de la mesa.">
+<title>SI VIERNES, JUEGAS | Comunidad de Juegos de Rol</title>
+<link rel="icon" type="image/png" href="favicon.png">
+
+<!-- Preconexiones y precarga crítica para mejorar Performance (LCP y FCP) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.postimg.cc" crossorigin>
+<link rel="preconnect" href="https://i.ibb.co" crossorigin>
+<link rel="preconnect" href="https://siviernesjuegas-api.tuvecinoyamigo.workers.dev" crossorigin>
+<link rel="preload" as="image" href="https://i.postimg.cc/9MskKqv2/logo.jpg" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://siviernesjuegas.com/#organization",
+      "name": "SI VIERNES, JUEGAS",
+      "alternateName": "Siviernesjuegas",
+      "url": "https://siviernesjuegas.com/",
+      "description": "Comunidad de aficionados a los juegos de rol, partidas en mesa, campañas, noticias y creación de historias compartidas."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://siviernesjuegas.com/#website",
+      "url": "https://siviernesjuegas.com/",
+      "name": "SI VIERNES, JUEGAS",
+      "description": "Partidas de rol, campañas, eventos, noticias y salón de aventureros en siviernesjuegas.com.",
+      "inLanguage": "es",
+      "publisher": {
+        "@id": "https://siviernesjuegas.com/#organization"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "32",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{--fondo:#11100e;--panel:#1c1915;--dorado:#c5a45e;--rojo:#8e2929;--texto:#e8e1d5;--muted:#aaa}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--fondo);color:var(--texto);font-family:Roboto,sans-serif}
+header{background:#090909;padding:25px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:2px solid var(--dorado);gap:20px;position:relative}
+.cabecera-top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-family:Cinzel,serif;color:var(--dorado);font-size:25px;font-weight:bold;white-space:nowrap}
+.palabra-animada{display:inline-grid;vertical-align:baseline;position:relative;color:var(--dorado)}
+.palabra-animada>span{grid-area:1/1;white-space:nowrap;opacity:0;animation:alternar-palabra 6s infinite}
+.palabra-animada>span:nth-child(1){animation-name:mostrar-viernes}
+.palabra-animada>span:nth-child(2){animation-name:mostrar-viernes-con-ya}
+.palabra-animada .letra-roja{color:#c62828}
+@keyframes mostrar-viernes{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes mostrar-viernes-con-ya{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+.logo .subtitulo{display:block;font-family:Roboto,sans-serif;font-size:11px;color:#aaa;letter-spacing:2px;margin-top:5px}
+.menu-toggle{display:none;background:#14110e;color:var(--dorado);border:1px solid var(--dorado);width:44px;height:44px;align-items:center;justify-content:center;font-size:22px;cursor:pointer;flex-shrink:0;transition:.3s}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:var(--rojo);border-color:var(--rojo);color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+nav a{color:var(--texto);text-decoration:none;font-size:13px;text-transform:uppercase;transition:.3s}
+nav a:hover{color:var(--dorado)}
+.cabecera-nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.discord-btn{display:inline-flex;align-items:center;gap:10px;background:#0d0c0a;color:var(--dorado);border:1px solid var(--dorado);padding:9px 16px;font-family:Cinzel,serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-decoration:none;white-space:nowrap;transition:.3s}
+.discord-btn svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+.discord-btn:hover,.discord-btn:focus-visible{background:var(--rojo);border-color:var(--rojo);color:#fff;box-shadow:0 0 14px rgba(142,41,41,.55);transform:translateY(-1px)}
+
+/* PORTADA CON TRANSICIÓN SUAVE ENTRE FONDOS */
+.portada{position:relative;overflow:hidden;min-height:570px;background:#0b0a08;display:flex;align-items:center;padding:60px 10%}
+.portada-bg{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.2s ease-in-out;z-index:0}
+.portada-bg.activa{opacity:1}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.95),rgba(0,0,0,.35));z-index:1;pointer-events:none}
+.portada-contenido{position:relative;z-index:2;max-width:650px}
+.portada h1{font-family:Cinzel,serif;font-size:clamp(35px,5vw,58px);color:var(--dorado);margin-bottom:20px;line-height:1.2}
+.portada p{font-size:18px;line-height:1.7;margin-bottom:30px;color:#ddd}
+
+.boton{display:inline-block;background:var(--rojo);color:white;padding:13px 22px;text-decoration:none;font-weight:bold;letter-spacing:1px;transition:.3s;border:0;cursor:pointer;font-size:13px}
+.boton:hover{background:var(--dorado);color:black}.boton:disabled{opacity:.55;cursor:wait}
+section.contenido{padding:70px 8%}
+.titulo{font-family:Cinzel,serif;color:var(--dorado);text-align:center;font-size:30px;margin-bottom:20px}
+.descripcion{text-align:center;max-width:850px;margin:0 auto 45px;line-height:1.8;color:#bbb}
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.tarjeta{background:var(--panel);padding:30px;border:1px solid #393126;transition:.3s;display:flex;flex-direction:column}
+.tarjeta:hover{transform:translateY(-5px);border-color:var(--dorado)}
+.tarjeta h3{font-family:Cinzel,serif;color:var(--dorado);margin-bottom:15px}
+.tarjeta p{color:#bbb;line-height:1.7;margin-bottom:20px}
+.enlace{color:var(--dorado);text-decoration:none;font-weight:bold}
+.noticia{background:#181512;border-left:4px solid var(--rojo);padding:25px;margin-bottom:20px;display:flex;gap:22px;align-items:flex-start;text-align:left}
+.noticia h3{color:var(--dorado);font-family:Cinzel,serif;margin-bottom:10px}.noticia p{color:#bbb;line-height:1.7}
+.noticia img.foto-noticia{width:220px;height:150px;object-fit:cover;border:1px solid #393126;flex-shrink:0}
+.noticia .cuerpo{flex:1;min-width:0}.noticia .meta{font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.noticia .acciones-noticia{margin-top:15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fecha{display:inline-block;background:var(--rojo);color:white;padding:7px 12px;margin-bottom:15px;font-size:12px;font-weight:bold;align-self:flex-start}
+.fecha.verde{background:#3d5a3a}
+.comunidad{background:linear-gradient(135deg,#211b15,#100e0c);border-top:1px solid var(--dorado);border-bottom:1px solid var(--dorado);text-align:center;padding:75px 10%}
+.comunidad h2{font-family:Cinzel,serif;color:var(--dorado);font-size:32px;margin-bottom:20px}
+.comunidad p{max-width:750px;margin:0 auto 30px;line-height:1.8;color:#ccc}
+.contacto{text-align:center}.contacto p{color:#bbb;line-height:2}
+footer{background:#080808;border-top:1px solid var(--dorado);text-align:center;padding:35px;color:#999;font-size:13px;line-height:2}
+footer strong{color:var(--dorado)}
+
+/* CARTELERA · ESTRENOS DEL VIERNES */
+#cartelera{background:radial-gradient(ellipse at top,#1f1812 0%,#11100e 70%);border-top:1px solid #493b26;border-bottom:1px solid #493b26}
+.cartelera-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:28px;max-width:1200px;margin:0 auto}
+.peli-card{background:var(--panel);border:1px solid #393126;display:flex;flex-direction:column;transition:.3s;overflow:hidden}
+.peli-card:hover{transform:translateY(-5px);border-color:var(--dorado);box-shadow:0 12px 28px rgba(0,0,0,.55)}
+.peli-poster-box{position:relative;width:100%;aspect-ratio:2/3;background:#0d0c0a;border-bottom:1px solid #393126;overflow:hidden;cursor:zoom-in}
+.peli-poster-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.peli-card:hover .peli-poster-box img{transform:scale(1.03)}
+.peli-clasificacion{position:absolute;top:12px;right:12px;background:rgba(17,16,14,.92);color:var(--dorado);border:1px solid var(--dorado);font-family:Cinzel,serif;font-weight:700;font-size:12px;padding:4px 9px;letter-spacing:1px}
+.peli-estreno-tag{position:absolute;top:12px;left:12px;background:var(--rojo);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;letter-spacing:1px;text-transform:uppercase}
+.peli-body{padding:24px;display:flex;flex-direction:column;flex-grow:1}
+.peli-body h3{font-family:Cinzel,serif;color:var(--dorado);font-size:21px;line-height:1.3;margin-bottom:12px}
+.peli-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.peli-badge{background:#100e0c;border:1px solid #493b26;color:#d5b875;font-size:11px;padding:4px 9px;text-transform:uppercase;letter-spacing:.5px}
+.peli-ficha{font-size:13px;color:#ccc;line-height:1.7;margin-bottom:14px;background:#14110e;border:1px solid #2e261c;padding:12px}
+.peli-ficha div{margin-bottom:4px}
+.peli-ficha div:last-child{margin-bottom:0}
+.peli-ficha strong{color:var(--dorado);font-weight:500}
+.peli-sinopsis{font-size:14px;color:#bbb;line-height:1.7;border-top:1px solid #393126;padding-top:14px;margin-top:auto;white-space:pre-line}
+.peli-body .acciones-admin{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px dashed #393126}
+
+#jugadores{background:radial-gradient(ellipse at top,#211b15 0%,#11100e 65%);border-top:1px solid #493b26}
+.comunidad-acciones{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 35px}
+.perfil-form{display:none;max-width:1050px;margin:0 auto 45px;background:#191611;border:1px solid var(--dorado);padding:28px;text-align:left}
+.perfil-form.visible{display:block}.form-titulo{font-family:Cinzel,serif;color:var(--dorado);font-size:22px;margin-bottom:22px;text-align:center}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.campo{display:flex;flex-direction:column;gap:7px}.campo.full{grid-column:1/-1}
+.campo label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dorado);font-weight:bold}
+.campo input,.campo textarea,.campo select{width:100%;background:#0d0c0a;color:var(--texto);border:1px solid #51432e;padding:12px;font:14px Roboto,sans-serif;outline:none}
+.campo input:focus,.campo textarea:focus,.campo select:focus{border-color:var(--dorado)}
+.campo textarea{min-height:90px;resize:vertical}.campo input[type=file]{padding:9px}
+.campo input[type=checkbox]{width:auto;accent-color:var(--dorado)}
+.campo .check{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--texto);font-weight:400}
+.ayuda{font-size:11px;color:#999;line-height:1.5}
+.form-botones{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.lista-jugadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px}
+.tarjeta-jugador{background:linear-gradient(145deg,#211c16,#14110e);border:1px solid #493b26;padding:22px;text-align:center;transition:.25s}
+.tarjeta-jugador:hover{border-color:var(--dorado);transform:translateY(-4px)}
+.avatar-jugador{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--dorado);background:#29231b;margin:0 auto 14px;display:block}
+.avatar-vacio{display:flex;align-items:center;justify-content:center;font-size:42px;color:var(--dorado)}
+.tarjeta-jugador h3{font-family:Cinzel,serif;color:var(--dorado);font-size:19px;margin-bottom:7px}
+.tarjeta-jugador p{color:#aaa;font-size:13px;line-height:1.6;margin:4px 0 14px}
+.etiqueta{display:inline-block;border:1px solid #65502f;color:#d5b875;padding:5px 8px;font-size:10px;margin:3px;text-transform:uppercase}
+.perfil-detalle{display:none;max-width:1050px;margin:25px auto 0;background:#191611;border:1px solid var(--dorado);padding:28px}
+.perfil-detalle.visible{display:block}.detalle-cabecera{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border-bottom:1px solid #493b26;padding-bottom:22px;margin-bottom:22px}
+.detalle-cabecera .avatar-jugador{margin:0;width:125px;height:125px}.detalle-cabecera h3{font-family:Cinzel,serif;color:var(--dorado);font-size:26px;margin-bottom:8px}
+.detalle-cabecera p{color:#aaa;line-height:1.7}
+.detalle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.dato{background:#100e0c;border:1px solid #332a1e;padding:14px}.dato strong{display:block;color:var(--dorado);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+.dato span{color:#ddd;line-height:1.5;overflow-wrap:anywhere}
+.subseccion{font-family:Cinzel,serif;color:var(--dorado);margin:28px 0 14px;font-size:20px}
+.galeria-pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.pj-card{background:#100e0c;border:1px solid #493b26;padding:12px}.pj-card img{width:100%;height:180px;object-fit:cover;background:#252018}
+.pj-card h4{color:var(--dorado);font-family:Cinzel,serif;margin:10px 0 5px}.pj-card p{color:#aaa;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.archivo-pj{display:inline-block;color:var(--dorado);font-size:12px;margin-top:8px;text-decoration:underline;overflow-wrap:anywhere}
+
+/* COMENTARIOS EN PERFILES */
+.comentarios-bloque{margin-top:28px;padding-top:22px;border-top:1px solid #493b26}
+.form-comentario{background:#100e0c;border:1px solid #332a1e;padding:16px;margin-bottom:18px;display:flex;flex-direction:column;gap:10px}
+.form-comentario textarea{width:100%;background:#0a0908;color:var(--texto);border:1px solid #51432e;padding:11px;font:14px Roboto,sans-serif;min-height:80px;resize:vertical;outline:none}
+.form-comentario textarea:focus{border-color:var(--dorado)}
+.form-comentario-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lista-comentarios{display:flex;flex-direction:column;gap:12px}
+.comentario-item{background:#100e0c;border:1px solid #332a1e;border-left:3px solid var(--dorado);padding:14px 16px}
+.comentario-item.webmaster{border-left-color:var(--rojo)}
+.comentario-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.comentario-autor{color:var(--dorado);font-family:Cinzel,serif;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.comentario-badge{background:var(--rojo);color:#fff;font-family:Roboto,sans-serif;font-size:10px;padding:2px 6px;letter-spacing:.8px;text-transform:uppercase}
+.comentario-fecha{color:#888;font-size:11px}
+.comentario-texto{color:#e2dacb;font-size:14px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.comentario-acciones{margin-top:10px;display:flex;justify-content:flex-end}
+
+.vacio{text-align:center;color:#999;padding:35px;border:1px dashed #51432e;line-height:1.7}
+.pie-form{color:#888;text-align:center;font-size:11px;margin-top:18px;line-height:1.6}
+.boton-secundario{background:#393126;color:#eee}.boton-secundario:hover{background:#65502f;color:white}
+.boton-pequeno{padding:8px 12px;font-size:11px}.estado-api{text-align:center;color:#aaa;font-size:12px;margin:-20px auto 25px;line-height:1.6}
+.solo-admin{display:none!important}body.admin .solo-admin{display:block!important}
+body.admin .comunidad-acciones.solo-admin{display:flex!important}body.admin button.solo-admin,body.admin a.solo-admin{display:inline-block!important}
+.enlace-admin{color:#777;font-size:11px;text-decoration:underline;cursor:pointer;background:none;border:0}.enlace-admin:hover{color:var(--dorado)}
+.noticias-lista{max-width:1000px;margin:0 auto}.noticia .acciones-admin{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tarjeta .foto-actividad{width:calc(100% + 60px);margin:-30px -30px 20px;height:180px;object-fit:cover;display:block;background:#252018}
+.tarjeta .datos-act{font-size:13px;color:#d5b875;line-height:1.9;margin-bottom:12px}.tarjeta .datos-act b{color:var(--dorado)}
+.tarjeta .sinopsis-corta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tarjeta .acciones-tarjeta{margin-top:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:10px}
+.tarjeta.pasada{opacity:.9}.subtitulo-seccion{font-family:Cinzel,serif;color:var(--dorado);text-align:center;font-size:24px;margin:60px 0 12px}
+
+/* PÁGINA INDIVIDUAL (ACTIVIDAD O NOTICIA) */
+.vista-detalle{display:none;padding:55px 8% 80px;background:radial-gradient(ellipse at top,#211b15 0%,#11100e 65%);min-height:70vh}
+body.modo-detalle .vista-detalle{display:block}
+body.modo-detalle .puerta,
+body.modo-detalle main#contenidoPrincipal{display:none!important}
+.detalle-pagina-contenedor{max-width:980px;margin:0 auto;background:var(--panel);border:1px solid var(--dorado);padding:36px;box-shadow:0 15px 40px rgba(0,0,0,.65)}
+.detalle-volver{display:inline-flex;align-items:center;gap:8px;color:var(--dorado);text-decoration:none;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;transition:.25s}
+.detalle-volver:hover{color:#fff;transform:translateX(-3px)}
+.detalle-pagina-titulo{font-family:Cinzel,serif;color:var(--dorado);font-size:clamp(26px,4vw,42px);line-height:1.25;margin-bottom:22px}
+.detalle-imagen-grande{width:100%;max-height:540px;object-fit:cover;border:1px solid #493b26;display:block;margin-bottom:28px;background:#0d0c0a;cursor:zoom-in}
+.detalle-datos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:30px}
+.detalle-cuerpo-bloque{background:#100e0c;border:1px solid #332a1e;border-left:4px solid var(--dorado);padding:24px}
+.detalle-cuerpo-bloque h2{font-family:Cinzel,serif;color:var(--dorado);font-size:18px;margin-bottom:14px;letter-spacing:1px}
+.detalle-cuerpo-texto{color:#e2dacb;font-size:16px;line-height:1.85;white-space:pre-line}
+.detalle-pagina-pie{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid #393126;padding-top:22px}
+
+.visor{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:25px;flex-direction:column;gap:12px}
+.visor.visible{display:flex}.visor img{max-width:95vw;max-height:82vh;object-fit:contain;border:2px solid var(--dorado)}
+.visor p{color:#ddd;font-size:14px}.visor button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
+.comunidad .perfil-form{margin-top:30px}.form-contacto{max-width:640px;margin:30px auto 0;text-align:left;background:#191611;border:1px solid #493b26;padding:26px}
+.form-contacto .form-grid{grid-template-columns:1fr}.form-contacto .honey{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.msg-contacto{margin-top:14px;text-align:center;font-size:13px;line-height:1.6}.msg-contacto.ok{color:#8fcf8f}.msg-contacto.error{color:#e08a8a}
+.aviso-legal-form{display:flex;align-items:flex-start;gap:10px;color:#bbb;font-size:12px;line-height:1.6;margin-top:18px}
+.aviso-legal-form input{margin-top:3px;flex-shrink:0;accent-color:var(--dorado)}
+.aviso-legal-form a{color:var(--dorado)}
+.legal-enlaces{display:flex;justify-content:center;gap:12px 22px;flex-wrap:wrap;margin:20px auto}
+.legal-enlaces a{color:var(--dorado);text-decoration:underline}
+
+/* PUERTA DE ENTRADA */
+.puerta,.solo-fuera{display:none}
+body.fuera .puerta{display:block}
+body.fuera .solo-fuera{display:inline}
+body.fuera .privado{display:none!important}
+body.comprobando .puerta{visibility:hidden}
+.puerta{padding:50px 5% 40px;background:radial-gradient(ellipse at top,#211b15 0%,#11100e 70%)}
+.puerta-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr;border:1px solid var(--dorado);background:#0b0a08}
+.puerta-video{padding:30px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.puerta-video h1{font-family:Cinzel,serif;color:var(--dorado);font-size:clamp(24px,3.2vw,38px);text-align:center;line-height:1.25}
+.puerta-video .lema{text-align:center;color:#aaa;letter-spacing:3px;font-size:12px;text-transform:uppercase}
+.puerta-video video{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #493b26;display:block}
+.puerta-menu{background:#000;padding:36px 30px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--dorado)}
+.puerta-menu .opciones{display:flex;flex-direction:column;gap:18px}
+.opcion{display:block;width:100%;background:transparent;color:var(--texto);border:1px solid var(--dorado);padding:20px;font:500 16px Roboto,sans-serif;letter-spacing:3px;text-align:center;cursor:pointer;transition:.3s;text-decoration:none;text-transform:uppercase}
+.opcion:hover,.opcion:focus-visible{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.opcion.principal{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.opcion.principal:hover,.opcion.principal:focus-visible{background:var(--dorado);border-color:var(--dorado);color:#000}
+.opcion:disabled{opacity:.55;cursor:wait}
+.puerta-nota{color:#999;font-size:12px;line-height:1.7;text-align:center;margin-top:4px}
+.puerta-panel{display:none;flex-direction:column;gap:16px}
+.puerta-panel.visible{display:flex}
+#slotRegistro{max-width:1050px;margin:30px auto 0}
+nav button{background:none;border:0;color:var(--texto);font:inherit;font-size:13px;text-transform:uppercase;cursor:pointer;transition:.3s}
+nav button:hover{color:var(--dorado)}
+.clave-caja{background:#0d0c0a;border:1px dashed var(--dorado);padding:16px;word-break:break-all;font-family:monospace;font-size:15px;color:#fff;margin:14px 0;text-align:center;user-select:all}
+.clave-aviso{display:flex;gap:10px;align-items:flex-start;color:#ddd;font-size:13px;line-height:1.6;margin:14px 0}
+.clave-aviso input{margin-top:3px;accent-color:var(--dorado)}
+
+/* BOTÓN DE MÚSICA MEDIEVAL DE TABERNA / HIMNO DE VIERNES */
+#svj-tavern-widget{position:fixed;bottom:20px;left:20px;z-index:85;display:flex;align-items:center;gap:8px;background:#1c1510;border:1px solid var(--dorado);border-radius:50px;padding:6px 14px 6px 8px;box-shadow:0 4px 15px rgba(0,0,0,.65),inset 0 0 8px rgba(197,164,94,.15);font-family:Cinzel,serif;color:#f3e5ab;transition:all .3s ease}
+#svj-tavern-btn{background:radial-gradient(circle at 30% 30%,#d99b26,#8a5314);border:1px solid #f3e5ab;color:#1c1510;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:transform .2s ease,box-shadow .2s ease;flex-shrink:0}
+#svj-tavern-btn:hover{transform:scale(1.08);box-shadow:0 0 12px rgba(217,155,38,.7)}
+#svj-tavern-widget.playing #svj-tavern-btn{animation:svj-torch-pulse 2s infinite alternate}
+@keyframes svj-torch-pulse{from{box-shadow:0 0 6px rgba(230,126,34,.6)}to{box-shadow:0 0 16px rgba(241,196,15,.95)}}
+.svj-tavern-info{display:flex;flex-direction:column;font-size:12px;line-height:1.2}
+.svj-tavern-title{font-weight:700;letter-spacing:.6px;color:var(--dorado)}
+.svj-tavern-status{font-family:Roboto,sans-serif;font-size:10px;color:#b8aa94}
+#svj-tavern-vol{width:55px;accent-color:#d99b26;cursor:pointer;margin-left:4px}
+#svj-yt-host{position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;left:-9999px;bottom:0;overflow:hidden}
+
+/* AVISO DE COOKIES */
+.cookie-aviso{position:fixed;left:0;right:0;bottom:0;z-index:90;background:linear-gradient(180deg,#1a1611,#0c0b09);border-top:2px solid var(--dorado);box-shadow:0 -10px 35px rgba(0,0,0,.65);padding:22px 5%;display:none}
+.cookie-aviso.visible{display:block}
+.cookie-aviso-interior{max-width:1150px;margin:0 auto;display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:space-between}
+.cookie-texto{flex:1 1 440px;min-width:0}
+.cookie-texto h2{font-family:Cinzel,serif;color:var(--dorado);font-size:18px;margin-bottom:8px}
+.cookie-texto p{color:#cfc8ba;font-size:13px;line-height:1.7}
+.cookie-texto a{color:var(--dorado)}
+.cookie-botones{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.cookie-btn{background:var(--rojo);color:#fff;border:1px solid var(--rojo);padding:12px 20px;font:700 12px Roboto,sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.3s}
+.cookie-btn:hover,.cookie-btn:focus-visible{background:var(--dorado);border-color:var(--dorado);color:#000}
+.cookie-btn.config{background:transparent;color:var(--dorado);border-color:var(--dorado)}
+.cookie-btn.config:hover,.cookie-btn.config:focus-visible{background:var(--dorado);color:#000}
+.cookie-modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px}
+.cookie-modal.visible{display:flex}
+.cookie-panel{background:#14110e;border:1px solid var(--dorado);max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:28px}
+.cookie-panel h2{font-family:Cinzel,serif;color:var(--dorado);font-size:22px;margin-bottom:12px;text-align:center}
+.cookie-panel>p{color:#bbb;font-size:13px;line-height:1.7;margin-bottom:18px}
+.cookie-panel>p a{color:var(--dorado)}
+.cookie-cat{background:#0d0c0a;border:1px solid #332a1e;padding:14px 16px;margin-bottom:12px}
+.cookie-cat-cab{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.cookie-cat strong{color:var(--dorado);font-family:Cinzel,serif;font-size:15px}
+.cookie-cat p{color:#aaa;font-size:12px;line-height:1.6;margin-top:8px}
+.cookie-cat .siempre{font-size:11px;color:#d5b875;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.cookie-interruptor{position:relative;width:46px;height:24px;flex-shrink:0}
+.cookie-interruptor input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.cookie-interruptor span{position:absolute;inset:0;background:#393126;border-radius:24px;transition:.25s}
+.cookie-interruptor span:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#e8e1d5;border-radius:50%;transition:.25s}
+.cookie-interruptor input:checked+span{background:var(--rojo)}
+.cookie-interruptor input:checked+span:before{transform:translateX(22px);background:#fff}
+.cookie-interruptor input:focus-visible+span{outline:2px solid var(--dorado);outline-offset:2px}
+.cookie-panel .cookie-botones{justify-content:center;margin-top:20px}
+
+/* ============================================================
+   DECORACIÓN NAVIDEÑA AUTOMÁTICA (12 DICIEMBRE - 9 ENERO)
+   ============================================================ */
+body.navidad{
+  background-image:radial-gradient(circle at top,rgba(142,41,41,.16),transparent 65%)
+}
+body.navidad::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:5px;
+  background:repeating-linear-gradient(90deg,#9b1c1c 0px,#9b1c1c 22px,#166534 22px,#166534 44px,#c5a45e 44px,#c5a45e 56px);
+  z-index:95;
+  pointer-events:none;
+  box-shadow:0 2px 10px rgba(197,164,94,.45)
+}
+body.navidad header{
+  background:linear-gradient(180deg,#140b0b,#090909);
+  border-bottom:2px solid #c5a45e;
+  box-shadow:0 4px 20px rgba(142,41,41,.28)
+}
+body.navidad .logo::before{
+  content:"🎄 ";
+  font-size:0.9em
+}
+body.navidad .puerta-video h1::before{
+  content:"❄ "
+}
+body.navidad .puerta-video h1::after{
+  content:" ❄"
+}
+body.navidad .tarjeta,
+body.navidad .peli-card,
+body.navidad .tarjeta-jugador,
+body.navidad .noticia{
+  border-color:rgba(197,164,94,.45);
+  box-shadow:0 6px 20px rgba(142,41,41,.12)
+}
+body.navidad .comunidad{
+  background:linear-gradient(135deg,#261414,#121c15 55%,#100e0c)
+}
+body.navidad footer{
+  background:linear-gradient(180deg,#120b0b,#080808);
+  border-top:2px solid #c5a45e
+}
+body.navidad #svj-tavern-widget{
+  background:linear-gradient(135deg,#2b1313,#162419);
+  border-color:#c5a45e;
+  box-shadow:0 4px 18px rgba(142,41,41,.45),inset 0 0 8px rgba(197,164,94,.25)
+}
+.svj-luces-navidad{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-9px;
+  display:flex;
+  justify-content:space-around;
+  pointer-events:none;
+  z-index:10;
+  overflow:hidden
+}
+.svj-luz{
+  width:9px;
+  height:13px;
+  border-radius:50% 50% 50% 50% / 35% 35% 65% 65%;
+  animation:svj-brillo-navidad 1.8s infinite alternate
+}
+.svj-luz:nth-child(4n+1){background:#ef4444;box-shadow:0 0 10px #ef4444;animation-delay:0s}
+.svj-luz:nth-child(4n+2){background:#22c55e;box-shadow:0 0 10px #22c55e;animation-delay:.45s}
+.svj-luz:nth-child(4n+3){background:#f59e0b;box-shadow:0 0 10px #f59e0b;animation-delay:.9s}
+.svj-luz:nth-child(4n+4){background:#38bdf8;box-shadow:0 0 10px #38bdf8;animation-delay:1.35s}
+@keyframes svj-brillo-navidad{
+  0%{opacity:.45;transform:scale(.9)}
+  100%{opacity:1;transform:scale(1.1)}
+}
+#svj-nieve-contenedor{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:80;
+  overflow:hidden
+}
+.svj-copo{
+  position:absolute;
+  top:-24px;
+  color:#fff;
+  text-shadow:0 0 6px rgba(255,255,255,.75),0 0 2px rgba(0,0,0,.35);
+  user-select:none;
+  animation:svj-caer-nieve linear infinite
+}
+@keyframes svj-caer-nieve{
+  0%{transform:translateY(-24px) rotate(0deg)}
+  100%{transform:translateY(105vh) rotate(360deg)}
+}
+
+@media(max-width:850px){
+  .puerta-grid{grid-template-columns:1fr}
+  .puerta-menu{border-left:0;border-top:1px solid var(--dorado)}
+  header{flex-direction:column;align-items:stretch;gap:16px;padding:18px 5%}
+  .cabecera-top{width:100%}
+  .menu-toggle{display:flex}
+  .cabecera-nav{display:none;flex-direction:column;align-items:stretch;gap:14px;padding-top:14px;border-top:1px solid #2e261c}
+  .cabecera-nav.abierto{display:flex}
+  .discord-btn{justify-content:center;width:100%}
+  nav{flex-direction:column;align-items:stretch;gap:0;background:#12100d;border:1px solid #332a1e}
+  nav a,nav button{padding:14px 16px;border-bottom:1px solid #241e16;text-align:left;width:100%;font-size:14px}
+  nav a:last-child,nav button:last-child{border-bottom:0}
+  nav a:hover,nav button:hover{background:#1c1915}
+  body.fuera nav .solo-fuera{display:block}
+  .tarjetas{grid-template-columns:1fr}
+  .portada{min-height:480px;padding:45px 7%}
+  .logo{font-size:20px}
+  .noticia{flex-direction:column}
+  .noticia img.foto-noticia{width:100%;height:200px}
+}
+@media(max-width:650px){.form-grid,.detalle-grid{grid-template-columns:1fr}.campo.full{grid-column:auto}.perfil-form,.perfil-detalle{padding:18px}.detalle-pagina-contenedor{padding:20px}.titulo{font-size:25px}.detalle-cabecera{justify-content:center;text-align:center}.cookie-aviso{padding:18px 5%;max-height:85vh;overflow:auto}.cookie-botones{justify-content:stretch}.cookie-btn{flex:1 1 100%}.cartelera-grid{grid-template-columns:1fr}}
+@media(max-width:480px){#svj-tavern-vol{display:none}#svj-tavern-widget{bottom:14px;left:14px;padding:5px 12px 5px 6px}.logo{font-size:18px}.logo .subtitulo{font-size:9px;letter-spacing:1.2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.palabra-animada>span{animation:none!important}.palabra-animada>span:nth-child(1){opacity:1}.palabra-animada>span:nth-child(2){opacity:0}.discord-btn,#svj-tavern-widget.playing #svj-tavern-btn,.svj-luz,.svj-copo,.portada-bg{transition:none;animation:none!important}}
+</style>
+</head>
+<body class="fuera comprobando">
+<header>
+  <div class="cabecera-top">
+    <a href="?" class="logo" style="text-decoration:none">SI <span class="palabra-animada"><span>VIERNES</span><span>VIE<span class="letra-roja">Я</span>NES</span></span>, JUEGAS
+      <span class="subtitulo">LA COMUNIDAD DONDE COMIENZA LA AVENTURA</span>
+    </a>
+    <button type="button" class="menu-toggle" id="btnMenuMovil" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="cabeceraNav">☰</button>
+  </div>
+  <div class="cabecera-nav" id="cabeceraNav">
+    <a class="discord-btn" href="https://discord.gg/Jku3kUJpBs" target="_blank" rel="noopener noreferrer" aria-label="Entrar en nuestro servidor de Discord (se abre en una pestaña nueva)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+      <span>ENTRAR EN DISCORD</span>
+    </a>
+    <nav id="menuPrincipal">
+      <a class="solo-fuera" href="#puerta">Entrar</a><a class="privado" href="#inicio">Inicio</a><a href="#nosotros">Quiénes somos</a><a class="privado" href="#noticias">Noticias</a><a class="privado" href="#actividades">Actividades</a><a class="privado" href="#cartelera">Cartelera</a><a href="miscelaneas.html">Misceláneas</a><a class="privado" href="album.html">Álbum</a><a class="privado" href="#comunidad">Comunidad</a><a class="privado" id="navJugadores" href="#jugadores">Jugadores</a><a href="#contacto">Contacto</a><button type="button" class="privado" id="cerrarSesion">Cerrar sesión</button>
+    </nav>
+  </div>
+</header>
+
+<!-- PÁGINA DEDICADA PARA LEER UNA ACTIVIDAD O UNA NOTICIA -->
+<div class="vista-detalle" id="vistaDetalle" aria-live="polite">
+  <div class="detalle-pagina-contenedor" id="contenidoDetallePagina">
+    <div class="vacio">Cargando pergamino...</div>
+  </div>
+</div>
+
+<section class="puerta" id="puerta">
+  <div class="puerta-grid">
+    <div class="puerta-video">
+      <h1>ENTRA EN LA TABERNA</h1>
+      <p class="lema">Roll &amp; Stories · Viernes de aventuras</p>
+      <video controls playsinline preload="none" poster="video-poster.jpg" aria-label="Vídeo de presentación de Si Viernes, Juegas"><source src="video-bienvenida.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
+    </div>
+    <div class="puerta-menu">
+      <div class="opciones" id="puertaOpciones">
+        <button type="button" class="opcion" id="btnAcceder">Acceder</button>
+        <button type="button" class="opcion principal" id="btnRegistro">Registro</button>
+        <a class="opcion" href="#contacto">Contacto</a>
+        <a class="opcion" href="#nosotros">Nosotros</a>
+        <p class="puerta-nota">Para ver las noticias, las próximas aventuras y los perfiles de jugadores necesitas un perfil de jugador. Solo para mayores de 14 años.</p>
+      </div>
+      <form class="puerta-panel" id="panelAcceder" autocomplete="off">
+        <h2 class="form-titulo" style="margin-bottom:0">ACCEDER</h2>
+        <div class="campo"><label for="claveAcceso">Tu clave de acceso</label><input id="claveAcceso" type="password" required placeholder="La clave que recibiste al registrarte"><span class="ayuda">Es la clave que se mostró al crear tu perfil. Si eres administrador o webmaster, usa tu contraseña de administración.</span></div>
+        <button class="opcion principal" type="submit" id="btnEntrar">Entrar</button>
+        <button class="opcion" type="button" id="volverPuerta">← Volver</button>
+        <p class="msg-contacto" id="msgAcceso" role="alert"></p>
+      </form>
+    </div>
+  </div>
+  <div id="slotRegistro"></div>
+</section>
+
+<main id="contenidoPrincipal">
+<section class="portada privado" id="inicio">
+  <div class="portada-bg activa" id="portadaBg1" style="background-image:url('https://i.postimg.cc/9MskKqv2/logo.jpg')"></div>
+  <div class="portada-bg" id="portadaBg2"></div>
+  <div class="portada-contenido">
+    <h1>EL DESTINO<br>ESTÁ EN TUS DADOS</h1>
+    <p>Una comunidad para quienes viven aventuras, crean historias y comparten su pasión por los juegos de rol.</p>
+    <a href="#actividades" class="boton">DESCUBRE LAS PARTIDAS</a>
+  </div>
+</section>
+
+<section class="contenido" id="nosotros">
+  <h2 class="titulo">BIENVENIDO A LA TABERNA</h2>
+  <p class="descripcion">Aquí encontrarás jugadores, directores de juego, campañas, eventos y nuevas aventuras. No importa tu experiencia: siempre hay sitio para un aventurero más. Prepara tus dados, reúne a tu grupo y entra.</p>
+  <div class="tarjetas">
+    <article class="tarjeta"><h3>¿QUIÉNES SOMOS?</h3><p>Somos una comunidad de aficionados a los juegos de rol, la fantasía, la ciencia ficción y las grandes historias compartidas.</p><a href="#comunidad" class="enlace">Conócenos →</a></article>
+    <article class="tarjeta"><h3>NUESTRA FILOSOFÍA</h3><p>Aquí lo importante es participar, interpretar, crear historias y disfrutar de cada aventura alrededor de una mesa.</p><a href="#actividades" class="enlace">Descubre más →</a></article>
+    <article class="tarjeta"><h3>ÚNETE AL GRUPO</h3><p>Tanto si eres un veterano como si acabas de descubrir los juegos de rol, tenemos un sitio preparado para ti.</p><a href="#contacto" class="enlace">Contactar →</a></article>
+  </div>
+</section>
+
+<section class="contenido privado" id="noticias">
+  <h2 class="titulo">ÚLTIMAS NOTICIAS</h2><p class="descripcion">Novedades, anuncios y acontecimientos de nuestra comunidad rolera.</p>
+  <div class="comunidad-acciones solo-admin"><button class="boton" type="button" id="abrirNoticia">✚ NUEVA NOTICIA</button></div>
+  <form class="perfil-form" id="formNoticia">
+    <h3 class="form-titulo">ESCRIBE UNA NOTICIA</h3><div class="form-grid">
+      <div class="campo full"><label for="nTitular">Titular de la noticia *</label><input id="nTitular" maxlength="150" required placeholder="Un titular que llame la atención"></div>
+      <div class="campo full"><label for="nFoto">Foto de la noticia</label><input id="nFoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><span class="ayuda">Las imágenes grandes se reducen automáticamente antes de subirse.</span></div>
+      <div class="campo full"><label for="nResumen">Resumen *</label><textarea id="nResumen" maxlength="300" required placeholder="Dos líneas que se verán en la portada de la noticia"></textarea></div>
+      <div class="campo full"><label for="nTexto">Texto de la noticia *</label><textarea id="nTexto" maxlength="10000" required style="min-height:220px" placeholder="Escribe aquí la noticia completa. Los saltos de línea se respetan."></textarea></div>
+    </div>
+    <div class="form-botones"><button class="boton" type="submit" id="guardarNoticia">PUBLICAR NOTICIA</button><button class="boton boton-secundario" type="button" id="cancelarNoticia">CANCELAR</button></div>
+  </form>
+  <div class="noticias-lista" id="listaNoticias">
+    <article class="noticia"><div class="cuerpo"><h3>¡Bienvenidos a Siviernesjuegas!</h3><p>Comienza una nueva etapa para nuestra comunidad. Un espacio para compartir partidas, aventuras, proyectos y experiencias.</p><div class="acciones-noticia"><a href="?noticia=demo-bienvenidos" target="_blank" rel="noopener noreferrer" class="boton boton-pequeno">LEER NOTICIA</a></div></div></article>
+    <article class="noticia"><div class="cuerpo"><h3>Nuevas campañas en preparación</h3><p>Estamos preparando nuevas aventuras para todos aquellos que quieran sentarse a la mesa y vivir historias inolvidables.</p><div class="acciones-noticia"><a href="?noticia=demo-campanas" target="_blank" rel="noopener noreferrer" class="boton boton-pequeno">LEER NOTICIA</a></div></div></article>
+    <article class="noticia"><div class="cuerpo"><h3>Buscamos aventureros</h3><p>¿Buscas grupo? ¿Quieres dirigir una partida? Este es tu lugar.</p><div class="acciones-noticia"><a href="?noticia=demo-aventureros" target="_blank" rel="noopener noreferrer" class="boton boton-pequeno">LEER NOTICIA</a></div></div></article>
+  </div>
+</section>
+
+<section class="contenido privado" id="actividades">
+  <h2 class="titulo">PRÓXIMAS AVENTURAS</h2><p class="descripcion">Partidas, campañas y encuentros. Siempre hay una historia esperando a sus protagonistas.</p>
+  <div class="comunidad-acciones solo-admin"><button class="boton" type="button" id="abrirActividad">✚ NUEVA ACTIVIDAD</button></div>
+  <form class="perfil-form" id="formActividad">
+    <h3 class="form-titulo">NUEVA ACTIVIDAD O EVENTO</h3><div class="form-grid">
+      <div class="campo full"><label for="aNombre">Nombre de la actividad o evento *</label><input id="aNombre" maxlength="120" required placeholder="Ej. HeroQuest: Las Crónicas de la Oscuridad"></div>
+      <div class="campo"><label for="aOrganiza">Quién la organiza *</label><input id="aOrganiza" maxlength="100" required placeholder="Persona o grupo organizador"></div>
+      <div class="campo"><label for="aTipo">Tipo de evento *</label><select id="aTipo" required><option value="">Selecciona una opción</option><option>Rol</option><option>Juego de mesa</option><option>Videojuegos</option><option>Películas o series</option><option>Lectura</option><option>Otros</option></select></div>
+      <div class="campo"><label for="aFecha">Fecha *</label><input id="aFecha" type="date" required></div>
+      <div class="campo"><label for="aHora">Hora</label><input id="aHora" type="time"></div>
+      <div class="campo"><label for="aDuracion">Cuánto dura</label><input id="aDuracion" maxlength="60" placeholder="Ej. 3 horas, una tarde, 4 sesiones"></div>
+      <div class="campo"><label for="aFoto">Foto del evento</label><input id="aFoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
+      <div class="campo full"><label for="aSinopsis">Sinopsis</label><textarea id="aSinopsis" maxlength="1200" placeholder="De qué trata la partida o el evento"></textarea></div>
+      <div class="campo full"><label class="check"><input id="aHistorico" type="checkbox"> Ya se ha jugado: guardar directamente en el histórico</label></div>
+    </div>
+    <div class="form-botones"><button class="boton" type="submit" id="guardarActividad">PUBLICAR ACTIVIDAD</button><button class="boton boton-secundario" type="button" id="cancelarActividad">CANCELAR</button></div>
+  </form>
+  <div class="tarjetas" id="listaActividades">
+    <article class="tarjeta"><span class="fecha">PRÓXIMAMENTE</span><h3>HEROQUEST</h3><p>Las Crónicas de la Oscuridad. Adéntrate en las mazmorras y descubre qué horrores aguardan en su interior.</p><div class="acciones-tarjeta"><a href="?actividad=demo-heroquest" target="_blank" rel="noopener noreferrer" class="boton boton-pequeno">LEER ACTIVIDAD</a><a href="#contacto" class="enlace">Más información →</a></div></article>
+    <article class="tarjeta"><span class="fecha">PRÓXIMAMENTE</span><h3>VAMPIRO</h3><p>Gotham te espera. Una ciudad de sombras, conspiraciones y criaturas de la noche.</p><div class="acciones-tarjeta"><a href="?actividad=demo-vampiro" target="_blank" rel="noopener noreferrer" class="boton boton-pequeno">LEER ACTIVIDAD</a><a href="#contacto" class="enlace">Más información →</a></div></article>
+    <article class="tarjeta"><span class="fecha">PRÓXIMAMENTE</span><h3>ALMAS PERDIDAS</h3><p>El Barroco español esconde secretos que ni siquiera los cielos se atreven a revelar.</p><div class="acciones-tarjeta"><a href="?actividad=demo-almas" target="_blank" rel="noopener noreferrer" class="boton boton-pequeno">LEER ACTIVIDAD</a><a href="#contacto" class="enlace">Más información →</a></div></article>
+  </div>
+  <div id="bloqueHistorico" style="display:none"><h3 class="subtitulo-seccion">HISTÓRICO DE PARTIDAS</h3><p class="descripcion" style="margin-bottom:30px">Las aventuras que ya hemos vivido alrededor de la mesa.</p><div class="tarjetas" id="listaHistorico"></div></div>
+</section>
+
+<!-- CARTELERA · ESTRENOS DEL VIERNES (EDITABLE DESDE LA WEB COMO ADMIN) -->
+<section class="contenido privado" id="cartelera">
+  <h2 class="titulo">CARTELERA · ESTRENOS DEL VIERNES</h2>
+  <p class="descripcion">Las películas que llegan este viernes a la gran pantalla. Haz clic en cualquier póster para ampliarlo.</p>
+  <div class="comunidad-acciones solo-admin">
+    <button class="boton" type="button" id="abrirCartelera">✚ NUEVA PELÍCULA EN CARTELERA</button>
+  </div>
+  <form class="perfil-form" id="formCartelera">
+    <h3 class="form-titulo">AÑADIR ESTRENO A LA CARTELERA</h3>
+    <div class="form-grid">
+      <div class="campo full"><label for="pTitulo">Título de la película *</label><input id="pTitulo" maxlength="140" required placeholder="Ej. El Señor de los Anillos: La Guerra de los Rohirrim"></div>
+      <div class="campo"><label for="pFecha">Fecha de estreno (viernes) *</label><input id="pFecha" type="date" required></div>
+      <div class="campo"><label for="pClasificacion">Clasificación por edad</label><select id="pClasificacion"><option value="TP">Todos los públicos (TP)</option><option value="+7">+7</option><option value="+12" selected>+12</option><option value="+16">+16</option><option value="+18">+18</option></select></div>
+      <div class="campo"><label for="pGenero">Género *</label><input id="pGenero" maxlength="80" required placeholder="Ej. Fantasía / Aventura"></div>
+      <div class="campo"><label for="pDuracion">Duración</label><input id="pDuracion" maxlength="40" placeholder="Ej. 134 min"></div>
+      <div class="campo"><label for="pDirector">Dirección</label><input id="pDirector" maxlength="100" placeholder="Nombre del director/a"></div>
+      <div class="campo"><label for="pFoto">Cartel / Póster *</label><input id="pFoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><span class="ayuda">Recomendado formato vertical (2:3). Se optimiza automáticamente.</span></div>
+      <div class="campo full"><label for="pReparto">Reparto principal</label><input id="pReparto" maxlength="200" placeholder="Ej. Actor 1, Actriz 2, Actor 3"></div>
+      <div class="campo full"><label for="pSinopsis">Sinopsis *</label><textarea id="pSinopsis" maxlength="2000" required placeholder="De qué trata la película y detalles importantes..."></textarea></div>
+    </div>
+    <div class="form-botones">
+      <button class="boton" type="submit" id="guardarCartelera">PUBLICAR EN CARTELERA</button>
+      <button class="boton boton-secundario" type="button" id="cancelarCartelera">CANCELAR</button>
+    </div>
+  </form>
+  <div class="cartelera-grid" id="listaCartelera">
+    <div class="vacio" style="grid-column:1/-1">Cargando cartelera...</div>
+  </div>
+</section>
+
+<section class="comunidad privado" id="comunidad">
+  <h2>NINGÚN HÉROE AVENTURA SOLO</h2><p>Conoce a otros jugadores, comparte tus proyectos, encuentra compañeros de campaña y forma parte de una comunidad que entiende tu pasión.</p>
+  <a href="#jugadores" class="boton">CONOCE A LOS JUGADORES</a>
+  <h3 class="subtitulo-seccion" id="galeria">ÁLBUM DE NUESTRAS PARTIDAS</h3><p style="margin-bottom:25px">Momentos, mesas, dados y risas de nuestras aventuras en una página dedicada.</p>
+  <div class="comunidad-acciones"><a href="album.html" class="boton">ABRIR ÁLBUM DE PARTIDAS</a></div>
+</section>
+
+<section class="contenido privado" id="jugadores">
+  <h2 class="titulo">EL SALÓN DE LOS AVENTUREROS</h2><p class="descripcion">Los perfiles son visibles para los miembros con perfil y podéis dejaros mensajes en vuestros muros. Solo el dueño del perfil y el webmaster pueden modificar o eliminar un perfil, y cada comentario solo puede eliminarlo su autor o el webmaster.</p>
+  <p class="estado-api" id="estadoAPI" role="status">Conectando con el salón de aventureros...</p>
+  <div id="slotEdicion"><form class="perfil-form" id="formPerfil">
+    <h3 class="form-titulo" id="tituloFormulario">CREA TU PERFIL DE JUGADOR</h3><div class="form-grid">
+      <div class="campo"><label for="nombre">Nombre de jugador *</label><input id="nombre" maxlength="50" required placeholder="Tu nick o nombre rolero"></div>
+      <div class="campo"><label for="edad">Edad *</label><input id="edad" type="number" min="14" max="120" step="1" required placeholder="Mínimo 14 años"><span class="ayuda">Solo pueden registrarse personas de 14 años o más.</span></div>
+      <div class="campo"><label for="origen">Origen</label><input id="origen" maxlength="80" placeholder="Ciudad, país o reino"></div>
+      <div class="campo"><label for="avatar">Foto / avatar</label><input id="avatar" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><span class="ayuda">Imagen de perfil visible para miembros con perfil; solo modificable por su dueño o el webmaster.</span><span class="ayuda" id="ayudaAvatar"></span></div>
+      <div class="campo"><label for="anio">¿En qué año empezaste a jugar?</label><input id="anio" type="number" min="1900" max="2100" placeholder="Ej. 1998"></div>
+      <div class="campo"><label for="primerJuego">Tu primer juego de rol</label><input id="primerJuego" maxlength="100" placeholder="Ej. Dungeons &amp; Dragons"></div>
+      <div class="campo"><label for="favorito">Juego favorito</label><input id="favorito" maxlength="100" placeholder="Ese que nunca falla"></div>
+      <div class="campo"><label for="odiado">Juego más odiado</label><input id="odiado" maxlength="100" placeholder="Aquí no juzgamos... mucho"></div>
+      <div class="campo"><label for="masJugado">Juego al que más has jugado</label><input id="masJugado" maxlength="100" placeholder="Tu clásico de siempre"></div>
+      <div class="campo"><label for="rolPreferido">Tu papel preferido</label><select id="rolPreferido"><option value="">Selecciona una opción</option><option>Jugador / Jugadora</option><option>Director / Directora de juego</option><option>Ambos por igual</option><option>Me gusta probar de todo</option></select></div>
+      <div class="campo full"><label for="estilo">¿Qué te gusta de una partida?</label><input id="estilo" maxlength="180" placeholder="Interpretación, exploración, combate, misterio, terror..."></div>
+      <div class="campo full"><label for="bioJugador">Cuéntanos algo sobre ti</label><textarea id="bioJugador" maxlength="700" placeholder="Tu trayectoria, tus anécdotas, tu forma de jugar..."></textarea></div>
+      <div class="campo full"><label for="lema">Tu lema como jugador</label><input id="lema" maxlength="180" placeholder="Una frase que te represente en la mesa"></div>
+      <div class="campo full"><label for="busco">¿Qué aventuras buscas?</label><input id="busco" maxlength="220" placeholder="Juegos, ambientaciones o campañas que te gustaría probar"></div>
+      <div class="campo full"><label for="personajes">Galería de personajes (PJ)</label><input id="personajes" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><span class="ayuda">Puedes seleccionar varias imágenes. Cada archivo admite hasta 8 MB.</span><span class="ayuda" id="ayudaPersonajes"></span></div>
+      <div class="campo full"><label for="fichas">Fichas actualizadas de tus personajes</label><input id="fichas" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.odt,.txt"><span class="ayuda">Puedes adjuntar PDFs, imágenes o documentos. Cada archivo admite hasta 8 MB; máximo 20 MB en total.</span><span class="ayuda" id="ayudaFichas"></span></div>
+      <div class="campo full"><label for="redes">Enlace público (opcional)</label><input id="redes" type="url" maxlength="250" placeholder="https://..."><span class="ayuda">Por ejemplo, Twitch, blog o perfil rolero. No introduzcas datos privados.</span></div>
+      <div class="campo full"><label class="aviso-legal-form"><input type="checkbox" id="aceptoPerfil" required><span>Declaro que tengo 14 años o más, he leído la <a href="seguridad.html#privacidad">Política de privacidad</a> y acepto que los datos, fotografías, personajes y fichas que envío se publiquen para miembros con perfil y solo puedan ser modificados o eliminados por mí o por el webmaster. Confirmo que tengo derecho a compartir los archivos e imágenes que aporto.</span></label></div>
+    </div>
+    <div class="form-botones"><button class="boton" type="submit" id="guardarPerfil">GUARDAR PERFIL</button><button class="boton boton-secundario" type="button" id="cancelarFormulario">CANCELAR</button></div>
+    <p class="pie-form">Tu perfil podrá ser visto por personas con perfil; solo tú (el dueño) o el webmaster podréis modificarlo o eliminarlo. Al terminar se te mostrará una clave de acceso: guárdala, la necesitarás para editar tu perfil desde otros dispositivos. Evita subir información personal sensible.</p>
+  </form></div>
+  <div class="lista-jugadores" id="listaJugadores"></div><div class="perfil-detalle" id="detallePerfil"></div>
+</section>
+
+<section class="contenido contacto" id="contacto">
+  <h2 class="titulo">CONTACTA CON NOSOTROS</h2><p>¿Quieres participar en una partida? ¿Tienes una propuesta o quieres dirigir una aventura?</p><p>Escríbenos y descubre cómo formar parte de Siviernesjuegas.</p>
+  <form class="form-contacto" id="formContacto"><div class="form-grid">
+    <div class="campo"><label for="cNombre">Tu nombre *</label><input id="cNombre" maxlength="80" required placeholder="Cómo te llamas"></div>
+    <div class="campo"><label for="cEmail">Tu correo *</label><input id="cEmail" type="email" maxlength="120" required placeholder="para poder responderte"></div>
+    <div class="campo"><label for="cMensaje">Mensaje *</label><textarea id="cMensaje" maxlength="3000" required style="min-height:140px" placeholder="Cuéntanos qué te gustaría jugar, dirigir o proponer..."></textarea></div>
+    <input class="honey" id="cHoney" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+  </div>
+  <label class="aviso-legal-form"><input type="checkbox" id="aceptoContacto" required><span>He leído la <a href="seguridad.html#privacidad">Política de privacidad</a> y autorizo el tratamiento de mis datos para gestionar y responder a este mensaje.</span></label>
+  <div class="form-botones"><button class="boton" type="submit" id="enviarContacto">ENVIAR MENSAJE</button></div><p class="msg-contacto" id="msgContacto" role="status"></p></form>
+</section>
+</main>
+
+<footer>
+  <strong>SI VIERNES, JUEGAS</strong><p>Una comunidad para vivir historias extraordinarias.</p><p>© 2026 Siviernesjuegas.com</p>
+  <div class="legal-enlaces"><a href="seguridad.html#aviso-legal">Aviso legal</a><a href="seguridad.html#privacidad">Privacidad</a><a href="seguridad.html#cookies">Cookies</a><a href="seguridad.html">Seguridad</a><a href="#" id="abrirCookies">Configurar cookies</a></div>
+  <p><a href="mailto:tuvecinoyamigo@gmail.com" style="color:var(--dorado)">Contactar con el responsable</a></p>
+  <p><button type="button" class="enlace-admin" id="enlaceAdmin">Acceso webmaster</button></p>
+</footer>
+
+<div class="cookie-modal" id="claveModal" role="dialog" aria-modal="true" aria-labelledby="claveTitulo">
+  <div class="cookie-panel">
+    <h2 id="claveTitulo">¡Perfil creado!</h2>
+    <p>Esta es tu <strong>clave de acceso</strong>. Sirve para entrar en la web desde cualquier dispositivo y para editar o eliminar tu perfil. No se puede recuperar si la pierdes: guárdala en un lugar seguro.</p>
+    <div class="clave-caja" id="claveTexto"></div>
+    <div class="cookie-botones" style="margin-top:0">
+      <button type="button" class="cookie-btn config" id="claveCopiar">Copiar clave</button>
+      <button type="button" class="cookie-btn config" id="claveDescargar">Descargar .txt</button>
+    </div>
+    <label class="clave-aviso"><input type="checkbox" id="claveGuardada"><span>He guardado mi clave de acceso.</span></label>
+    <div class="cookie-botones" style="margin-top:0"><button type="button" class="cookie-btn" id="claveContinuar" disabled>Entrar en la web</button></div>
+  </div>
+</div>
+
+<div class="visor" id="visor" role="dialog" aria-label="Foto ampliada"><button class="visor-cerrar" id="cerrarVisor" aria-label="Cerrar">×</button><img id="visorImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><p id="visorPie"></p></div>
+
+<!-- BOTÓN FLOTANTE DE MÚSICA DE TABERNA (HIMNO LOS VIERNES + TABERNA DESPUÉS) -->
+<div id="svj-tavern-widget" role="region" aria-label="Música ambiental de taberna">
+  <button id="svj-tavern-btn" type="button" title="Activar música de taberna" aria-label="Activar o pausar música ambiental de taberna">
+    <span id="svj-tavern-icon" aria-hidden="true">🎵</span>
+  </button>
+  <div class="svj-tavern-info">
+    <span class="svj-tavern-title" id="svj-tavern-title">Taberna</span>
+    <span class="svj-tavern-status" id="svj-tavern-status">Silencio</span>
+  </div>
+  <input type="range" id="svj-tavern-vol" min="0" max="1" step="0.05" value="0.5" aria-label="Volumen de la música de taberna" title="Volumen">
+</div>
+<!-- Audio del himno para los viernes (guarda el archivo como himno-viernes.mp3 en la raíz de tu web) -->
+<audio id="svj-friday-anthem" src="himno-viernes.mp3" preload="metadata"></audio>
+<div id="svj-yt-host" aria-hidden="true">
+  <div id="svj-yt-player"></div>
+</div>
+
+<!-- AVISO DE COOKIES -->
+<div class="cookie-aviso" id="cookieAviso" role="dialog" aria-live="polite" aria-labelledby="cookieTitulo">
+  <div class="cookie-aviso-interior">
+    <div class="cookie-texto">
+      <h2 id="cookieTitulo">🍪 Tu privacidad en la taberna</h2>
+      <p>Usamos almacenamiento técnico necesario para que la web funcione. Si en el futuro añadimos analítica o contenido de terceros, solo se activará con tu permiso. Puedes aceptar, rechazar o configurar tus preferencias. Más información en la <a href="seguridad.html#cookies" id="verPoliticaCookies">Política de cookies</a>.</p>
+    </div>
+    <div class="cookie-botones">
+      <button type="button" class="cookie-btn" id="cookieRechazar">Rechazar no necesarias</button>
+      <button type="button" class="cookie-btn" id="cookieAceptar">Aceptar todas</button>
+      <button type="button" class="cookie-btn config" id="cookieConfigurar">Configurar</button>
+    </div>
+  </div>
+</div>
+
+<div class="cookie-modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieModalTitulo">
+  <div class="cookie-panel">
+    <h2 id="cookieModalTitulo">Configurar cookies</h2>
+    <p>Elige qué categorías permites. Tu decisión se guarda en este navegador y puedes cambiarla cuando quieras desde «Configurar cookies», en el pie de página. Consulta la <a href="seguridad.html#cookies" id="verPoliticaCookies2">Política de cookies</a>.</p>
+    <div class="cookie-cat"><div class="cookie-cat-cab"><strong>Necesarias</strong><span class="siempre">Siempre activas</span></div><p>Permiten el funcionamiento de la web: guardar las claves de edición de tus perfiles, la sesión de administración y esta misma elección. No se pueden desactivar.</p></div>
+    <div class="cookie-cat"><div class="cookie-cat-cab"><strong>Analítica</strong><label class="cookie-interruptor"><input type="checkbox" id="cookieAnalitica" aria-label="Permitir analítica"><span></span></label></div><p>Medirían el uso de la web para mejorarla. Actualmente no se utiliza ninguna herramienta de analítica.</p></div>
+    <div class="cookie-cat"><div class="cookie-cat-cab"><strong>Contenido de terceros</strong><label class="cookie-interruptor"><input type="checkbox" id="cookieTerceros" aria-label="Permitir contenido de terceros"><span></span></label></div><p>Servirían para incrustar vídeos, mapas o redes sociales. Actualmente no se incrusta ningún contenido de terceros.</p></div>
+    <div class="cookie-botones">
+      <button type="button" class="cookie-btn" id="cookieRechazarModal">Rechazar no necesarias</button>
+      <button type="button" class="cookie-btn" id="cookieAceptarModal">Aceptar todas</button>
+      <button type="button" class="cookie-btn config" id="cookieGuardar">Guardar selección</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* AUTOMATIZACIÓN NAVIDEÑA (12 DE DICIEMBRE A 9 DE ENERO) */
+(function(){
+  const hoy = new Date();
+  const mes = hoy.getMonth(); // Enero = 0, Diciembre = 11
+  const dia = hoy.getDate();
+
+  window.SVJ_ES_NAVIDAD = (mes === 11 && dia >= 12) || (mes === 0 && dia <= 9);
+
+  if (!window.SVJ_ES_NAVIDAD) return;
+
+  document.body.classList.add('navidad');
+
+  // 1. Luces navideñas bajo la cabecera
+  const header = document.querySelector('header');
+  if (header) {
+    const tiraLuces = document.createElement('div');
+    tiraLuces.className = 'svj-luces-navidad';
+    tiraLuces.setAttribute('aria-hidden', 'true');
+    const cantidadLuces = window.innerWidth < 650 ? 14 : 28;
+    for (let i = 0; i < cantidadLuces; i++) {
+      const luz = document.createElement('span');
+      luz.className = 'svj-luz';
+      tiraLuces.appendChild(luz);
+    }
+    header.appendChild(tiraLuces);
+  }
+
+  // 2. Nieve cayendo suavemente
+  const contenedorNieve = document.createElement('div');
+  contenedorNieve.id = 'svj-nieve-contenedor';
+  contenedorNieve.setAttribute('aria-hidden', 'true');
+  const coposSimbolos = ['❄', '❅', '❆'];
+  const totalCopos = window.innerWidth < 650 ? 22 : 40;
+
+  for (let i = 0; i < totalCopos; i++) {
+    const copo = document.createElement('div');
+    copo.className = 'svj-copo';
+    copo.textContent = coposSimbolos[i % coposSimbolos.length];
+    copo.style.left = (Math.random() * 100) + 'vw';
+    copo.style.animationDuration = (Math.random() * 6 + 6) + 's';
+    copo.style.animationDelay = (Math.random() * 6) + 's';
+    copo.style.fontSize = (Math.random() * 10 + 10) + 'px';
+    copo.style.opacity = (Math.random() * 0.65 + 0.25).toFixed(2);
+    contenedorNieve.appendChild(copo);
+  }
+  document.body.appendChild(contenedorNieve);
+})();
+</script>
+
+<script>
+/* GESTIÓN DE IMÁGENES DE PORTADA:
+- En Navidad (12 dic - 9 ene): muestra únicamente la imagen navideña e inclusiva.
+- El resto del año: alterna cada 7 segundos entre la imagen clásica y la inclusiva.
+   IMPORTANTE: Pega aquí los "Enlaces directos" de ImgBB (los que empiezan por https://i.ibb.co/...) */
+(function(){
+  const URL_CLASICA   = 'vikingos-antigua.jpg';
+  const URL_INCLUSIVA = 'vikingos-inclusiva.jpg';
+  const URL_NAVIDAD   = 'vikingos-navidad.jpg';
+
+  const bg1 = document.getElementById('portadaBg1');
+  const bg2 = document.getElementById('portadaBg2');
+  if (!bg1 || !bg2) return;
+
+  // Si es Navidad, dejamos fija únicamente la navideña
+  if (window.SVJ_ES_NAVIDAD) {
+    bg1.style.backgroundImage = `url('${URL_NAVIDAD}')`;
+    bg1.classList.add('activa');
+    bg2.classList.remove('activa');
+    return;
+  }
+
+  // Fuera de Navidad: alterna entre la clásica y la inclusiva cada 7 segundos
+  const imagenes = [URL_CLASICA, URL_INCLUSIVA];
+  let indice = 0;
+  let usandoCapa1 = true;
+
+  bg1.style.backgroundImage = `url('${imagenes[0]}')`;
+  bg2.style.backgroundImage = `url('${imagenes[1]}')`;
+
+  setInterval(() => {
+    indice = (indice + 1) % imagenes.length;
+    if (usandoCapa1) {
+      bg2.style.backgroundImage = `url('${imagenes[indice]}')`;
+      bg2.classList.add('activa');
+      bg1.classList.remove('activa');
+    } else {
+      bg1.style.backgroundImage = `url('${imagenes[indice]}')`;
+      bg1.classList.add('activa');
+      bg2.classList.remove('activa');
+    }
+    usandoCapa1 = !usandoCapa1;
+  }, 7000);
+})();
+</script>
+
+<script>
+/* MENÚ HAMBURGUESA PARA MÓVIL */
+(function(){
+  const btn = document.getElementById('btnMenuMovil');
+  const navCont = document.getElementById('cabeceraNav');
+  if (!btn || !navCont) return;
+
+  function alternarMenu(forzarCerrar) {
+    const abrir = forzarCerrar === false ? false : !navCont.classList.contains('abierto');
+    navCont.classList.toggle('abierto', abrir);
+    btn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    btn.setAttribute('aria-label', abrir ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    btn.textContent = abrir ? '✕' : '☰';
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    alternarMenu();
+  });
+
+  navCont.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('click', () => alternarMenu(false));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (navCont.classList.contains('abierto') && !navCont.contains(e.target) && !btn.contains(e.target)) {
+      alternarMenu(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navCont.classList.contains('abierto')) {
+      alternarMenu(false);
+      btn.focus();
+    }
+  });
+})();
+</script>
+
+<script>
+/* MÚSICA DE TABERNA Y HIMNO DE VIERNES
+- Los viernes (getDay() === 5): al pulsar Play suena primero "himno-viernes.mp3".
+     Al terminar el himno, pasa automáticamente a sonar la música de taberna en bucle.
+- El resto de días de la semana: suena directamente la música de taberna. */
+(function(){
+  const ES_VIERNES = (new Date().getDay() === 5);
+  const ES_NAVIDAD = !!window.SVJ_ES_NAVIDAD;
+  const VIDEO_ID = ES_NAVIDAD ? 'lh1pUP-D8-8' : 'pgLjYsVP4H0';
+
+  const ICONO_REPOSO_TABERNA = ES_NAVIDAD ? '🎄' : '🎵';
+  const ICONO_HIMNO = '🎲';
+  const ICONO_SONANDO = '🔥';
+
+  const btn = document.getElementById('svj-tavern-btn');
+  const icon = document.getElementById('svj-tavern-icon');
+  const title = document.getElementById('svj-tavern-title');
+  const status = document.getElementById('svj-tavern-status');
+  const widget = document.getElementById('svj-tavern-widget');
+  const volSlider = document.getElementById('svj-tavern-vol');
+  const anthemAudio = document.getElementById('svj-friday-anthem');
+
+  // Estado inicial de la etiqueta
+  let himnoCompletado = !ES_VIERNES; // Si no es viernes, se salta directamente a la taberna
+  let himnoEnCurso = false;
+
+  function actualizarCabeceraReposada() {
+    if (ES_VIERNES && !himnoCompletado) {
+      icon.textContent = ICONO_HIMNO;
+      if (title) title.textContent = 'Himno de Viernes';
+      btn.title = 'Escuchar el himno de Si Viernes, Juegas y música de taberna';
+      btn.setAttribute('aria-label', 'Escuchar el himno de Si Viernes, Juegas y música de taberna');
+    } else {
+      icon.textContent = ICONO_REPOSO_TABERNA;
+      if (title) title.textContent = ES_NAVIDAD ? 'Taberna Navideña' : 'Taberna';
+      btn.title = ES_NAVIDAD ? 'Activar música navideña de taberna' : 'Activar música de taberna';
+      btn.setAttribute('aria-label', ES_NAVIDAD ? 'Activar o pausar música navideña de taberna' : 'Activar o pausar música ambiental de taberna');
+    }
+  }
+
+  actualizarCabeceraReposada();
+
+  let ytPlayer = null;
+  let apiLoaded = false;
+  let apiReady = false;
+  let playerReady = false;
+  let wantPlay = false;
+
+  function currentVolumeFloat() {
+    return Math.max(0, Math.min(1, parseFloat(volSlider.value || '0.5')));
+  }
+
+  function currentVolumeYT() {
+    return Math.round(currentVolumeFloat() * 100);
+  }
+
+  if (anthemAudio) {
+    anthemAudio.volume = currentVolumeFloat();
+  }
+
+  function setPlayingUI(playing, modoHimno) {
+    if (playing) {
+      widget.classList.add('playing');
+      icon.textContent = ICONO_SONANDO;
+      if (modoHimno) {
+        if (title) title.textContent = 'Himno de Viernes';
+        status.textContent = '¡Hoy es viernes!';
+      } else {
+        if (title) title.textContent = ES_NAVIDAD ? 'Taberna Navideña' : 'Taberna';
+        status.textContent = ES_NAVIDAD ? 'Navidad sonando...' : 'Sonando...';
+      }
+    } else {
+      widget.classList.remove('playing');
+      actualizarCabeceraReposada();
+      status.textContent = wantPlay ? 'Cargando...' : 'Pausado';
+    }
+  }
+
+  function loadYouTubeAPI() {
+    if (apiLoaded) return;
+    apiLoaded = true;
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.async = true;
+    document.head.appendChild(tag);
+  }
+
+  function ensureYTPlayer() {
+    if (ytPlayer) {
+      if (playerReady) {
+        ytPlayer.setVolume(currentVolumeYT());
+        if (wantPlay) ytPlayer.playVideo();
+        else ytPlayer.pauseVideo();
+      }
+      return;
+    }
+    if (!apiReady || !window.YT || !window.YT.Player) {
+      status.textContent = 'Cargando...';
+      loadYouTubeAPI();
+      return;
+    }
+    ytPlayer = new window.YT.Player('svj-yt-player', {
+      height: '1',
+      width: '1',
+      videoId: VIDEO_ID,
+      playerVars: {
+        autoplay: 0,
+        controls: 0,
+        rel: 0,
+        playsinline: 1
+      },
+      events: {
+        onReady: function(event) {
+          playerReady = true;
+          event.target.setVolume(currentVolumeYT());
+          if (wantPlay && himnoCompletado) {
+            event.target.playVideo();
+          }
+        },
+        onStateChange: function(event) {
+          if (event.data === window.YT.PlayerState.PLAYING) {
+            setPlayingUI(true, false);
+          } else if (event.data === window.YT.PlayerState.PAUSED || event.data === window.YT.PlayerState.ENDED) {
+            if (event.data === window.YT.PlayerState.ENDED && wantPlay) {
+              event.target.seekTo(0, true);
+              event.target.playVideo();
+            } else {
+              wantPlay = false;
+              setPlayingUI(false, false);
+            }
+          }
+        },
+        onError: function() {
+          wantPlay = false;
+          widget.classList.remove('playing');
+          actualizarCabeceraReposada();
+          status.textContent = 'No disponible';
+        }
+      }
+    });
+  }
+
+  function iniciarTabernaYouTube() {
+    himnoEnCurso = false;
+    himnoCompletado = true;
+    setPlayingUI(false, false);
+    ensureYTPlayer();
+    if (ytPlayer && playerReady) {
+      ytPlayer.setVolume(currentVolumeYT());
+      ytPlayer.playVideo();
+    }
+  }
+
+  // Eventos del himno de los viernes
+  if (anthemAudio) {
+    anthemAudio.addEventListener('playing', () => {
+      himnoEnCurso = true;
+      setPlayingUI(true, true);
+    });
+
+    anthemAudio.addEventListener('ended', () => {
+      // Al acabar el himno del viernes, enlaza automáticamente con la música de taberna
+      if (wantPlay) {
+        iniciarTabernaYouTube();
+      } else {
+        himnoEnCurso = false;
+        himnoCompletado = true;
+        setPlayingUI(false, false);
+      }
+    });
+
+    anthemAudio.addEventListener('error', () => {
+      // Si todavía no se ha subido himno-viernes.mp3 o falla, pasa directamente a la taberna sin bloquear el botón
+      if (wantPlay) {
+        iniciarTabernaYouTube();
+      }
+    });
+  }
+
+  window.onYouTubeIframeAPIReady = function() {
+    apiReady = true;
+    if (wantPlay && himnoCompletado) {
+      ensureYTPlayer();
+    }
+  };
+
+  btn.addEventListener('click', () => {
+    wantPlay = !wantPlay;
+
+    if (wantPlay) {
+      // Si es viernes y aún no se ha escuchado el himno en esta visita, suena primero el himno
+      if (ES_VIERNES && !himnoCompletado && anthemAudio) {
+        // Precargamos la API de YouTube en segundo plano para que el salto a la taberna sea instantáneo al acabar
+        loadYouTubeAPI();
+        anthemAudio.volume = currentVolumeFloat();
+        setPlayingUI(false, true);
+        anthemAudio.play().catch(() => {
+          iniciarTabernaYouTube();
+        });
+      } else {
+        iniciarTabernaYouTube();
+      }
+    } else {
+      // Pausar lo que esté sonando
+      if (himnoEnCurso && anthemAudio) {
+        anthemAudio.pause();
+        himnoEnCurso = false;
+        setPlayingUI(false, true);
+      } else {
+        if (ytPlayer && playerReady) {
+          ytPlayer.pauseVideo();
+        }
+        setPlayingUI(false, false);
+      }
+    }
+  });
+
+  volSlider.addEventListener('input', () => {
+    if (anthemAudio) {
+      anthemAudio.volume = currentVolumeFloat();
+    }
+    if (ytPlayer && playerReady && typeof ytPlayer.setVolume === 'function') {
+      ytPlayer.setVolume(currentVolumeYT());
+    }
+  });
+})();
+</script>
+
+<script>
+/* CONSENTIMIENTO DE COOKIES */
+(function(){
+  const CLAVE='svj_cookies_v1';
+  const g=id=>document.getElementById(id);
+  function leer(){try{const d=JSON.parse(localStorage.getItem(CLAVE));return d&&typeof d==='object'?d:null;}catch(e){return null;}}
+  function guardar(analitica,terceros){
+    const datos={analitica:!!analitica,terceros:!!terceros,fecha:new Date().toISOString()};
+    try{localStorage.setItem(CLAVE,JSON.stringify(datos));}catch(e){}
+    window.svjConsent=datos;
+    document.dispatchEvent(new CustomEvent('svj-cookies',{detail:datos}));
+    cerrarTodo();
+  }
+  function mostrarAviso(){g('cookieAviso').classList.add('visible');}
+  function cerrarTodo(){g('cookieAviso').classList.remove('visible');g('cookieModal').classList.remove('visible');}
+  function abrirModal(){
+    const c=leer();
+    g('cookieAnalitica').checked=!!(c&&c.analitica);
+    g('cookieTerceros').checked=!!(c&&c.terceros);
+    g('cookieAviso').classList.remove('visible');
+    g('cookieModal').classList.add('visible');
+    g('cookieGuardar').focus();
+  }
+  const previa=leer();
+  window.svjConsent=previa||{analitica:false,terceros:false};
+  if(!previa)mostrarAviso();
+  g('cookieAceptar').addEventListener('click',()=>guardar(true,true));
+  g('cookieRechazar').addEventListener('click',()=>guardar(false,false));
+  g('cookieAceptarModal').addEventListener('click',()=>guardar(true,true));
+  g('cookieRechazarModal').addEventListener('click',()=>guardar(false,false));
+  g('cookieConfigurar').addEventListener('click',abrirModal);
+  g('cookieGuardar').addEventListener('click',()=>guardar(g('cookieAnalitica').checked,g('cookieTerceros').checked));
+  g('abrirCookies').addEventListener('click',e=>{e.preventDefault();abrirModal();});
+  g('verPoliticaCookies').addEventListener('click',()=>{g('cookieAviso').classList.remove('visible');});
+  g('verPoliticaCookies2').addEventListener('click',()=>{g('cookieModal').classList.remove('visible');if(!leer())mostrarAviso();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&g('cookieModal').classList.contains('visible')){g('cookieModal').classList.remove('visible');if(!leer())mostrarAviso();}});
+})();
+</script>
+
+<script>
+const API_URL = 'https://siviernesjuegas-api.tuvecinoyamigo.workers.dev';
+const TOKEN_PREFIX = 'svj_perfil_token_';
+const ADMIN_KEY = 'svj_admin_clave';
+const ACTIVIDADES_CACHE_KEY = 'svj_actividades_cache';
+const NOTICIAS_CACHE_KEY = 'svj_noticias_cache';
+const CARTELERA_LOCAL_KEY = 'svj_cartelera_local_v1';
+const campos = ['nombre','edad','origen','anio','primerJuego','favorito','odiado','masJugado','rolPreferido','estilo','bioJugador','lema','busco','redes'];
+let perfilEditando = null, detalleAbierto = null, perfilesCache = [], esAdmin = false, sesion = null;
+const SESION_KEY = 'svj_sesion';
+const $ = id => document.getElementById(id);
+const estado = mensaje => { $('estadoAPI').textContent = mensaje; };
+function escapar(valor=''){return String(valor).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function valor(id){return $(id).value.trim();}
+function urlArchivo(archivo){if(!archivo)return '';if(archivo.datos)return archivo.datos;if(archivo.url){try{return new URL(archivo.url,API_URL).href;}catch{return '';}}return '';}
+function urlSegura(enlace){try{const u=new URL(enlace);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}}
+async function api(ruta,opciones={}){const respuesta=await fetch(API_URL+ruta,{...opciones,headers:{...(opciones.headers||{}),...(opciones.body?{'Content-Type':'application/json'}:{})}});let datos;try{datos=await respuesta.json();}catch{const er=new Error('El servidor ha devuelto una respuesta no válida.');er.status=respuesta.status;throw er;}if(!respuesta.ok){const er=new Error(datos.error||`Error del servidor (${respuesta.status}).`);er.status=respuesta.status;throw er;}return datos;}
+function leerArchivo(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({nombre:file.name,tipo:file.type||'application/octet-stream',datos:reader.result});reader.onerror=()=>reject(reader.error||new Error('No se pudo leer un archivo.'));reader.readAsDataURL(file);});}
+async function archivosSeleccionados(inputId){return Promise.all(Array.from($(inputId).files).map(leerArchivo));}
+function tokenDe(id){return localStorage.getItem(TOKEN_PREFIX+id);}
+function guardarToken(id,token){localStorage.setItem(TOKEN_PREFIX+id,token);}
+function puedeGestionarPerfil(id){return !!(esAdmin||tokenDe(id));}
+function mostrarFormulario(perfil=null){
+  perfilEditando=perfil?perfil.id:null;$('formPerfil').classList.add('visible');
+  $('tituloFormulario').textContent=perfil?(esAdmin&&!tokenDe(perfil.id)?'EDITAR PERFIL (WEBMASTER)':'EDITAR PERFIL'):'CREA TU PERFIL DE JUGADOR';$('guardarPerfil').textContent=perfil?'ACTUALIZAR PERFIL':'GUARDAR PERFIL';
+  campos.forEach(c=>$(c).value=perfil?.[c]??'');$('avatar').value='';$('personajes').value='';$('fichas').value='';
+  $('aceptoPerfil').checked=false;
+  $('ayudaAvatar').textContent=perfil?.avatar?'Ya hay un avatar guardado. Si eliges otro, lo sustituirá.':'';
+  $('ayudaPersonajes').textContent=perfil?.personajes?.length?`Ya hay ${perfil.personajes.length} imagen(es). Las nuevas se añadirán a la galería.`:'';
+  $('ayudaFichas').textContent=perfil?.fichas?.length?`Ya hay ${perfil.fichas.length} ficha(s). Los nuevos archivos se añadirán.`:'';
+  $('formPerfil').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function ocultarFormulario(){$('slotEdicion').appendChild($('formPerfil'));$('formPerfil').classList.remove('visible');$('formPerfil').reset();perfilEditando=null;$('ayudaAvatar').textContent='';$('ayudaPersonajes').textContent='';$('ayudaFichas').textContent='';}
+function renderizarLista(perfiles){
+  const contenedor=$('listaJugadores');if(!perfiles.length){contenedor.innerHTML='<div class="vacio" style="grid-column:1/-1">Todavía no hay aventureros registrados.<br>¡Sé el primero en dejar tu nombre en el salón!</div>';return;}
+  contenedor.innerHTML=perfiles.map(p=>{const avatar=urlArchivo(p.avatar),mio=!!tokenDe(p.id),gestionable=puedeGestionarPerfil(p.id);return `<article class="tarjeta-jugador">${avatar?`<img class="avatar-jugador" width="112" height="112" loading="lazy" src="${escapar(avatar)}" alt="Avatar de ${escapar(p.nombre)}">`:'<div class="avatar-jugador avatar-vacio">⚔</div>'}<h3>${escapar(p.nombre)}</h3><p>${[p.edad?escapar(p.edad)+' años':'',p.origen?escapar(p.origen):''].filter(Boolean).join(' · ')||'Aventurero sin identificar'}</p>${p.favorito?`<span class="etiqueta">Favorito: ${escapar(p.favorito)}</span>`:''}${p.rolPreferido?`<span class="etiqueta">${escapar(p.rolPreferido)}</span>`:''}<p>${escapar(p.lema||'Que los dados decidan el destino.')}</p><button class="boton boton-pequeno" onclick="verPerfil(${Number(p.id)})">VER PERFIL</button>${mio?'<span class="etiqueta">TU PERFIL</span>':(gestionable?'<span class="etiqueta">WEBMASTER</span>':'')}</article>`;}).join('');
+}
+async function cargarLista(){
+  try{
+    let perfiles=[];
+    if(esAdmin||sesion){
+      try{
+        perfiles=await api('/api/perfiles',{headers:hSesion()});
+      }catch(e){
+        if(!esAdmin&&sesion&&e.status===403){
+          perfiles=[await api('/api/perfiles/'+encodeURIComponent(sesion.id),{headers:bearer(sesion.token)})];
+        }else{
+          throw e;
+        }
+      }
+    }
+    perfilesCache=perfiles;
+    renderizarLista(perfiles);
+    if(esAdmin)estado(`Modo webmaster: perfiles registrados ${perfiles.length}. Puedes ver, editar y eliminar cualquiera.`);
+    else if(sesion)estado(`Perfiles visibles para miembros con perfil: ${perfiles.length}. Entra en cualquiera para ver sus datos o dejarle un mensaje.`);
+  }catch(e){
+    estado('No se han podido cargar los perfiles: '+e.message);
+    $('listaJugadores').innerHTML=`<div class="vacio">No se pudieron cargar los perfiles.<br>${escapar(e.message)}<br>Recarga la página para volver a intentarlo.</div>`;
+  }
+}
+function dato(titulo,contenido){return `<div class="dato"><strong>${escapar(titulo)}</strong><span>${contenido?escapar(contenido):'—'}</span></div>`;}
+
+/* COMENTARIOS EN PERFILES */
+function formatoFechaComentario(iso){
+  if(!iso)return '';
+  const d=new Date(iso);
+  if(isNaN(d))return '';
+  return d.toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+}
+
+function pintarComentariosPerfil(idPerfil,comentarios){
+  const cont=$('listaComentariosPerfil');
+  if(!cont)return;
+  if(!comentarios||!comentarios.length){
+    cont.innerHTML='<div class="vacio" style="padding:20px">Todavía no hay comentarios en este perfil. ¡Sé el primero en dejar un mensaje!</div>';
+    return;
+  }
+  cont.innerHTML=comentarios.map(c=>{
+    const esAutor=sesion&&String(c.autorId)===String(sesion.id);
+    const puedeBorrar=esAdmin||esAutor;
+    const fecha=formatoFechaComentario(c.creado);
+    return `<article class="comentario-item${c.esWebmaster?' webmaster':''}">
+      <div class="comentario-cab">
+        <span class="comentario-autor">${escapar(c.autorNombre||'Aventurero')}${c.esWebmaster?'<span class="comentario-badge">Webmaster</span>':''}</span>
+        ${fecha?`<span class="comentario-fecha">${escapar(fecha)}</span>`:''}
+      </div>
+      <p class="comentario-texto">${escapar(c.texto||'')}</p>
+      ${puedeBorrar?`<div class="comentario-acciones"><button type="button" class="boton boton-secundario boton-pequeno" onclick="eliminarComentarioPerfil(${Number(idPerfil)},'${escapar(c.id)}')">ELIMINAR COMENTARIO</button></div>`:''}
+    </article>`;
+  }).join('');
+}
+
+async function cargarComentariosPerfil(idPerfil){
+  const cont=$('listaComentariosPerfil');
+  if(!cont)return;
+  try{
+    const lista=await api('/api/perfiles/'+encodeURIComponent(idPerfil)+'/comentarios',{headers:hSesion()});
+    pintarComentariosPerfil(idPerfil,lista);
+  }catch(e){
+    cont.innerHTML=`<div class="vacio" style="padding:18px">No se pudieron cargar los comentarios: ${escapar(e.message)}</div>`;
+  }
+}
+
+async function publicarComentarioPerfil(e,idPerfil){
+  e.preventDefault();
+  const input=$('textoNuevoComentario'),btn=$('btnEnviarComentario'),msg=$('msgComentarioPerfil');
+  if(!input||!btn)return;
+  const texto=input.value.trim();
+  if(!texto)return;
+  btn.disabled=true;
+  btn.textContent='PUBLICANDO...';
+  if(msg){msg.className='msg-contacto';msg.textContent='';}
+  try{
+    await api('/api/perfiles/'+encodeURIComponent(idPerfil)+'/comentarios',{
+      method:'POST',
+      headers:hSesion(),
+      body:JSON.stringify({texto})
+    });
+    input.value='';
+    await cargarComentariosPerfil(idPerfil);
+  }catch(err){
+    if(msg){msg.className='msg-contacto error';msg.textContent=err.message||'No se pudo publicar el comentario.';}
+    else alert(err.message||'No se pudo publicar el comentario.');
+  }finally{
+    btn.disabled=false;
+    btn.textContent='PUBLICAR COMENTARIO';
+  }
+}
+
+async function eliminarComentarioPerfil(idPerfil,idComentario){
+  if(!confirm('¿Seguro que quieres eliminar este comentario?'))return;
+  try{
+    await api('/api/perfiles/'+encodeURIComponent(idPerfil)+'/comentarios/'+encodeURIComponent(idComentario),{
+      method:'DELETE',
+      headers:hSesion()
+    });
+    await cargarComentariosPerfil(idPerfil);
+  }catch(err){
+    alert('No se pudo eliminar el comentario: '+err.message);
+  }
+}
+
+async function verPerfil(id){
+  try{const p=await api('/api/perfiles/'+encodeURIComponent(id),{headers:hSesion()});detalleAbierto=id;const avatar=urlArchivo(p.avatar);
+    const galeria=(p.personajes||[]).map((img,i)=>{const src=urlArchivo(img);return `<article class="pj-card">${src?`<img width="200" height="180" loading="lazy" src="${escapar(src)}" alt="Personaje ${i+1}">`:''}<h4>Personaje ${i+1}</h4><p>Imagen compartida por ${escapar(p.nombre)}</p></article>`;}).join('');
+    const archivos=(p.fichas||[]).map(f=>{const href=urlArchivo(f);return `<div class="dato"><strong>Ficha adjunta</strong><span>${escapar(f.nombre)} · ${escapar(f.tipo)}</span>${href?`<a class="archivo-pj" href="${escapar(href)}" target="_blank" rel="noopener noreferrer" download="${escapar(f.nombre)}">Descargar ficha</a>`:'<span>Archivo no disponible</span>'}</div>`;}).join('');
+    const redes=p.redes?urlSegura(p.redes):'',soyPropietario=!!tokenDe(id),puedeEditarOBorrar=puedeGestionarPerfil(id),esSoloWebmaster=esAdmin&&!soyPropietario,puedeComentar=!!(esAdmin||sesion);
+    $('detallePerfil').innerHTML=`<div class="detalle-cabecera">${avatar?`<img class="avatar-jugador" width="125" height="125" src="${escapar(avatar)}" alt="Avatar">`:'<div class="avatar-jugador avatar-vacio">⚔</div>'}<div><h3>${escapar(p.nombre)}</h3><p>${[p.edad?escapar(p.edad)+' años':'',p.origen?escapar(p.origen):''].filter(Boolean).join(' · ')}</p><p>${escapar(p.lema||'')}</p>${redes?`<p><a class="enlace" href="${escapar(redes)}" target="_blank" rel="noopener noreferrer">Visitar enlace público ↗</a></p>`:''}</div></div>
+    <div class="detalle-grid">${dato('Año de inicio',p.anio)}${dato('Primer juego',p.primerJuego)}${dato('Juego favorito',p.favorito)}${dato('Juego más odiado',p.odiado)}${dato('Juego más jugado',p.masJugado)}${dato('Papel preferido',p.rolPreferido)}${dato('Estilo de partida',p.estilo)}${dato('Aventuras que busca',p.busco)}<div class="dato" style="grid-column:1/-1"><strong>Sobre este jugador</strong><span>${escapar(p.bioJugador||'Sin biografía todavía.')}</span></div></div>
+    <h4 class="subseccion">GALERÍA DE PERSONAJES</h4>${galeria?`<div class="galeria-pj">${galeria}</div>`:'<p class="vacio">Este aventurero todavía no ha compartido imágenes de sus PJ.</p>'}
+    <h4 class="subseccion">FICHAS DE PERSONAJE</h4>${archivos?`<div class="detalle-grid">${archivos}</div>`:'<p class="vacio">No hay fichas adjuntas.</p>'}
+    <div class="comentarios-bloque">
+      <h4 class="subseccion" style="margin-top:0">COMENTARIOS EN EL PERFIL</h4>
+      ${puedeComentar?`<form class="form-comentario" onsubmit="publicarComentarioPerfil(event,${Number(id)})">
+        <label for="textoNuevoComentario" style="font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dorado);font-weight:bold">Escribe un comentario para ${escapar(p.nombre)}</label>
+        <textarea id="textoNuevoComentario" maxlength="800" required placeholder="Deja un saludo, comenta sus partidas o propón una aventura..."></textarea>
+        <div class="form-comentario-pie">
+          <span class="ayuda">Máximo 800 caracteres. Solo tú o el webmaster podréis eliminarlo.</span>
+          <button type="submit" class="boton boton-pequeno" id="btnEnviarComentario">PUBLICAR COMENTARIO</button>
+        </div>
+        <p class="msg-contacto" id="msgComentarioPerfil" style="margin-top:0;text-align:left"></p>
+      </form>`:''}
+      <div class="lista-comentarios" id="listaComentariosPerfil"><div class="vacio" style="padding:18px">Cargando comentarios...</div></div>
+    </div>
+    <div class="form-botones">${puedeEditarOBorrar?`<button class="boton boton-pequeno" onclick="editarPerfil(${Number(id)})">${esSoloWebmaster?'EDITAR PERFIL (WEBMASTER)':'EDITAR PERFIL'}</button><button class="boton boton-secundario boton-pequeno" onclick="eliminarPerfil(${Number(id)})">${esSoloWebmaster?'ELIMINAR PERFIL (WEBMASTER)':'ELIMINAR PERFIL'}</button>`:''}<button class="boton boton-secundario boton-pequeno" onclick="cerrarDetalle()">CERRAR</button></div>${puedeEditarOBorrar?'':'<p class="pie-form">Solo el dueño de este perfil o el webmaster pueden modificarlo o eliminarlo.</p>'}`;
+    $('detallePerfil').classList.add('visible');
+    await cargarComentariosPerfil(id);
+    if(arguments[1]!==false)$('detallePerfil').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){alert('No se ha podido abrir el perfil: '+e.message);}
+}
+function cerrarDetalle(){$('detallePerfil').classList.remove('visible');detalleAbierto=null;}
+async function editarPerfil(id){if(!puedeGestionarPerfil(id)){alert('Solo el dueño del perfil o el webmaster pueden editar este perfil.');return;}try{const perfil=await api('/api/perfiles/'+encodeURIComponent(id),{headers:hPerfil(id)});cerrarDetalle();$('slotEdicion').appendChild($('formPerfil'));mostrarFormulario(perfil);}catch(e){alert('No se ha podido abrir el perfil para editarlo: '+e.message);}}
+async function eliminarPerfil(id){if(!puedeGestionarPerfil(id)){alert('Solo el dueño del perfil o el webmaster pueden eliminar este perfil.');return;}if(!confirm('¿Seguro que quieres eliminar este perfil y todos sus archivos? Esta acción no se puede deshacer.'))return;try{await api('/api/perfiles/'+encodeURIComponent(id),{method:'DELETE',headers:hPerfil(id)});const eraPropio=!!tokenDe(id)&&!esAdmin;localStorage.removeItem(TOKEN_PREFIX+id);if(eraPropio){localStorage.setItem(SESION_KEY,JSON.stringify({cerrada:true}));alert('Perfil eliminado correctamente. Volverás a la pantalla de entrada.');location.reload();return;}cerrarDetalle();await cargarLista();alert('Perfil eliminado correctamente.');}catch(e){alert('No se ha podido eliminar el perfil: '+e.message);}}
+$('cancelarFormulario').addEventListener('click',ocultarFormulario);
+$('formPerfil').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const boton=$('guardarPerfil'),modoEdicion=perfilEditando!==null,idEdicion=perfilEditando;
+  boton.disabled=true;
+  boton.textContent=modoEdicion?'ACTUALIZANDO...':'PUBLICANDO...';
+  try{
+    const perfil={};campos.forEach(c=>perfil[c]=valor(c));
+    if(!perfil.nombre)throw new Error('Introduce al menos un nombre de jugador.');
+    const edad=Number(perfil.edad);if(!Number.isInteger(edad)||edad<14||edad>120)throw new Error('Para crear un perfil debes tener al menos 14 años.');
+    if(!$('aceptoPerfil').checked)throw new Error('Debes aceptar la información de privacidad y publicación.');
+    if(perfil.redes&&!urlSegura(perfil.redes))throw new Error('El enlace público debe comenzar por http:// o https://.');
+
+    const MAX_ARCHIVO=8*1024*1024;
+    const MAX_TOTAL=20*1024*1024;
+    const fAvatar=$('avatar').files[0];
+    const fPersonajes=Array.from($('personajes').files);
+    const fFichas=Array.from($('fichas').files);
+    const todosLosArchivos=[fAvatar,...fPersonajes,...fFichas].filter(Boolean);
+
+    let pesoTotal=0;
+    for(const archivo of todosLosArchivos){
+      if(archivo.size>MAX_ARCHIVO)throw new Error(`El archivo "${archivo.name}" supera el límite de 8 MB.`);
+      pesoTotal+=archivo.size;
+    }
+    if(pesoTotal>MAX_TOTAL)throw new Error('El tamaño total de los archivos adjuntos supera los 20 MB.');
+
+    if(fAvatar)perfil.avatar=await comprimirImagen(fAvatar,600,0.85);
+    if(fPersonajes.length)perfil.personajes=await Promise.all(fPersonajes.map(f=>comprimirImagen(f)));
+    if(fFichas.length)perfil.fichas=await archivosSeleccionados('fichas');
+
+    if(modoEdicion){
+      await api('/api/perfiles/'+encodeURIComponent(idEdicion),{method:'PUT',headers:hPerfil(idEdicion),body:JSON.stringify(perfil)});
+      ocultarFormulario();
+      await cargarLista();
+      await verPerfil(idEdicion);
+    }else{
+      const resultado=await api('/api/perfiles',{method:'POST',body:JSON.stringify(perfil)});
+      iniciarSesionMiembro(resultado.id,resultado.editToken);
+      ocultarFormulario();
+      mostrarClave(resultado.editToken);
+    }
+  }catch(err){alert(err.message||'No se ha podido guardar el perfil.');}
+  finally{boton.disabled=false;boton.textContent=perfilEditando!==null?'ACTUALIZAR PERFIL':'GUARDAR PERFIL';}
+});
+
+/* ADMINISTRACIÓN, NOTICIAS, ACTIVIDADES, CARTELERA Y CONTACTO */
+const authH=()=>({'Authorization':'Bearer '+(localStorage.getItem(ADMIN_KEY)||'')});
+function comprimirImagen(file,max=1600,calidad=.82){return new Promise((resolve,reject)=>{if(file.type==='image/gif')return leerArchivo(file).then(resolve,reject);const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const escala=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*escala);c.height=Math.round(img.height*escala);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve({nombre:file.name.replace(/\.[^.]+$/,'')+'.jpg',tipo:'image/jpeg',datos:c.toDataURL('image/jpeg',calidad)});};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('No se pudo leer una imagen.'));};img.src=url;});}
+
+function formatoFecha(fecha,hora){if(!fecha)return '';const d=new Date(fecha+'T'+(hora||'00:00'));if(isNaN(d))return escapar(fecha);const f=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return f.charAt(0).toUpperCase()+f.slice(1)+(hora?' · '+hora+' h':'');}
+function formatoFechaLarga(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return escapar(iso);const f=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});return f.charAt(0).toUpperCase()+f.slice(1);}
+async function borrarElemento(coleccion,id,texto,recargar){if(!confirm(texto))return;try{await api('/api/'+coleccion+'/'+encodeURIComponent(id),{method:'DELETE',headers:authH()});await recargar();}catch(e){alert('No se ha podido eliminar: '+e.message);}}
+function alternarFormulario(idForm,abrir,cancelar){$(abrir).addEventListener('click',()=>{$(idForm).classList.add('visible');$(idForm).scrollIntoView({behavior:'smooth',block:'start'});});$(cancelar).addEventListener('click',()=>{$(idForm).classList.remove('visible');$(idForm).reset();});}
+alternarFormulario('formNoticia','abrirNoticia','cancelarNoticia');
+alternarFormulario('formActividad','abrirActividad','cancelarActividad');
+alternarFormulario('formCartelera','abrirCartelera','cancelarCartelera');
+
+function urlPaginaDetalle(tipo,id){
+  const u=new URL(window.location.href);
+  u.search='';
+  u.hash='';
+  u.searchParams.set(tipo,id);
+  return u.toString();
+}
+
+async function cargarNoticias(){
+  try{
+    const lista=await api('/api/noticias',{headers:hSesion()}),cont=$('listaNoticias');
+    try{localStorage.setItem(NOTICIAS_CACHE_KEY,JSON.stringify(lista));}catch{}
+    if(!lista.length){cont.innerHTML='<div class="vacio">Todavía no hay noticias publicadas. Vuelve pronto.</div>';return;}
+    cont.innerHTML=lista.map(n=>{
+      const foto=urlArchivo(n.foto),
+            fecha=n.creado?new Date(n.creado).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'',
+            urlLeer=urlPaginaDetalle('noticia',n.id);
+      return `<article class="noticia">${foto?`<img class="foto-noticia" width="220" height="150" src="${escapar(foto)}" alt="${escapar(n.titular)}" loading="lazy">`:''}<div class="cuerpo">${fecha?`<div class="meta">${escapar(fecha)}</div>`:''}<h3>${escapar(n.titular)}</h3><p>${escapar(n.resumen)}</p><div class="acciones-noticia"><a href="${escapar(urlLeer)}" target="_blank" rel="noopener noreferrer" class="boton boton-pequeno">LEER NOTICIA</a></div><div class="acciones-admin solo-admin"><button class="boton boton-secundario boton-pequeno" onclick="borrarElemento('noticias','${escapar(n.id)}','¿Eliminar esta noticia?',cargarNoticias)">ELIMINAR</button></div></div></article>`;
+    }).join('');
+  }catch(e){}
+}
+
+$('formNoticia').addEventListener('submit',async e=>{e.preventDefault();const b=$('guardarNoticia');b.disabled=true;b.textContent='PUBLICANDO...';try{const f=$('nFoto').files[0];await api('/api/noticias',{method:'POST',headers:authH(),body:JSON.stringify({titular:valor('nTitular'),resumen:valor('nResumen'),texto:valor('nTexto'),foto:f?await comprimirImagen(f):null})});$('formNoticia').reset();$('formNoticia').classList.remove('visible');await cargarNoticias();$('noticias').scrollIntoView({behavior:'smooth'});}catch(err){alert(err.message);}finally{b.disabled=false;b.textContent='PUBLICAR NOTICIA';}});
+
+/* TARJETA DE ACTIVIDAD CON BOTÓN "LEER ACTIVIDAD" */
+function tarjetaActividad(a,pasada){
+  const foto=urlArchivo(a.foto);
+  const urlLeer=urlPaginaDetalle('actividad',a.id);
+  return `<article class="tarjeta${pasada?' pasada':''}">
+    ${foto?`<img class="foto-actividad" width="400" height="180" src="${escapar(foto)}" alt="${escapar(a.nombre)}" loading="lazy">`:''}
+    <span class="fecha${pasada?' verde':''}">${pasada?'JUGADA':'PRÓXIMAMENTE'}</span>
+    <h3>${escapar(a.nombre)}</h3>
+    <div class="datos-act"><b>${escapar(a.tipo||'')}</b><br>📅 ${formatoFecha(a.fecha,a.hora)}<br>${a.duracion?`⏳ ${escapar(a.duracion)}<br>`:''}🎲 Organiza: ${escapar(a.organizador||'')}</div>
+    ${a.sinopsis?`<p class="sinopsis-corta">${escapar(a.sinopsis)}</p>`:''}
+    <div class="acciones-tarjeta">
+      <a href="${escapar(urlLeer)}" target="_blank" rel="noopener noreferrer" class="boton boton-pequeno">LEER ACTIVIDAD</a>
+      ${pasada?'':'<a href="#contacto" class="enlace">Más información →</a>'}
+    </div>
+    <div class="acciones-admin solo-admin"><button class="boton boton-pequeno" onclick="alternarHistorico('${escapar(a.id)}',${pasada?'false':'true'})">${pasada?'VOLVER A PRÓXIMAS':'MARCAR COMO JUGADA'}</button><button class="boton boton-secundario boton-pequeno" onclick="borrarElemento('actividades','${escapar(a.id)}','¿Eliminar esta actividad?',cargarActividades)">ELIMINAR</button></div>
+  </article>`;
+}
+
+async function cargarActividades(){
+  try{
+    const lista=await api('/api/actividades',{headers:hSesion()});
+    try{localStorage.setItem(ACTIVIDADES_CACHE_KEY,JSON.stringify(lista));}catch{}
+    const proximas=lista.filter(a=>!a.historico).sort((x,y)=>(x.fecha+(x.hora||'')).localeCompare(y.fecha+(y.hora||''))),
+          pasadas=lista.filter(a=>a.historico).sort((x,y)=>(y.fecha+(y.hora||'')).localeCompare(x.fecha+(x.hora||'')));
+    $('listaActividades').innerHTML=proximas.length?proximas.map(a=>tarjetaActividad(a,false)).join(''):'<div class="vacio" style="grid-column:1/-1">Pronto anunciaremos nuevas aventuras. ¡Estate atento!</div>';
+    $('listaHistorico').innerHTML=pasadas.map(a=>tarjetaActividad(a,true)).join('');
+    $('bloqueHistorico').style.display=pasadas.length?'block':'none';
+  }catch(e){}
+}
+
+/* ==========================================================================
+   CARTELERA · ESTRENOS DEL VIERNES (GESTIONABLE DESDE LA PROPIA WEB)
+   ========================================================================== */
+function leerCarteleraLocal(){
+  try{const d=JSON.parse(localStorage.getItem(CARTELERA_LOCAL_KEY));return Array.isArray(d)?d:[];}catch{return [];}
+}
+function guardarCarteleraLocal(lista){
+  try{localStorage.setItem(CARTELERA_LOCAL_KEY,JSON.stringify(lista));}catch{}
+}
+
+function pintarCartelera(lista){
+  const cont=$('listaCartelera');
+  if(!cont)return;
+  if(!lista.length){
+    cont.innerHTML='<div class="vacio" style="grid-column:1/-1">Todavía no hay estrenos publicados para este viernes.</div>';
+    return;
+  }
+  const ordenadas=[...lista].sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
+  cont.innerHTML=ordenadas.map(p=>{
+    const poster=urlArchivo(p.foto)||p.imagen||'https://i.postimg.cc/9MskKqv2/logo.jpg';
+    const tituloEsc=escapar(p.titulo||'Estreno');
+    const fechaTxt=p.fecha?formatoFecha(p.fecha,''):'Viernes de estreno';
+    return `<article class="peli-card">
+      <div class="peli-poster-box" data-src="${escapar(poster)}" data-pie="${tituloEsc}">
+        <img width="400" height="600" src="${escapar(poster)}" alt="Cartel de ${tituloEsc}" loading="lazy">
+        <span class="peli-estreno-tag">${escapar(fechaTxt)}</span>
+        ${p.clasificacion?`<span class="peli-clasificacion">${escapar(p.clasificacion)}</span>`:''}
+      </div>
+      <div class="peli-body">
+        <h3>${tituloEsc}</h3>
+        <div class="peli-badges">
+          ${p.genero?`<span class="peli-badge">${escapar(p.genero)}</span>`:''}
+          ${p.duracion?`<span class="peli-badge">⏳ ${escapar(p.duracion)}</span>`:''}
+        </div>
+        <div class="peli-ficha">
+          ${p.director?`<div><strong>Dirección:</strong> ${escapar(p.director)}</div>`:''}
+          ${p.reparto?`<div><strong>Reparto:</strong> ${escapar(p.reparto)}</div>`:''}
+        </div>
+        <p class="peli-sinopsis">${escapar(p.sinopsis||'')}</p>
+        <div class="acciones-admin solo-admin">
+          <button class="boton boton-secundario boton-pequeno" type="button" onclick="borrarPeliculaCartelera('${escapar(p.id)}')">ELIMINAR</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+async function cargarCartelera(){
+  try{
+    const lista=await api('/api/cartelera',{headers:hSesion()});
+    guardarCarteleraLocal(lista);
+    pintarCartelera(lista);
+  }catch(e){
+    pintarCartelera(leerCarteleraLocal());
+  }
+}
+
+async function borrarPeliculaCartelera(id){
+  if(!confirm('¿Eliminar esta película de la cartelera?'))return;
+  try{
+    await api('/api/cartelera/'+encodeURIComponent(id),{method:'DELETE',headers:authH()});
+    await cargarCartelera();
+  }catch(e){
+    if(e.status===404||e.status===405){
+      const filtrada=leerCarteleraLocal().filter(x=>String(x.id)!==String(id));
+      guardarCarteleraLocal(filtrada);
+      pintarCartelera(filtrada);
+    }else{
+      alert('No se ha podido eliminar: '+e.message);
+    }
+  }
+}
+
+$('formCartelera').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const b=$('guardarCartelera');
+  b.disabled=true;
+  b.textContent='PUBLICANDO...';
+  try{
+    const f=$('pFoto').files[0];
+    const fotoComprimida=f?await comprimirImagen(f,1000,0.85):null;
+    const nuevaPeli={
+      titulo:valor('pTitulo'),
+      fecha:$('pFecha').value,
+      clasificacion:$('pClasificacion').value,
+      genero:valor('pGenero'),
+      duracion:valor('pDuracion'),
+      director:valor('pDirector'),
+      reparto:valor('pReparto'),
+      sinopsis:valor('pSinopsis'),
+      foto:fotoComprimida
+    };
+    try{
+      await api('/api/cartelera',{method:'POST',headers:authH(),body:JSON.stringify(nuevaPeli)});
+      await cargarCartelera();
+    }catch(err){
+      if(err.status===404||err.status===405){
+        const local=leerCarteleraLocal();
+        local.unshift({...nuevaPeli,id:'local-'+Date.now()});
+        guardarCarteleraLocal(local);
+        pintarCartelera(local);
+      }else{
+        throw err;
+      }
+    }
+    $('formCartelera').reset();
+    $('formCartelera').classList.remove('visible');
+    $('cartelera').scrollIntoView({behavior:'smooth'});
+  }catch(err){
+    alert(err.message||'No se pudo publicar la película.');
+  }finally{
+    b.disabled=false;
+    b.textContent='PUBLICAR EN CARTELERA';
+  }
+});
+
+$('listaCartelera').addEventListener('click',e=>{
+  const box=e.target.closest('.peli-poster-box');
+  if(!box)return;
+  $('visorImg').src=box.dataset.src;
+  $('visorPie').textContent=box.dataset.pie;
+  $('visor').classList.add('visible');
+});
+/* FIN CARTELERA */
+
+/* RENDERIZADO DE PÁGINAS INDIVIDUALES (ACTIVIDAD Y NOTICIA) */
+const DEMOS_ACTIVIDADES = {
+  'demo-heroquest': {
+    id: 'demo-heroquest',
+    nombre: 'HEROQUEST: LAS CRÓNICAS DE LA OSCURIDAD',
+    tipo: 'Juego de mesa / Mazmorreo',
+    fecha: '2026-12-18',
+    hora: '18:00',
+    duracion: '3 horas',
+    organizador: 'La Taberna',
+    historico: false,
+    foto: { url: 'https://i.postimg.cc/9MskKqv2/logo.jpg' },
+    sinopsis: 'Adéntrate en las mazmorras más profundas del Imperio y descubre qué horrores aguardan en su interior.\n\nReúne a tu grupo de héroes —Bárbaro, Enano, Elfo y Mago— y enfréntate a las hordas del Caos en una tarde llena de trampas, tesoros ocultos y combates tácticos.'
+  },
+  'demo-vampiro': {
+    id: 'demo-vampiro',
+    nombre: 'VAMPIRO: NOCHES EN GOTHAM',
+    tipo: 'Rol',
+    fecha: '2026-12-25',
+    hora: '21:00',
+    duracion: '4 horas',
+    organizador: 'La Taberna',
+    historico: false,
+    foto: { url: 'https://i.postimg.cc/9MskKqv2/logo.jpg' },
+    sinopsis: 'Gotham te espera. Una ciudad de sombras, conspiraciones políticas entre clanes y criaturas de la noche.\n\nLa Mascarada pende de un hilo mientras una nueva amenaza emerge desde los callejones más oscuros.'
+  },
+  'demo-almas': {
+    id: 'demo-almas',
+    nombre: 'ALMAS PERDIDAS',
+    tipo: 'Rol',
+    fecha: '2027-01-08',
+    hora: '19:30',
+    duracion: '3 horas y media',
+    organizador: 'La Taberna',
+    historico: false,
+    foto: { url: 'https://i.postimg.cc/9MskKqv2/logo.jpg' },
+    sinopsis: 'El Barroco español esconde secretos que ni siquiera los cielos se atreven a revelar.\n\nIntriga, misticismo, duelos de espada y sucesos sobrenaturales en el Siglo de Oro.'
+  }
+};
+
+const DEMOS_NOTICIAS = {
+  'demo-bienvenidos': {
+    id: 'demo-bienvenidos',
+    titular: '¡Bienvenidos a Siviernesjuegas!',
+    creado: '2026-12-01T12:00:00Z',
+    foto: { url: 'https://i.postimg.cc/9MskKqv2/logo.jpg' },
+    resumen: 'Comienza una nueva etapa para nuestra comunidad. Un espacio para compartir partidas, aventuras, proyectos y experiencias.',
+    texto: 'Comienza una nueva etapa para nuestra comunidad rolera.\n\nHemos creado este punto de encuentro para reunir a jugadores veteranos y recién llegados con ganas de tirar dados, interpretar personajes memorables y construir historias juntos cada viernes.\n\nExplora las próximas aventuras, crea tu perfil de aventurero y únete a nuestro servidor de Discord para no perderte ninguna convocatoria.'
+  },
+  'demo-campanas': {
+    id: 'demo-campanas',
+    titular: 'Nuevas campañas en preparación',
+    creado: '2026-12-02T12:00:00Z',
+    foto: { url: 'https://i.postimg.cc/9MskKqv2/logo.jpg' },
+    resumen: 'Estamos preparando nuevas aventuras para todos aquellos que quieran sentarse a la mesa y vivir historias inolvidables.',
+    texto: 'Nuestros directores de juego ya están afilando sus lápices y preparando mapas, tramas y misterios para los próximos meses.\n\nHabrá partidas de iniciación de una sola sesión (one-shots) y campañas más largas de fantasía oscura, horror gótico e investigación histórica.'
+  },
+  'demo-aventureros': {
+    id: 'demo-aventureros',
+    titular: 'Buscamos aventureros',
+    creado: '2026-12-03T12:00:00Z',
+    foto: { url: 'https://i.postimg.cc/9MskKqv2/logo.jpg' },
+    resumen: '¿Buscas grupo? ¿Quieres dirigir una partida? Este es tu lugar.',
+    texto: 'Tanto si nunca has tocado un dado de veinte caras como si llevas décadas dirigiendo campañas, siempre hay una silla libre en nuestra taberna.\n\nEscríbenos desde el formulario de contacto o salúdanos en Discord y dinos qué te apetece jugar o dirigir.'
+  }
+};
+
+function enlazarImagenGrande(src,titulo){
+  const imgEl = $('imgDetalleGrande');
+  if(imgEl){
+    imgEl.addEventListener('click', ()=>{
+      $('visorImg').src = src;
+      $('visorPie').textContent = titulo;
+      $('visor').classList.add('visible');
+    });
+  }
+}
+
+function pintarDetalleActividad(a){
+  const cont=$('contenidoDetallePagina');
+  if(!a){
+    cont.innerHTML=`<a href="?" class="detalle-volver">← Volver a la taberna</a>
+      <div class="vacio">No se ha encontrado esta actividad o necesitas iniciar sesión para consultarla.<br><br><a href="?" class="boton boton-pequeno">IR A LA PORTADA</a></div>`;
+    return;
+  }
+  document.title = `${a.nombre} | SI VIERNES, JUEGAS`;
+  const foto = urlArchivo(a.foto) || 'https://i.postimg.cc/9MskKqv2/logo.jpg';
+  const pasada = !!a.historico;
+  cont.innerHTML = `
+    <a href="?" class="detalle-volver">← Volver a la taberna</a>
+    <div><span class="fecha${pasada?' verde':''}">${pasada?'AVENTURA JUGADA':'PRÓXIMA AVENTURA'}</span></div>
+    <h1 class="detalle-pagina-titulo">${escapar(a.nombre)}</h1>
+    <img class="detalle-imagen-grande" id="imgDetalleGrande" src="${escapar(foto)}" alt="${escapar(a.nombre)}">
+    <div class="detalle-datos-grid">
+      ${dato('Tipo de actividad', a.tipo || 'Por determinar')}
+      ${dato('Fecha y hora', formatoFecha(a.fecha, a.hora) || 'Por confirmar')}
+      ${dato('Duración estimada', a.duracion || 'Por confirmar')}
+      ${dato('Organiza', a.organizador || 'Comunidad Si Viernes, Juegas')}
+    </div>
+    <div class="detalle-cuerpo-bloque">
+      <h2>SINOPSIS DE LA AVENTURA</h2>
+      <div class="detalle-cuerpo-texto">${escapar(a.sinopsis || 'Esta aventura aún no tiene sinopsis detallada. Contacta con el organizador para más detalles.')}</div>
+    </div>
+    <div class="detalle-pagina-pie">
+      <a href="?#actividades" class="boton boton-secundario">← VER TODAS LAS ACTIVIDADES</a>
+      ${pasada ? '' : '<a href="?#contacto" class="boton">APUNTARME / PEDIR INFORMACIÓN</a>'}
+    </div>
+  `;
+  enlazarImagenGrande(foto, a.nombre);
+}
+
+function pintarDetalleNoticia(n){
+  const cont=$('contenidoDetallePagina');
+  if(!n){
+    cont.innerHTML=`<a href="?" class="detalle-volver">← Volver a la taberna</a>
+      <div class="vacio">No se ha encontrado esta noticia o necesitas iniciar sesión para leerla.<br><br><a href="?" class="boton boton-pequeno">IR A LA PORTADA</a></div>`;
+    return;
+  }
+  document.title = `${n.titular} | SI VIERNES, JUEGAS`;
+  const foto = urlArchivo(n.foto) || 'https://i.postimg.cc/9MskKqv2/logo.jpg';
+  const fechaTexto = n.creado ? formatoFechaLarga(n.creado) : 'Crónica de la Taberna';
+  cont.innerHTML = `
+    <a href="?" class="detalle-volver">← Volver a la taberna</a>
+    <div><span class="fecha">NOTICIA DE LA COMUNIDAD</span></div>
+    <h1 class="detalle-pagina-titulo">${escapar(n.titular)}</h1>
+    <img class="detalle-imagen-grande" id="imgDetalleGrande" src="${escapar(foto)}" alt="${escapar(n.titular)}">
+    <div class="detalle-datos-grid">
+      ${dato('Fecha de publicación', fechaTexto)}
+      ${dato('Sección', 'Crónicas y Novedades')}
+      <div class="dato" style="grid-column:1/-1"><strong>Resumen / Entradilla</strong><span>${escapar(n.resumen || '—')}</span></div>
+    </div>
+    <div class="detalle-cuerpo-bloque">
+      <h2>NOTICIA COMPLETA</h2>
+      <div class="detalle-cuerpo-texto">${escapar(n.texto || n.resumen || 'Sin contenido adicional.')}</div>
+    </div>
+    <div class="detalle-pagina-pie">
+      <a href="?#noticias" class="boton boton-secundario">← VER TODAS LAS NOTICIAS</a>
+      <a href="?#contacto" class="boton">CONTACTAR CON LA COMUNIDAD</a>
+    </div>
+  `;
+  enlazarImagenGrande(foto, n.titular);
+}
+
+async function abrirVistaActividad(idActividad){
+  document.body.classList.remove('comprobando','fuera');
+  document.body.classList.add('modo-detalle');
+  window.scrollTo({top:0});
+
+  if(DEMOS_ACTIVIDADES[idActividad]){
+    pintarDetalleActividad(DEMOS_ACTIVIDADES[idActividad]);
+    return;
+  }
+
+  let encontrada = null;
+  try{
+    const cache = JSON.parse(localStorage.getItem(ACTIVIDADES_CACHE_KEY) || '[]');
+    encontrada = cache.find(x => String(x.id) === String(idActividad));
+  }catch{}
+
+  if(encontrada) pintarDetalleActividad(encontrada);
+
+  try{
+    const lista = await api('/api/actividades', {headers: hSesion()});
+    try{localStorage.setItem(ACTIVIDADES_CACHE_KEY, JSON.stringify(lista));}catch{}
+    const remota = lista.find(x => String(x.id) === String(idActividad));
+    if(remota) pintarDetalleActividad(remota);
+    else if(!encontrada) pintarDetalleActividad(null);
+  }catch(e){
+    if(!encontrada) pintarDetalleActividad(null);
+  }
+}
+
+async function abrirVistaNoticia(idNoticia){
+  document.body.classList.remove('comprobando','fuera');
+  document.body.classList.add('modo-detalle');
+  window.scrollTo({top:0});
+
+  if(DEMOS_NOTICIAS[idNoticia]){
+    pintarDetalleNoticia(DEMOS_NOTICIAS[idNoticia]);
+    return;
+  }
+
+  let encontrada = null;
+  try{
+    const cache = JSON.parse(localStorage.getItem(NOTICIAS_CACHE_KEY) || '[]');
+    encontrada = cache.find(x => String(x.id) === String(idNoticia));
+  }catch{}
+
+  if(encontrada) pintarDetalleNoticia(encontrada);
+
+  try{
+    const lista = await api('/api/noticias', {headers: hSesion()});
+    try{localStorage.setItem(NOTICIAS_CACHE_KEY, JSON.stringify(lista));}catch{}
+    const remota = lista.find(x => String(x.id) === String(idNoticia));
+    if(remota) pintarDetalleNoticia(remota);
+    else if(!encontrada) pintarDetalleNoticia(null);
+  }catch(e){
+    if(!encontrada) pintarDetalleNoticia(null);
+  }
+}
+
+async function alternarHistorico(id,aHistorico){try{await api('/api/actividades/'+encodeURIComponent(id),{method:'PUT',headers:authH(),body:JSON.stringify({historico:aHistorico})});await cargarActividades();}catch(e){alert('No se ha podido actualizar: '+e.message);}}
+$('formActividad').addEventListener('submit',async e=>{e.preventDefault();const b=$('guardarActividad');b.disabled=true;b.textContent='PUBLICANDO...';try{const f=$('aFoto').files[0];await api('/api/actividades',{method:'POST',headers:authH(),body:JSON.stringify({nombre:valor('aNombre'),organizador:valor('aOrganiza'),tipo:$('aTipo').value,fecha:$('aFecha').value,hora:$('aHora').value,duracion:valor('aDuracion'),sinopsis:valor('aSinopsis'),historico:$('aHistorico').checked,foto:f?await comprimirImagen(f):null})});$('formActividad').reset();$('formActividad').classList.remove('visible');await cargarActividades();$('actividades').scrollIntoView({behavior:'smooth'});}catch(err){alert(err.message);}finally{b.disabled=false;b.textContent='PUBLICAR ACTIVIDAD';}});
+const cerrarVisor=()=>$('visor').classList.remove('visible');$('visor').addEventListener('click',e=>{if(e.target.id!=='visorImg')cerrarVisor();});$('cerrarVisor').addEventListener('click',cerrarVisor);document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrarVisor();});
+$('formContacto').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('enviarContacto'),msg=$('msgContacto');
+  if($('cHoney').value)return;
+  if(!$('aceptoContacto').checked){msg.className='msg-contacto error';msg.textContent='Debes aceptar la información de privacidad para enviar el mensaje.';return;}
+  b.disabled=true;b.textContent='ENVIANDO...';msg.className='msg-contacto';msg.textContent='';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        access_key:'7a390cf3-b30d-40c9-9a05-3f65064cf3bf',
+        subject:'Nuevo mensaje desde Siviernesjuegas',
+        from_name:'Web Siviernesjuegas',
+        name:valor('cNombre'),
+        email:valor('cEmail'),
+        replyto:valor('cEmail'),
+        message:valor('cMensaje')
+      })
+    });
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.success)throw new Error(d.message||'No se pudo enviar el mensaje.');
+    $('formContacto').reset();
+    msg.className='msg-contacto ok';
+    msg.textContent='¡Mensaje enviado! Te responderemos lo antes posible.';
+  }catch(err){
+    msg.className='msg-contacto error';
+    msg.textContent='No se ha podido enviar: '+err.message+' Inténtalo de nuevo en unos minutos.';
+  }finally{
+    b.disabled=false;
+    b.textContent='ENVIAR MENSAJE';
+  }
+});
+const bearer=t=>({'Authorization':'Bearer '+(t||'')});
+const hPerfil=id=>esAdmin?authH():bearer(tokenDe(id));
+const hSesion=()=>esAdmin?authH():bearer(sesion&&sesion.token);
+function tokensLocales(){const r=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(TOKEN_PREFIX))r.push({id:k.slice(TOKEN_PREFIX.length),token:localStorage.getItem(k)});}}catch{}return r;}
+async function consultarSesion(token){try{const r=await api('/api/sesion',{headers:bearer(token)});return r&&r.id!=null?r:'nodisponible';}catch(e){return(e.status===401||e.status===403)?'invalida':'nodisponible';}}
+function iniciarSesionMiembro(id,token){guardarToken(id,token);sesion={id:String(id),token};try{localStorage.setItem(SESION_KEY,JSON.stringify({id:String(id)}));}catch{}}
+function aplicarVista(){
+  const dentro=!!(esAdmin||sesion);
+  document.body.classList.remove('comprobando');document.body.classList.toggle('fuera',!dentro);document.body.classList.toggle('admin',esAdmin);
+  $('enlaceAdmin').textContent=esAdmin?'Salir del modo webmaster':'Acceso webmaster';
+  const t=document.querySelector('#jugadores .titulo'),d=document.querySelector('#jugadores .descripcion');
+  if(esAdmin){t.textContent='EL SALÓN DE LOS AVENTUREROS';d.textContent='Modo webmaster: puedes ver, modificar o eliminar cualquier perfil de jugador y moderar los comentarios.';$('navJugadores').textContent='Jugadores';}
+  else{t.textContent='EL SALÓN DE LOS AVENTUREROS';d.textContent='Los perfiles son visibles para personas con perfil y podéis dejaros mensajes. Solo tú o el webmaster podéis modificar o eliminar tu perfil, y cada comentario solo puede eliminarlo su autor o el webmaster.';$('navJugadores').textContent='Jugadores';}
+}
+async function cargarContenidoPrivado(){await Promise.all([cargarLista(),cargarNoticias(),cargarActividades(),cargarCartelera()]);if(!esAdmin&&sesion&&!detalleAbierto)await verPerfil(sesion.id,false);}
+async function entrarConClave(clave){
+  try{await api('/api/admin/check',{headers:bearer(clave)});localStorage.setItem(ADMIN_KEY,clave);esAdmin=true;sesion=null;}catch(e){}
+  if(!esAdmin){
+    const r=await consultarSesion(clave);
+    if(r==='invalida')throw new Error('Esa clave no es correcta.');
+    if(r==='nodisponible'){const l=tokensLocales().find(x=>x.token===clave);if(!l)throw new Error('No se puede comprobar esa clave desde este dispositivo todavía. Contacta con el webmaster.');iniciarSesionMiembro(l.id,clave);}
+    else iniciarSesionMiembro(r.id,clave);
+  }
+  aplicarVista();await cargarContenidoPrivado();window.scrollTo({top:0});
+}
+function cerrarSesion(){try{localStorage.removeItem(ADMIN_KEY);localStorage.removeItem(ACTIVIDADES_CACHE_KEY);localStorage.removeItem(NOTICIAS_CACHE_KEY);localStorage.setItem(SESION_KEY,JSON.stringify({cerrada:true}));}catch{}location.reload();}
+$('cerrarSesion').addEventListener('click',cerrarSesion);
+$('enlaceAdmin').addEventListener('click',async()=>{if(esAdmin){cerrarSesion();return;}const clave=prompt('Contraseña de webmaster:');if(!clave)return;try{await entrarConClave(clave.trim());if(!esAdmin){alert('Esa contraseña no es de webmaster. Has entrado con tu clave de jugador.');}}catch(err){alert(err.message);}});
+$('btnAcceder').addEventListener('click',()=>{$('puertaOpciones').style.display='none';$('panelAcceder').classList.add('visible');$('claveAcceso').focus();});
+$('volverPuerta').addEventListener('click',()=>{$('panelAcceder').classList.remove('visible');$('puertaOpciones').style.display='';$('msgAcceso').textContent='';});
+$('panelAcceder').addEventListener('submit',async e=>{e.preventDefault();const clave=$('claveAcceso').value.trim(),msg=$('msgAcceso'),b=$('btnEntrar');if(!clave)return;b.disabled=true;msg.className='msg-contacto';msg.textContent='Comprobando...';try{await entrarConClave(clave);$('claveAcceso').value='';msg.textContent='';}catch(err){msg.className='msg-contacto error';msg.textContent=err.message;}finally{b.disabled=false;}});
+$('btnRegistro').addEventListener('click',()=>{$('slotRegistro').appendChild($('formPerfil'));mostrarFormulario();});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!document.body.classList.contains('fuera'))return;const id=a.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(t&&t.classList.contains('privado')){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});$('btnAcceder').click();}});
+function mostrarClave(token){$('claveTexto').textContent=token;$('claveGuardada').checked=false;$('claveContinuar').disabled=true;$('claveModal').classList.add('visible');}
+$('claveGuardada').addEventListener('change',()=>{$('claveContinuar').disabled=!$('claveGuardada').checked;});
+$('claveCopiar').addEventListener('click',async()=>{const t=$('claveTexto').textContent;try{await navigator.clipboard.writeText(t);$('claveCopiar').textContent='¡Copiada!';}catch{const r=document.createRange();r.selectNodeContents($('claveTexto'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('claveCopiar').textContent='Selecciónala y copia';}});
+$('claveDescargar').addEventListener('click',()=>{const b=new Blob(['Clave de acceso a SI VIERNES, JUEGAS\n\n'+$('claveTexto').textContent+'\n\nGuarda este archivo en un lugar seguro. No la compartas con nadie.\n'],{type:'text/plain'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='clave-siviernesjuegas.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);});
+$('claveContinuar').addEventListener('click',async()=>{$('claveModal').classList.remove('visible');aplicarVista();await cargarContenidoPrivado();window.scrollTo({top:0});});
+
+async function iniciar(){
+  const params = new URLSearchParams(window.location.search);
+  const idActividadUrl = params.get('actividad');
+  const idNoticiaUrl = params.get('noticia');
+
+  try{
+    if(localStorage.getItem(ADMIN_KEY)){try{await api('/api/admin/check',{headers:authH()});esAdmin=true;}catch(e){if(e.status===401||e.status===403)localStorage.removeItem(ADMIN_KEY);}}
+    if(!esAdmin){
+      let c=null;try{c=JSON.parse(localStorage.getItem(SESION_KEY));}catch{}
+      let id=c&&c.id,token=id?tokenDe(id):null;
+      if(!c){const l=tokensLocales()[0];if(l){id=l.id;token=l.token;}}
+      if(id&&token){const r=await consultarSesion(token);if(r!=='invalida'){iniciarSesionMiembro(r&&r.id!=null?r.id:id,token);}}
+    }
+  }catch(e){}
+
+  if(idActividadUrl){
+    await abrirVistaActividad(idActividadUrl);
+    return;
+  }
+
+  if(idNoticiaUrl){
+    await abrirVistaNoticia(idNoticiaUrl);
+    return;
+  }
+
+  aplicarVista();
+  if(esAdmin||sesion)await cargarContenidoPrivado();
+}
+iniciar();
+</script>
+</body>
+</html>

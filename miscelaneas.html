@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Misceláneas de la taberna: santoral semanal, fiestas patronales, frase motivadora, chiste del día, Cuponazo de la ONCE, próximos partidos del Sevilla FC y Real Betis, acertijo semanal y tablón de búsqueda de jugadores y másteres.">
+<title>MISCELÁNEAS | SI VIERNES, JUEGAS</title>
+<link rel="icon" type="image/png" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api-miscelaneas.tuvecinoyamigo.workers.dev" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap">
+
+<style>
+:root{--fondo:#11100e;--panel:#1c1915;--dorado:#c5a45e;--rojo:#8e2929;--texto:#e8e1d5;--muted:#aaa}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--fondo);color:var(--texto);font-family:Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{background:#090909;padding:25px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:2px solid var(--dorado);gap:20px;position:relative}
+.logo{font-family:Cinzel,serif;color:var(--dorado);font-size:25px;font-weight:bold;white-space:nowrap}
+.palabra-animada{display:inline-grid;vertical-align:baseline;position:relative;color:var(--dorado)}
+.palabra-animada>span{grid-area:1/1;white-space:nowrap;opacity:0;animation:alternar-palabra 6s infinite}
+.palabra-animada>span:nth-child(1){animation-name:mostrar-viernes}
+.palabra-animada>span:nth-child(2){animation-name:mostrar-viernes-con-ya}
+.palabra-animada .letra-roja{color:#c62828}
+@keyframes mostrar-viernes{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes mostrar-viernes-con-ya{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+.logo .subtitulo{display:block;font-family:Roboto,sans-serif;font-size:11px;color:#aaa;letter-spacing:2px;margin-top:5px}
+nav{display:flex;flex-wrap:wrap;gap:20px}
+nav a{color:var(--texto);text-decoration:none;font-size:13px;text-transform:uppercase;transition:.3s}
+nav a:hover,nav a.activo{color:var(--dorado)}
+.cabecera-nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.discord-btn{display:inline-flex;align-items:center;gap:10px;background:#0d0c0a;color:var(--dorado);border:1px solid var(--dorado);padding:9px 16px;font-family:Cinzel,serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-decoration:none;white-space:nowrap;transition:.3s}
+.discord-btn svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+.discord-btn:hover,.discord-btn:focus-visible{background:var(--rojo);border-color:var(--rojo);color:#fff;box-shadow:0 0 14px rgba(142,41,41,.55);transform:translateY(-1px)}
+
+main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%,#11100e 65%)}
+.titulo{font-family:Cinzel,serif;color:var(--dorado);text-align:center;font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+.descripcion{text-align:center;max-width:820px;margin:0 auto 14px;line-height:1.8;color:#bbb}
+.actualizado-info{text-align:center;font-size:12px;color:#888;letter-spacing:1px;text-transform:uppercase;margin-bottom:45px}
+
+.misc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1280px;margin:0 auto}
+.misc-card{background:var(--panel);border:1px solid #393126;padding:28px;display:flex;flex-direction:column;transition:.3s;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.misc-card:hover{border-color:var(--dorado);transform:translateY(-4px)}
+.misc-badge{display:inline-block;background:var(--rojo);color:#fff;padding:6px 11px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;align-self:flex-start;margin-bottom:14px}
+.misc-badge.verde{background:#2d5a36}
+.misc-badge.dorado{background:#65502f;color:#f3e5ab}
+.misc-card h2{font-family:Cinzel,serif;color:var(--dorado);font-size:21px;margin-bottom:18px;border-bottom:1px solid #332a1e;padding-bottom:12px}
+
+/* Santoral y extras diarios */
+.santoral-lista{list-style:none;display:flex;flex-direction:column;gap:12px}
+.santoral-item{background:#100e0c;border:1px solid #2e261c;padding:12px 14px}
+.santoral-item.hoy{border-left:4px solid var(--dorado);background:#17130e}
+.santoral-dia{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--dorado);font-weight:700;margin-bottom:4px}
+.santoral-santo{font-size:14px;color:#e8e1d5;line-height:1.5}
+.santoral-fiesta{margin-top:6px;font-size:12px;color:#d5b875;background:#211a12;padding:5px 8px;border-left:2px solid var(--rojo)}
+
+.diario-extras{margin-top:16px;padding-top:16px;border-top:1px solid #332a1e;display:flex;flex-direction:column;gap:12px}
+.diario-bloque{background:#100e0c;border:1px solid #2e261c;border-left:4px solid #65502f;padding:12px 14px}
+.diario-bloque.chiste{border-left-color:var(--rojo)}
+.diario-etiqueta{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--dorado);font-weight:700;margin-bottom:6px}
+.diario-texto{font-size:13px;color:#e8e1d5;line-height:1.6}
+
+/* Cuponazo */
+.cupon-caja{background:linear-gradient(145deg,#131814,#0d0c0a);border:1px solid #2d5a36;padding:24px 18px;text-align:center;margin-bottom:16px}
+.cupon-etiqueta{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#9fc9a7;margin-bottom:10px}
+.cupon-numero{font-family:Cinzel,serif;font-size:clamp(34px,4vw,46px);font-weight:700;letter-spacing:6px;color:#fff;text-shadow:0 0 15px rgba(197,164,94,.35);margin-bottom:12px}
+.cupon-serie{display:inline-block;background:#2d5a36;color:#fff;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.cupon-reintegros{margin-top:10px;font-size:12px;color:#c8decb;letter-spacing:0.8px}
+.cupon-nota{font-size:13px;color:#aaa;line-height:1.6;text-align:center;margin-top:auto}
+
+/* Fútbol Sevilla y Betis */
+.partidos-lista{display:flex;flex-direction:column;gap:14px}
+.partido-item{background:#100e0c;border:1px solid #2e261c;padding:14px;border-left:4px solid #493b26}
+.partido-item.sevilla{border-left-color:#b71c1c}
+.partido-item.betis{border-left-color:#2e7d32}
+.partido-comp{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#999;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.partido-equipos{font-family:Cinzel,serif;font-size:15px;color:var(--dorado);font-weight:700;margin-bottom:6px}
+.partido-fecha{font-size:13px;color:#ccc}
+
+/* RETO SEMANAL DE LA TABERNA */
+.reto-caja{background:#100e0c;border:1px solid #3d3122;padding:20px;margin-bottom:16px;position:relative}
+.reto-rango{display:inline-block;font-size:11px;color:#f3e5ab;background:#3a2d1c;padding:5px 11px;border:1px solid var(--dorado);margin-bottom:14px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.reto-pregunta{font-size:15px;color:#e8e1d5;line-height:1.7;font-style:italic;margin-bottom:16px}
+.reto-respuesta{display:none;background:#171d15;border-left:4px solid #2e7d32;padding:13px 14px;font-size:13px;color:#d6ead8;line-height:1.6;margin-top:14px}
+.reto-respuesta.visible{display:block;animation:svj-fade-in .3s ease}
+@keyframes svj-fade-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.reto-acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn-secundario{background:#241e17;color:var(--dorado);border:1px solid var(--dorado);padding:9px 15px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn-secundario:hover:not(:disabled){background:var(--dorado);color:#111}
+.btn-secundario:disabled{opacity:.75;cursor:default}
+
+/* TABLÓN DE SE BUSCA (CARTELES DE PERGAMINO) */
+.tablon-seccion{max-width:1280px;margin:48px auto 0;background:#16120e;border:2px solid #493b26;padding:34px;box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.75)}
+.tablon-cabecera{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-bottom:1px solid #393126;padding-bottom:18px;margin-bottom:26px}
+.tablon-cabecera h2{font-family:Cinzel,serif;color:var(--dorado);font-size:24px}
+.tablon-filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtro-btn{background:#100e0c;color:#bbb;border:1px solid #393126;padding:8px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:.2s}
+.filtro-btn.activo,.filtro-btn:hover{border-color:var(--dorado);color:var(--dorado);background:#1f1912}
+
+.carteles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:24px;margin-bottom:34px}
+.cartel-pergamino{background:linear-gradient(160deg,#ebe0c9 0%,#d6c19b 100%);color:#23190f;padding:24px 20px 18px;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.6);border:1px solid #b59b6d;transform:rotate(-0.5deg);transition:transform .25s ease}
+.cartel-pergamino:nth-child(even){transform:rotate(0.6deg)}
+.cartel-pergamino:hover{transform:rotate(0deg) translateY(-4px);z-index:2}
+.cartel-pergamino::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#b83232,#4a0e0e);box-shadow:0 2px 4px rgba(0,0,0,.65)}
+.cartel-tipo{display:inline-block;font-family:Cinzel,serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:4px 9px;margin-top:8px;margin-bottom:10px}
+.cartel-tipo.jugadores{background:#7c2424;color:#fff}
+.cartel-tipo.master{background:#234d2c;color:#fff}
+.cartel-titulo{font-family:Cinzel,serif;font-size:17px;font-weight:700;color:#1b1209;margin-bottom:8px;line-height:1.35}
+.cartel-meta{font-size:12px;font-weight:700;color:#5a4228;margin-bottom:10px}
+.cartel-desc{font-size:13px;line-height:1.55;color:#2f2215;margin-bottom:14px}
+.cartel-pie{border-top:1px dashed #8c7047;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#4a351f}
+
+/* FORMULARIO PARA CLAVAR CARTEL */
+.tablon-form-caja{background:#100e0c;border:1px solid #393126;padding:24px}
+.tablon-form-caja h3{font-family:Cinzel,serif;color:var(--dorado);font-size:18px;margin-bottom:16px}
+.tablon-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tablon-form input,.tablon-form select,.tablon-form textarea{width:100%;background:#181410;border:1px solid #393126;color:var(--texto);padding:11px 13px;font-family:Roboto,sans-serif;font-size:13px}
+.tablon-form input:focus,.tablon-form select:focus,.tablon-form textarea:focus{outline:none;border-color:var(--dorado)}
+.tablon-form textarea{grid-column:1/-1;min-height:82px;resize:vertical}
+.tablon-form-acciones{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:4px}
+
+.vacio{text-align:center;color:#999;padding:28px 16px;border:1px dashed #51432e;line-height:1.7;font-size:14px}
+.boton{display:inline-block;background:var(--rojo);color:white;padding:12px 20px;text-decoration:none;font-weight:bold;letter-spacing:1px;transition:.3s;border:0;cursor:pointer;font-size:12px;text-transform:uppercase}
+.boton:hover{background:var(--dorado);color:black}
+
+footer{background:#080808;border-top:1px solid var(--dorado);text-align:center;padding:35px;color:#999;font-size:13px;line-height:2}
+footer strong{color:var(--dorado)}
+.legal-enlaces{display:flex;justify-content:center;gap:12px 22px;flex-wrap:wrap;margin:20px auto}
+.legal-enlaces a{color:var(--dorado);text-decoration:underline}
+
+/* BOTÓN DE MÚSICA MEDIEVAL DE TABERNA */
+#svj-tavern-widget{position:fixed;bottom:20px;left:20px;z-index:85;display:flex;align-items:center;gap:8px;background:#1c1510;border:1px solid var(--dorado);border-radius:50px;padding:6px 14px 6px 8px;box-shadow:0 4px 15px rgba(0,0,0,.65),inset 0 0 8px rgba(197,164,94,.15);font-family:Cinzel,serif;color:#f3e5ab;transition:all .3s ease}
+#svj-tavern-btn{background:radial-gradient(circle at 30% 30%,#d99b26,#8a5314);border:1px solid #f3e5ab;color:#1c1510;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:transform .2s ease,box-shadow .2s ease;flex-shrink:0}
+#svj-tavern-btn:hover{transform:scale(1.08);box-shadow:0 0 12px rgba(217,155,38,.7)}
+#svj-tavern-widget.playing #svj-tavern-btn{animation:svj-torch-pulse 2s infinite alternate}
+@keyframes svj-torch-pulse{from{box-shadow:0 0 6px rgba(230,126,34,.6)}to{box-shadow:0 0 16px rgba(241,196,15,.95)}}
+.svj-tavern-info{display:flex;flex-direction:column;font-size:12px;line-height:1.2}
+.svj-tavern-title{font-weight:700;letter-spacing:.6px;color:var(--dorado)}
+.svj-tavern-status{font-family:Roboto,sans-serif;font-size:10px;color:#b8aa94}
+#svj-tavern-vol{width:55px;accent-color:#d99b26;cursor:pointer;margin-left:4px}
+#svj-yt-host{position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;left:-9999px;bottom:0;overflow:hidden}
+
+/* ============================================================
+   DECORACIÓN NAVIDEÑA AUTOMÁTICA (12 DICIEMBRE - 9 ENERO)
+   ============================================================ */
+body.navidad{
+  background-image:radial-gradient(circle at top,rgba(142,41,41,.16),transparent 65%)
+}
+body.navidad::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:5px;
+  background:repeating-linear-gradient(90deg,#9b1c1c 0px,#9b1c1c 22px,#166534 22px,#166534 44px,#c5a45e 44px,#c5a45e 56px);
+  z-index:95;
+  pointer-events:none;
+  box-shadow:0 2px 10px rgba(197,164,94,.45)
+}
+body.navidad header{
+  background:linear-gradient(180deg,#140b0b,#090909);
+  border-bottom:2px solid #c5a45e;
+  box-shadow:0 4px 20px rgba(142,41,41,.28)
+}
+body.navidad .logo::before{
+  content:"🎄 ";
+  font-size:0.9em
+}
+body.navidad main{
+  background:radial-gradient(ellipse at top,#2a1616 0%,#141c16 45%,#11100e 80%)
+}
+body.navidad .misc-card,
+body.navidad .tablon-seccion{
+  border-color:rgba(197,164,94,.45);
+  box-shadow:0 10px 28px rgba(142,41,41,.18)
+}
+body.navidad footer{
+  background:linear-gradient(180deg,#120b0b,#080808);
+  border-top:2px solid #c5a45e
+}
+body.navidad #svj-tavern-widget{
+  background:linear-gradient(135deg,#2b1313,#162419);
+  border-color:#c5a45e;
+  box-shadow:0 4px 18px rgba(142,41,41,.45),inset 0 0 8px rgba(197,164,94,.25)
+}
+.svj-luces-navidad{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-9px;
+  display:flex;
+  justify-content:space-around;
+  pointer-events:none;
+  z-index:10;
+  overflow:hidden
+}
+.svj-luz{
+  width:9px;
+  height:13px;
+  border-radius:50% 50% 50% 50% / 35% 35% 65% 65%;
+  animation:svj-brillo-navidad 1.8s infinite alternate
+}
+.svj-luz:nth-child(4n+1){background:#ef4444;box-shadow:0 0 10px #ef4444;animation-delay:0s}
+.svj-luz:nth-child(4n+2){background:#22c55e;box-shadow:0 0 10px #22c55e;animation-delay:.45s}
+.svj-luz:nth-child(4n+3){background:#f59e0b;box-shadow:0 0 10px #f59e0b;animation-delay:.9s}
+.svj-luz:nth-child(4n+4){background:#38bdf8;box-shadow:0 0 10px #38bdf8;animation-delay:1.35s}
+@keyframes svj-brillo-navidad{
+  0%{opacity:.45;transform:scale(.9)}
+  100%{opacity:1;transform:scale(1.1)}
+}
+#svj-nieve-contenedor{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:80;
+  overflow:hidden
+}
+.svj-copo{
+  position:absolute;
+  top:-24px;
+  color:#fff;
+  text-shadow:0 0 6px rgba(255,255,255,.75),0 0 2px rgba(0,0,0,.35);
+  user-select:none;
+  animation:svj-caer-nieve linear infinite
+}
+@keyframes svj-caer-nieve{
+  0%{transform:translateY(-24px) rotate(0deg)}
+  100%{transform:translateY(105vh) rotate(360deg)}
+}
+
+@media(max-width:960px){.misc-grid{grid-template-columns:1fr}}
+@media(max-width:850px){header{flex-direction:column;gap:25px}.cabecera-nav{justify-content:center;flex-direction:column;gap:20px}nav{justify-content:center}.logo{font-size:20px}}
+@media(max-width:700px){.tablon-form{grid-template-columns:1fr}.tablon-seccion{padding:22px 18px}}
+@media(max-width:480px){#svj-tavern-vol{display:none}#svj-tavern-widget{bottom:14px;left:14px;padding:5px 12px 5px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.palabra-animada>span{animation:none!important}.palabra-animada>span:nth-child(1){opacity:1}.palabra-animada>span:nth-child(2){opacity:0}.discord-btn,#svj-tavern-widget.playing #svj-tavern-btn,.svj-luz,.svj-copo{transition:none;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo" style="text-decoration:none">SI <span class="palabra-animada"><span>VIERNES</span><span>VIE<span class="letra-roja">Я</span>NES</span></span>, JUEGAS
+    <span class="subtitulo">LA COMUNIDAD DONDE COMIENZA LA AVENTURA</span>
+  </a>
+  <div class="cabecera-nav">
+    <a class="discord-btn" href="https://discord.gg/Jku3kUJpBs" target="_blank" rel="noopener noreferrer" aria-label="Entrar en nuestro servidor de Discord">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+      <span>ENTRAR EN DISCORD</span>
+    </a>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="index.html#nosotros">Quiénes somos</a>
+      <a href="index.html#noticias">Noticias</a>
+      <a href="index.html#actividades">Actividades</a>
+      <a href="index.html#cartelera">Cartelera</a>
+      <a href="miscelaneas.html" class="activo">Misceláneas</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1 class="titulo">MISCELÁNEAS DE LA TABERNA</h1>
+  <p class="descripcion">Actualidad automática de nuestra tierra: santoral semanal y fiestas patronales, frase y chiste del día, el Cuponazo de la ONCE del viernes, la agenda del Sevilla FC y del Real Betis, el acertijo semanal y nuestro tablón de búsqueda de grupo.</p>
+  <p class="actualizado-info" id="estadoActualizacion">Consultando pergaminos automáticos...</p>
+
+  <div class="misc-grid">
+    <!-- BLOQUE 1: SANTORAL, FIESTAS PATRONALES, FRASE Y CHISTE DEL DÍA -->
+    <article class="misc-card">
+      <span class="misc-badge dorado">Calendario</span>
+      <h2>SANTORAL Y FIESTAS PATRONALES</h2>
+      <div id="bloqueSantoral">
+        <div class="vacio">Cargando santoral semanal...</div>
+      </div>
+      <div id="bloqueDiario" class="diario-extras">
+        <div class="diario-bloque">
+          <div class="diario-etiqueta">✨ Frase motivadora del día</div>
+          <div class="diario-texto" id="textoFraseDia">Cargando frase del día...</div>
+        </div>
+        <div class="diario-bloque chiste">
+          <div class="diario-etiqueta">😄 Chiste del día</div>
+          <div class="diario-texto" id="textoChisteDia">Cargando chiste del día...</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- BLOQUE 2: CUPONAZO DE LA ONCE -->
+    <article class="misc-card">
+      <span class="misc-badge verde">Sorteo del Viernes</span>
+      <h2>CUPONAZO DE LA ONCE</h2>
+      <div id="bloqueCuponazo">
+        <div class="vacio">Consultando último sorteo...</div>
+      </div>
+    </article>
+
+    <!-- BLOQUE 3: SEVILLA FC Y REAL BETIS -->
+    <article class="misc-card">
+      <span class="misc-badge">Fútbol Sevillano</span>
+      <h2>SEVILLA FC Y REAL BETIS</h2>
+      <div id="bloqueFutbol">
+        <div class="vacio">Cargando próximos encuentros...</div>
+      </div>
+    </article>
+
+    <!-- BLOQUE 4: RETO O ACERTIJO DE LA SEMANA -->
+    <article class="misc-card">
+      <span class="misc-badge dorado">Desafío Semanal</span>
+      <h2>EL ACERTIJO DEL TABERNERO</h2>
+      <div class="reto-caja">
+        <span class="reto-rango" id="retoRango">Rango: Forastero (0 retos)</span>
+        <p class="reto-pregunta" id="retoPregunta">Cargando enigma de la semana...</p>
+        <div class="reto-acciones">
+          <button type="button" class="btn-secundario" id="btnRevelarReto">👁️ Revelar solución</button>
+          <button type="button" class="btn-secundario" id="btnMarcarResuelto" style="display:none">⚔️ ¡Lo acerté! (+1 Rango)</button>
+        </div>
+        <div class="reto-respuesta" id="retoRespuesta"></div>
+      </div>
+      <p style="font-size:13px;color:#aaa;line-height:1.6;margin-top:auto">Cada lunes aparece un nuevo enigma sobre rol, fantasía o lógica en la taberna. Pon a prueba tu ingenio antes de abrir la solución.</p>
+    </article>
+  </div>
+
+  <!-- TABLÓN DE SE BUSCA: JUGADORES Y MÁSTERES -->
+  <section class="tablon-seccion" id="tablon-se-busca" aria-label="Tablón de anuncios de partidas">
+    <div class="tablon-cabecera">
+      <div>
+        <h2>📜 TABLÓN DE SE BUSCA EN LA TABERNA</h2>
+        <p style="color:#bbb;font-size:13px;margin-top:6px">Clava tu pergamino para reclutar aventureros o encontrar Director de Juego.</p>
+      </div>
+      <div class="tablon-filtros">
+        <button type="button" class="filtro-btn activo" data-filtro="todos">Todos</button>
+        <button type="button" class="filtro-btn" data-filtro="jugadores">Busco Jugadores</button>
+        <button type="button" class="filtro-btn" data-filtro="master">Busco Máster</button>
+      </div>
+    </div>
+
+    <div class="carteles-grid" id="gridCarteles">
+      <div class="vacio" style="grid-column:1/-1">Revisando los pergaminos clavados en la madera...</div>
+    </div>
+
+    <div class="tablon-form-caja">
+      <h3>📌 Clavar un nuevo cartel en el tablón</h3>
+      <form class="tablon-form" id="formCartel">
+        <select id="cartelTipo" required aria-label="Tipo de búsqueda">
+          <option value="jugadores">⚔️ Busco Jugadores (Soy Máster)</option>
+          <option value="master">🧙‍♂️ Busco Máster (Somos grupo / jugador)</option>
+        </select>
+        <input type="text" id="cartelSistema" placeholder="Sistema (ej: D&D 5e, Cthulhu, Nacidos de la Bruma...)" maxlength="50" required>
+        <input type="text" id="cartelTitulo" placeholder="Título de la aventura o grupo" maxlength="70" required>
+        <input type="text" id="cartelModalidad" placeholder="Modalidad y horario (ej: Online Discord · Viernes 22:00)" maxlength="60" required>
+        <textarea id="cartelDesc" placeholder="Detalles: número de plazas, tono de la partida, nivel de experiencia..." maxlength="260" required></textarea>
+        <input type="text" id="cartelContacto" placeholder="Tu usuario de Discord o contacto" maxlength="50" required>
+        <div class="tablon-form-acciones">
+          <span id="cartelEstado" style="font-size:12px;color:#aaa">Indica tu usuario de Discord para que puedan escribirte directamente.</span>
+          <button type="submit" class="boton">📌 CLAVAR CARTEL</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div style="text-align:center;margin-top:45px">
+    <a href="index.html" class="boton">← VOLVER A LA TABERNA</a>
+  </div>
+</main>
+
+<footer>
+  <strong>SI VIERNES, JUEGAS</strong><p>Una comunidad para vivir historias extraordinarias.</p><p>© 2026 Siviernesjuegas.com</p>
+  <div class="legal-enlaces"><a href="seguridad.html#aviso-legal">Aviso legal</a><a href="seguridad.html#privacidad">Privacidad</a><a href="seguridad.html#cookies">Cookies</a><a href="seguridad.html">Seguridad</a></div>
+  <p><a href="mailto:tuvecinoyamigo@gmail.com" style="color:var(--dorado)">Contactar con el responsable</a></p>
+</footer>
+
+<!-- MÚSICA DE TABERNA (CAMBIA A NAVIDAD DEL 12 DIC AL 9 ENE) -->
+<div id="svj-tavern-widget" role="region" aria-label="Música ambiental de taberna">
+  <button id="svj-tavern-btn" type="button" title="Activar música de taberna" aria-label="Activar o pausar música ambiental de taberna">
+    <span id="svj-tavern-icon" aria-hidden="true">🎵</span>
+  </button>
+  <div class="svj-tavern-info">
+    <span class="svj-tavern-title" id="svj-tavern-title">Taberna</span>
+    <span class="svj-tavern-status" id="svj-tavern-status">Silencio</span>
+  </div>
+  <input type="range" id="svj-tavern-vol" min="0" max="1" step="0.05" value="0.5" aria-label="Volumen de la música de taberna" title="Volumen">
+</div>
+<div id="svj-yt-host" aria-hidden="true"><div id="svj-yt-player"></div></div>
+
+<script>
+/* AUTOMATIZACIÓN NAVIDEÑA (12 DE DICIEMBRE A 9 DE ENERO) */
+(function(){
+  const hoy = new Date();
+  const mes = hoy.getMonth(); // Enero = 0, Diciembre = 11
+  const dia = hoy.getDate();
+
+  window.SVJ_ES_NAVIDAD = (mes === 11 && dia >= 12) || (mes === 0 && dia <= 9);
+
+  if (!window.SVJ_ES_NAVIDAD) return;
+
+  document.body.classList.add('navidad');
+
+  const header = document.querySelector('header');
+  if (header) {
+    const tiraLuces = document.createElement('div');
+    tiraLuces.className = 'svj-luces-navidad';
+    tiraLuces.setAttribute('aria-hidden', 'true');
+    const cantidadLuces = window.innerWidth < 650 ? 14 : 28;
+    for (let i = 0; i < cantidadLuces; i++) {
+      const luz = document.createElement('span');
+      luz.className = 'svj-luz';
+      tiraLuces.appendChild(luz);
+    }
+    header.appendChild(tiraLuces);
+  }
+
+  const contenedorNieve = document.createElement('div');
+  contenedorNieve.id = 'svj-nieve-contenedor';
+  contenedorNieve.setAttribute('aria-hidden', 'true');
+  const coposSimbolos = ['❄', '❅', '❆'];
+  const totalCopos = window.innerWidth < 650 ? 22 : 40;
+
+  for (let i = 0; i < totalCopos; i++) {
+    const copo = document.createElement('div');
+    copo.className = 'svj-copo';
+    copo.textContent = coposSimbolos[i % coposSimbolos.length];
+    copo.style.left = (Math.random() * 100) + 'vw';
+    copo.style.animationDuration = (Math.random() * 6 + 6) + 's';
+    copo.style.animationDelay = (Math.random() * 6) + 's';
+    copo.style.fontSize = (Math.random() * 10 + 10) + 'px';
+    copo.style.opacity = (Math.random() * 0.65 + 0.25).toFixed(2);
+    contenedorNieve.appendChild(copo);
+  }
+  document.body.appendChild(contenedorNieve);
+})();
+</script>
+
+<script>
+const WORKER_MISCELANEAS_URL = 'https://api-miscelaneas.tuvecinoyamigo.workers.dev';
+const CUPONAZO_RESPALDO = {
+  numero: '25496',
+  serie: '116',
+  reintegros: ['2', '6'],
+  fecha: 'Viernes 11 de diciembre de 2026'
+};
+
+function escapar(valor = '') {
+  return String(valor).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function pintarSantoral(datos) {
+  const cont = document.getElementById('bloqueSantoral');
+  if (Array.isArray(datos.santoralSemanal) && datos.santoralSemanal.length) {
+    cont.innerHTML = `<ul class="santoral-lista">${datos.santoralSemanal.map(item => `
+      <li class="santoral-item ${item.esHoy ? 'hoy' : ''}">
+        <div class="santoral-dia">${escapar(item.dia)} ${item.esHoy ? '· HOY' : ''}</div>
+        <div class="santoral-santo">${escapar(item.santo)}</div>
+        ${item.fiesta ? `<div class="santoral-fiesta">🎉 ${escapar(item.fiesta)}</div>` : ''}
+      </li>
+    `).join('')}</ul>`;
+  } else if (datos.santoral) {
+    cont.innerHTML = `<div class="santoral-item hoy">
+      <div class="santoral-dia">Santoral destacado</div>
+      <div class="santoral-santo">${escapar(datos.santoral)}</div>
+    </div>`;
+  } else {
+    cont.innerHTML = '<div class="vacio">Sin datos de santoral disponibles hoy.</div>';
+  }
+}
+
+function pintarDiario(datos) {
+  const fraseEl = document.getElementById('textoFraseDia');
+  const chisteEl = document.getElementById('textoChisteDia');
+
+  fraseEl.textContent = datos.fraseMotivadora || 'Cada día trae una oportunidad nueva de hacerlo un poco mejor.';
+  chisteEl.textContent = datos.chisteDia || '—¿Cuál es el colmo de un electricista? —No encontrar su corriente.';
+}
+
+function pintarCuponazo(cupon) {
+  const cont = document.getElementById('bloqueCuponazo');
+  const valido = cupon && cupon.numero && !/pendiente/i.test(cupon.numero)
+    ? cupon
+    : CUPONAZO_RESPALDO;
+
+  const reintegrosTexto = Array.isArray(valido.reintegros) && valido.reintegros.length
+    ? `Reintegros: ${valido.reintegros.join(' y ')}`
+    : '';
+
+  cont.innerHTML = `
+    <div class="cupon-caja">
+      <div class="cupon-etiqueta">${escapar(valido.fecha || valido.fechaSorteo || 'Último sorteo del viernes')}</div>
+      <div class="cupon-numero">${escapar(valido.numero)}</div>
+      <div class="cupon-serie">Serie: ${escapar(valido.serie || '---')}</div>
+      ${reintegrosTexto ? `<div class="cupon-reintegros">${escapar(reintegrosTexto)}</div>` : ''}
+    </div>
+    <p class="cupon-nota">Resultado actualizado automáticamente cada viernes tras el sorteo oficial de la ONCE.</p>
+  `;
+}
+
+function pintarFutbol(sevilla = [], betis = []) {
+  const cont = document.getElementById('bloqueFutbol');
+  const lista = [
+    ...sevilla.map(m => ({ ...m, equipoClave: 'sevilla' })),
+    ...betis.map(m => ({ ...m, equipoClave: 'betis' }))
+  ].sort((a, b) => new Date(a.utcDate) - new Date(b.utcDate));
+
+  if (!lista.length) {
+    cont.innerHTML = '<div class="vacio">No hay partidos próximos programados en este momento.</div>';
+    return;
+  }
+
+  cont.innerHTML = `<div class="partidos-lista">${lista.map(p => {
+    const fecha = new Date(p.utcDate).toLocaleString('es-ES', {
+      weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+    });
+    const local = p.homeTeam?.shortName || p.homeTeam?.name || 'Local';
+    const visitante = p.awayTeam?.shortName || p.awayTeam?.name || 'Visitante';
+    const competicion = p.competition?.name || 'Competición';
+    const jornada = p.matchday ? `Jornada ${p.matchday}` : '';
+
+    return `<div class="partido-item ${p.equipoClave}">
+      <div class="partido-comp"><span>${escapar(competicion)}</span><span>${escapar(jornada)}</span></div>
+      <div class="partido-equipos">${escapar(local)} vs ${escapar(visitante)}</div>
+      <div class="partido-fecha">📅 ${escapar(fecha)}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+async function cargarMiscelaneas() {
+  const estadoEl = document.getElementById('estadoActualizacion');
+  try {
+    const res = await fetch(WORKER_MISCELANEAS_URL);
+    if (!res.ok) throw new Error('Error de conexión con el servidor');
+    const datos = await res.json();
+
+    estadoEl.textContent = datos.actualizado
+      ? `Última renovación automática: ${datos.actualizado}`
+      : 'Conectado con el servidor automático';
+
+    pintarSantoral(datos);
+    pintarDiario(datos);
+    pintarCuponazo(datos.cuponazo);
+    pintarFutbol(datos.sevilla || [], datos.betis || []);
+  } catch (err) {
+    estadoEl.textContent = 'Mostrando datos de respaldo; no se pudo contactar con el servicio ahora mismo.';
+    document.getElementById('bloqueSantoral').innerHTML = '<div class="vacio">Sin datos de santoral en este momento.</div>';
+    pintarDiario({});
+    pintarCuponazo(CUPONAZO_RESPALDO);
+    document.getElementById('bloqueFutbol').innerHTML = '<div class="vacio">Error cargando los partidos.</div>';
+  }
+}
+
+cargarMiscelaneas();
+</script>
+
+<script>
+/* RETO O ACERTIJO SEMANAL DE LA TABERNA */
+(function(){
+  const ACERTIJOS = [
+    {
+      pregunta: "No tengo boca, pero hablo cuando me lanzan. Tengo veinte caras, pero no tengo cabeza. Puedo darte la gloria con un veinte o condenarte con un uno. ¿Qué soy?",
+      respuesta: "Un dado de veinte caras (d20)."
+    },
+    {
+      pregunta: "En una mazmorra hay tres cofres: uno tiene oro, otro un mímico y otro está vacío. Sus inscripciones mienten todas: Cofre A: 'El oro está aquí'. Cofre B: 'El mímico no está aquí'. Cofre C: 'El oro está en el A'. ¿Qué cofre debes abrir?",
+      respuesta: "El Cofre C. Como todas mienten: el oro no está en A (descarta A y C) y el mímico sí está en B. Por tanto, el oro está en C."
+    },
+    {
+      pregunta: "Cuanto más me quitas, más grande me vuelvo. Los enanos me temen cuando cavan demasiado profundo en la montaña. ¿Qué soy?",
+      respuesta: "Un agujero o un abismo."
+    },
+    {
+      pregunta: "Tengo ciudades sin casas, bosques sin árboles y ríos sin agua, pero sin mí ningún aventurero sabría hacia dónde cabalgar. ¿Qué soy?",
+      respuesta: "Un mapa."
+    },
+    {
+      pregunta: "Un grupo entra en una taberna: un guerrero, un pícaro, un clérigo y un mago. El tabernero sirve 4 jarras; tres llevan hidromiel y una poción de sueño. El mago detecta magia en la primera y la cuarta, y el pícaro cambia la segunda por la tercera. ¿Cuál es segura si el mago solo detectó un aura verdadera y otra residual?",
+      respuesta: "Cualquiera menos la que tenga el aura verdadera; en cualquier partida clásica de rol, ¡nunca bebas lo que el tabernero ofrece gratis!"
+    }
+  ];
+
+  const hoy = new Date();
+  const inicioAnio = new Date(hoy.getFullYear(), 0, 1);
+  const semana = Math.floor(((hoy - inicioAnio) / 86400000 + inicioAnio.getDay() + 1) / 7);
+  const retoHoy = ACERTIJOS[semana % ACERTIJOS.length];
+
+  const preguntaEl = document.getElementById('retoPregunta');
+  const respuestaEl = document.getElementById('retoRespuesta');
+  const btnRevelar = document.getElementById('btnRevelarReto');
+  const btnAcierto = document.getElementById('btnMarcarResuelto');
+  const rangoEl = document.getElementById('retoRango');
+
+  if (!preguntaEl) return;
+
+  preguntaEl.textContent = `«${retoHoy.pregunta}»`;
+  respuestaEl.innerHTML = `<strong>Solución:</strong> ${retoHoy.respuesta}`;
+
+  const claveSemana = `svj_reto_${hoy.getFullYear()}_${semana}`;
+  function actualizarRango() {
+    const puntos = parseInt(localStorage.getItem('svj_reto_puntos') || '0', 10);
+    let titulo = 'Forastero';
+    if (puntos >= 10) titulo = 'Leyenda de la Taberna';
+    else if (puntos >= 5) titulo = 'Aventurero Veterano';
+    else if (puntos >= 1) titulo = 'Aprendiz de Aventurero';
+    rangoEl.textContent = `Rango: ${titulo} (${puntos} ${puntos === 1 ? 'reto' : 'retos'})`;
+  }
+  actualizarRango();
+
+  btnRevelar.addEventListener('click', () => {
+    respuestaEl.classList.add('visible');
+    btnRevelar.style.display = 'none';
+    if (!localStorage.getItem(claveSemana)) {
+      btnAcierto.style.display = 'inline-block';
+    }
+  });
+
+  btnAcierto.addEventListener('click', () => {
+    if (!localStorage.getItem(claveSemana)) {
+      localStorage.setItem(claveSemana, '1');
+      const puntos = parseInt(localStorage.getItem('svj_reto_puntos') || '0', 10) + 1;
+      localStorage.setItem('svj_reto_puntos', String(puntos));
+      actualizarRango();
+    }
+    btnAcierto.textContent = '✅ ¡Anotado en tu hoja!';
+    btnAcierto.disabled = true;
+  });
+})();
+</script>
+
+<script>
+/* TABLÓN DE SE BUSCA (JUGADORES Y MÁSTERES) */
+(function(){
+  const TABLON_ENDPOINT = `${WORKER_MISCELANEAS_URL}/tablon`;
+  const CARTELES_EJEMPLO = [
+    {
+      id: 'demo-1',
+      tipo: 'jugadores',
+      sistema: 'Nacidos de la Bruma',
+      titulo: 'Se buscan brumosos para golpe en Luthadel',
+      modalidad: 'Online (Discord) · Viernes 22:00',
+      desc: 'Busco 2 jugadores para aventura corta de 3 sesiones. No hace falta conocer el sistema al dedillo, explicamos reglas al empezar.',
+      contacto: 'Discord: @TaberneroSVJ',
+      fecha: 'Hace 2 días'
+    },
+    {
+      id: 'demo-2',
+      tipo: 'master',
+      sistema: 'La Llamada de Cthulhu 7ª',
+      titulo: 'Grupo de 3 investigadores busca Guardián',
+      modalidad: 'Presencial en Sevilla o Online · Fines de semana',
+      desc: 'Somos tres jugadores con experiencia buscando un Guardián para jugar algún módulo clásico o campaña corta de terror.',
+      contacto: 'Discord: Canal #busco-partida',
+      fecha: 'Hace 4 días'
+    }
+  ];
+
+  let cartelesActuales = [];
+  let filtroActual = 'todos';
+
+  const grid = document.getElementById('gridCarteles');
+  const form = document.getElementById('formCartel');
+  const estado = document.getElementById('cartelEstado');
+
+  function pintarCarteles() {
+    const filtrados = filtroActual === 'todos'
+      ? cartelesActuales
+      : cartelesActuales.filter(c => c.tipo === filtroActual);
+
+    if (!filtrados.length) {
+      grid.innerHTML = '<div class="vacio" style="grid-column:1/-1">No hay pergaminos en esta categoría ahora mismo. ¡Sé el primero en clavar el tuyo!</div>';
+      return;
+    }
+
+    grid.innerHTML = filtrados.map(c => `
+      <article class="cartel-pergamino">
+        <span class="cartel-tipo ${c.tipo === 'master' ? 'master' : 'jugadores'}">
+          ${c.tipo === 'master' ? '🧙‍♂️ Busco Máster' : '⚔️ Busco Jugadores'}
+        </span>
+        <h3 class="cartel-titulo">${escapar(c.titulo)}</h3>
+        <div class="cartel-meta">🎲 ${escapar(c.sistema)} · ${escapar(c.modalidad)}</div>
+        <p class="cartel-desc">${escapar(c.desc)}</p>
+        <div class="cartel-pie">
+          <span>💬 ${escapar(c.contacto)}</span>
+          <span>${escapar(c.fecha || 'Reciente')}</span>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  async function cargarCarteles() {
+    const locales = JSON.parse(localStorage.getItem('svj_carteles_locales') || '[]');
+    try {
+      const res = await fetch(TABLON_ENDPOINT);
+      if (!res.ok) throw new Error('Sin ruta /tablon aún');
+      const data = await res.json();
+      cartelesActuales = Array.isArray(data.carteles) && data.carteles.length
+        ? data.carteles
+        : [...locales, ...CARTELES_EJEMPLO];
+    } catch (_) {
+      cartelesActuales = [...locales, ...CARTELES_EJEMPLO];
+    }
+    pintarCarteles();
+  }
+
+  document.querySelectorAll('.filtro-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+      btn.classList.add('activo');
+      filtroActual = btn.dataset.filtro;
+      pintarCarteles();
+    });
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nuevoCartel = {
+      tipo: document.getElementById('cartelTipo').value,
+      sistema: document.getElementById('cartelSistema').value.trim(),
+      titulo: document.getElementById('cartelTitulo').value.trim(),
+      modalidad: document.getElementById('cartelModalidad').value.trim(),
+      desc: document.getElementById('cartelDesc').value.trim(),
+      contacto: document.getElementById('cartelContacto').value.trim(),
+      fecha: 'Hoy'
+    };
+
+    estado.textContent = 'Clavando pergamino...';
+
+    try {
+      const res = await fetch(TABLON_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(nuevoCartel)
+      });
+      if (!res.ok) throw new Error('Guardado local');
+      await cargarCarteles();
+      estado.textContent = '✅ ¡Cartel clavado en el tablón para toda la comunidad!';
+    } catch (_) {
+      const locales = JSON.parse(localStorage.getItem('svj_carteles_locales') || '[]');
+      locales.unshift(nuevoCartel);
+      localStorage.setItem('svj_carteles_locales', JSON.stringify(locales));
+      cartelesActuales.unshift(nuevoCartel);
+      pintarCarteles();
+      estado.textContent = '✅ ¡Cartel clavado en el tablón!';
+    }
+
+    form.reset();
+  });
+
+  cargarCarteles();
+})();
+</script>
+
+<script>
+/* MÚSICA DE TABERNA (MEDIEVAL TODO EL AÑO / NAVIDEÑA DEL 12 DIC AL 9 ENE) */
+(function(){
+  const ES_NAVIDAD = !!window.SVJ_ES_NAVIDAD;
+  const VIDEO_ID = ES_NAVIDAD ? 'lh1pUP-D8-8' : 'pgLjYsVP4H0';
+  const ICONO_REPOSO = ES_NAVIDAD ? '🎄' : '🎵';
+  const ICONO_SONANDO = '🔥';
+
+  const btn = document.getElementById('svj-tavern-btn');
+  const icon = document.getElementById('svj-tavern-icon');
+  const title = document.getElementById('svj-tavern-title');
+  const status = document.getElementById('svj-tavern-status');
+  const widget = document.getElementById('svj-tavern-widget');
+  const volSlider = document.getElementById('svj-tavern-vol');
+
+  if (ES_NAVIDAD) {
+    icon.textContent = ICONO_REPOSO;
+    if (title) title.textContent = 'Taberna Navideña';
+    btn.title = 'Activar música navideña de taberna';
+    btn.setAttribute('aria-label', 'Activar o pausar música navideña de taberna');
+  }
+
+  let ytPlayer = null, apiLoaded = false, apiReady = false, playerReady = false, wantPlay = false;
+
+  function currentVolume() { return Math.round(Math.max(0, Math.min(1, parseFloat(volSlider.value || '0.5'))) * 100); }
+  function setPlayingUI(playing) {
+    widget.classList.toggle('playing', playing);
+    icon.textContent = playing ? ICONO_SONANDO : ICONO_REPOSO;
+    status.textContent = playing ? (ES_NAVIDAD ? 'Navidad sonando...' : 'Sonando...') : (wantPlay ? 'Cargando...' : 'Pausado');
+  }
+  function loadYouTubeAPI() {
+    if (apiLoaded) return; apiLoaded = true;
+    const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; tag.async = true;
+    document.head.appendChild(tag);
+  }
+  function ensureYTPlayer() {
+    if (ytPlayer) { if (playerReady) { ytPlayer.setVolume(currentVolume()); wantPlay ? ytPlayer.playVideo() : ytPlayer.pauseVideo(); } return; }
+    if (!apiReady || !window.YT || !window.YT.Player) { status.textContent = 'Cargando...'; loadYouTubeAPI(); return; }
+    ytPlayer = new window.YT.Player('svj-yt-player', {
+      height: '1', width: '1', videoId: VIDEO_ID,
+      playerVars: { autoplay: 0, controls: 0, rel: 0, playsinline: 1 },
+      events: {
+        onReady: e => { playerReady = true; e.target.setVolume(currentVolume()); if (wantPlay) e.target.playVideo(); },
+        onStateChange: e => {
+          if (e.data === window.YT.PlayerState.PLAYING) setPlayingUI(true);
+          else if (e.data === window.YT.PlayerState.PAUSED || e.data === window.YT.PlayerState.ENDED) {
+            if (e.data === window.YT.PlayerState.ENDED && wantPlay) { e.target.seekTo(0, true); e.target.playVideo(); }
+            else { wantPlay = false; setPlayingUI(false); }
+          }
+        },
+        onError: () => {
+          wantPlay = false;
+          widget.classList.remove('playing');
+          icon.textContent = ICONO_REPOSO;
+          status.textContent = 'No disponible';
+        }
+      }
+    });
+  }
+  window.onYouTubeIframeAPIReady = () => { apiReady = true; if (wantPlay) ensureYTPlayer(); };
+  btn.addEventListener('click', () => {
+    wantPlay = !wantPlay; setPlayingUI(false);
+    if (wantPlay) { ensureYTPlayer(); if (ytPlayer && playerReady) { ytPlayer.setVolume(currentVolume()); ytPlayer.playVideo(); } }
+    else if (ytPlayer && playerReady) ytPlayer.pauseVideo();
+  });
+  volSlider.addEventListener('input', () => { if (ytPlayer && playerReady) ytPlayer.setVolume(currentVolume()); });
+})();
+</script>
+</body>
+</html>

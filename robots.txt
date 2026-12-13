@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Bloquear carpetas internas o borradores si llegaras a tenerlos
+Disallow: /admin/
+Disallow: /privado/
+
+# Ruta hacia tu mapa del sitio
+Sitemap: https://siviernesjuegas.com/sitemap.xml
