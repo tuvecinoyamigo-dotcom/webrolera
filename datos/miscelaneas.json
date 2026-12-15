@@ -1,5 +1,5 @@
 {
-  "actualizado": "14/12/2026, 0:23:57",
+  "actualizado": "15/12/2026, 8:00:19",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 17,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-14T00:21:02Z",
+      "lastUpdated": "2026-12-15T05:20:31Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -87,7 +87,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-14T00:21:02Z",
+      "lastUpdated": "2026-12-15T05:20:31Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -148,7 +148,7 @@
       "matchday": 17,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-14T00:21:02Z",
+      "lastUpdated": "2026-12-15T05:20:31Z",
       "homeTeam": {
         "id": 77,
         "name": "Athletic Club",
@@ -207,7 +207,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-14T00:21:02Z",
+      "lastUpdated": "2026-12-15T05:20:31Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -249,19 +249,19 @@
     ],
     "fechaSorteo": "2026-12-14"
   },
-  "santoral": "San Juan de la Cruz",
+  "santoral": "San Valeriano de Avensa",
   "santoralObj": {
-    "texto": "San Juan de la Cruz",
-    "fecha": "2026-12-14"
+    "texto": "San Valeriano de Avensa",
+    "fecha": "2026-12-15"
   },
-  "fraseMotivadora": "\"To Love Another Person Is To See The Face Of God.\" — Victor Hugo",
+  "fraseMotivadora": "\"India has to be transformed into a developed nation, a prosperous nation and a healthy nation, with a value system.\" — Abdul Kalam",
   "fraseMotivadoraObj": {
-    "texto": "\"To Love Another Person Is To See The Face Of God.\" — Victor Hugo",
-    "fecha": "2026-12-14"
+    "texto": "\"India has to be transformed into a developed nation, a prosperous nation and a healthy nation, with a value system.\" — Abdul Kalam",
+    "fecha": "2026-12-15"
   },
-  "chisteDia": "Sólo hay 10 tipos de personas en este mundo, las que entienden binario y las que no.",
+  "chisteDia": "¿Qué le dice un .GIF a un .JPEG? — Anímate viejo.",
   "chisteDiaObj": {
-    "texto": "Sólo hay 10 tipos de personas en este mundo, las que entienden binario y las que no.",
-    "fecha": "2026-12-14"
+    "texto": "¿Qué le dice un .GIF a un .JPEG? — Anímate viejo.",
+    "fecha": "2026-12-15"
   }
 }
