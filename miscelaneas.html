@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Misceláneas de la taberna: santoral semanal, fiestas patronales, frase motivadora, chiste del día, Cuponazo de la ONCE, próximos partidos del Sevilla FC y Real Betis, acertijo semanal y tablón de búsqueda de jugadores y másteres.">
+<meta name="description" content="Misceláneas de la taberna: santoral semanal, fiestas patronales, frase motivadora, chiste del día, Cuponazo de la ONCE, próximos partidos del Sevilla FC y Real Betis, acertijo semanal, minijuego de los Reyes Magos y tablón de búsqueda de jugadores y másteres.">
 <title>MISCELÁNEAS | SI VIERNES, JUEGAS</title>
 <link rel="icon" type="image/png" href="favicon.png">
 
@@ -86,6 +86,14 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .btn-secundario:hover:not(:disabled){background:var(--dorado);color:#111}
 .btn-secundario:disabled{opacity:.75;cursor:default}
 
+/* SECCIÓN MINIJUEGO EN MISCELÁNEAS */
+.juego-seccion{max-width:1280px;margin:48px auto 0;background:var(--panel);border:2px solid var(--dorado);padding:28px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.juego-cabecera{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-bottom:1px solid #393126;padding-bottom:16px;margin-bottom:22px}
+.juego-cabecera h2{font-family:Cinzel,serif;color:var(--dorado);font-size:24px}
+.juego-marco{width:100%;background:#0a0908;border:1px solid #493b26;border-radius:6px;overflow:hidden}
+.juego-marco iframe{width:100%;height:700px;border:0;display:block}
+@media(max-width:700px){.juego-seccion{padding:18px}.juego-marco iframe{height:600px}}
+
 .tablon-seccion{max-width:1280px;margin:48px auto 0;background:#16120e;border:2px solid #493b26;padding:34px;box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.75)}
 .tablon-cabecera{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-bottom:1px solid #393126;padding-bottom:18px;margin-bottom:26px}
 .tablon-cabecera h2{font-family:Cinzel,serif;color:var(--dorado);font-size:24px}
@@ -139,7 +147,7 @@ body.navidad::before{content:"";position:fixed;top:0;left:0;width:100%;height:5p
 body.navidad header{background:linear-gradient(180deg,#140b0b,#090909);border-bottom:2px solid #c5a45e;box-shadow:0 4px 20px rgba(142,41,41,.28)}
 body.navidad .logo::before{content:"🎄 ";font-size:0.9em}
 body.navidad main{background:radial-gradient(ellipse at top,#2a1616 0%,#141c16 45%,#11100e 80%)}
-body.navidad .misc-card,body.navidad .tablon-seccion{border-color:rgba(197,164,94,.45);box-shadow:0 10px 28px rgba(142,41,41,.18)}
+body.navidad .misc-card,body.navidad .tablon-seccion,body.navidad .juego-seccion{border-color:rgba(197,164,94,.45);box-shadow:0 10px 28px rgba(142,41,41,.18)}
 body.navidad footer{background:linear-gradient(180deg,#120b0b,#080808);border-top:2px solid #c5a45e}
 body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#162419);border-color:#c5a45e;box-shadow:0 4px 18px rgba(142,41,41,.45),inset 0 0 8px rgba(197,164,94,.25)}
 .svj-luces-navidad{position:absolute;left:0;right:0;bottom:-9px;display:flex;justify-content:space-around;pointer-events:none;z-index:10;overflow:hidden}
@@ -185,7 +193,7 @@ body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#16241
 
 <main>
   <h1 class="titulo">MISCELÁNEAS DE LA TABERNA</h1>
-  <p class="descripcion">Actualidad automática de nuestra tierra: santoral semanal y fiestas patronales, frase y chiste del día, el Cuponazo de la ONCE del viernes, la agenda del Sevilla FC y del Real Betis, el acertijo semanal y nuestro tablón de búsqueda de grupo.</p>
+  <p class="descripcion">Actualidad automática de nuestra tierra: santoral semanal y fiestas patronales, frase y chiste del día, el Cuponazo de la ONCE del viernes, la agenda del Sevilla FC y del Real Betis, el acertijo semanal, nuestro minijuego de los Reyes Magos y el tablón de búsqueda de grupo.</p>
   <p class="actualizado-info" id="estadoActualizacion">Consultando pergaminos automáticos...</p>
 
   <div class="misc-grid">
@@ -238,6 +246,19 @@ body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#16241
       <p style="font-size:13px;color:#aaa;line-height:1.6;margin-top:auto">Cada lunes aparece un nuevo enigma sobre rol, fantasía o lógica en la taberna. Pon a prueba tu ingenio antes de abrir la solución.</p>
     </article>
   </div>
+
+  <section class="juego-seccion" id="minijuego-reyes" aria-label="Minijuego de los Reyes Magos">
+    <div class="juego-cabecera">
+      <div>
+        <h2>👑 ATRAPANDO REGALOS · NOCHE DE REYES</h2>
+        <p style="color:#bbb;font-size:13px;margin-top:6px">Elige a Melchor, Gaspar o Baltasar y recoge todos los regalos que caen del cielo antes de perder tus 3 vidas.</p>
+      </div>
+      <a href="atrapando_regalos.html" target="_blank" rel="noopener noreferrer" class="btn-secundario" style="text-decoration:none">↗ Pantalla completa</a>
+    </div>
+    <div class="juego-marco">
+      <iframe src="atrapando_regalos.html" loading="lazy" title="Atrapando Regalos - Minijuego de los Reyes Magos"></iframe>
+    </div>
+  </section>
 
   <section class="tablon-seccion" id="tablon-se-busca" aria-label="Tablón de anuncios de partidas">
     <div class="tablon-cabecera">
