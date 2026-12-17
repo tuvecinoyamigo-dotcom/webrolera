@@ -1,5 +1,5 @@
 {
-  "actualizado": "15/12/2026, 8:00:19",
+  "actualizado": "17/12/2026, 22:30:40",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 17,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-15T05:20:31Z",
+      "lastUpdated": "2026-12-17T20:20:26Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -87,7 +87,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-15T05:20:31Z",
+      "lastUpdated": "2026-12-17T20:20:26Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -148,7 +148,7 @@
       "matchday": 17,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-15T05:20:31Z",
+      "lastUpdated": "2026-12-17T20:20:26Z",
       "homeTeam": {
         "id": 77,
         "name": "Athletic Club",
@@ -207,7 +207,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-15T05:20:31Z",
+      "lastUpdated": "2026-12-17T20:20:26Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -249,19 +249,19 @@
     ],
     "fechaSorteo": "2026-12-14"
   },
-  "santoral": "San Valeriano de Avensa",
+  "santoral": "San Modesto",
   "santoralObj": {
-    "texto": "San Valeriano de Avensa",
-    "fecha": "2026-12-15"
+    "texto": "San Modesto",
+    "fecha": "2026-12-17"
   },
-  "fraseMotivadora": "\"India has to be transformed into a developed nation, a prosperous nation and a healthy nation, with a value system.\" — Abdul Kalam",
+  "fraseMotivadora": "\"After Climbing A Great Hill, One Only Finds That There Are Many More Hills To Climb.\" — Nelson Mandela",
   "fraseMotivadoraObj": {
-    "texto": "\"India has to be transformed into a developed nation, a prosperous nation and a healthy nation, with a value system.\" — Abdul Kalam",
-    "fecha": "2026-12-15"
+    "texto": "\"After Climbing A Great Hill, One Only Finds That There Are Many More Hills To Climb.\" — Nelson Mandela",
+    "fecha": "2026-12-17"
   },
-  "chisteDia": "¿Qué le dice un .GIF a un .JPEG? — Anímate viejo.",
+  "chisteDia": "¿Qué es un terapeuta? — 1024 Gigapeutas",
   "chisteDiaObj": {
-    "texto": "¿Qué le dice un .GIF a un .JPEG? — Anímate viejo.",
-    "fecha": "2026-12-15"
+    "texto": "¿Qué es un terapeuta? — 1024 Gigapeutas",
+    "fecha": "2026-12-17"
   }
 }
