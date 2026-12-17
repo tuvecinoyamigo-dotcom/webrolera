@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¡Atrapando Regalos! - Reyes Magos</title>
+    <!-- Tipografía cálida y legible desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS para utilidades de diseño responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos base y variables de la estética mágica de Reyes */
+        :root {
+            --gold: #fbbf24;
+            --gold-bright: #fde047;
+            --gold-dark: #b45309;
+            --night-top: #090d24;
+            --night-mid: #161d45;
+            --night-bottom: #2c2559;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 12px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, #1e295e 0%, #0b0f26 70%, #050714 100%);
+            font-family: 'Nunito', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor principal compacto, ideal para incrustar en "Misceláneas" */
+        .game-shell {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            aspect-ratio: 4 / 5;
+            max-height: 88vh;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(251, 191, 36, 0.45), 0 0 35px rgba(251, 191, 36, 0.15);
+            background: linear-gradient(180deg, var(--night-top) 0%, var(--night-mid) 58%, var(--night-bottom) 100%);
+            touch-action: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .title-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* HUD superior flotante */
+        .hud-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .hud-pill {
+            background: rgba(11, 15, 38, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(251, 191, 36, 0.4);
+            border-radius: 999px;
+            padding: 6px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .icon-btn {
+            pointer-events: auto;
+            background: rgba(11, 15, 38, 0.65);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(251, 191, 36, 0.4);
+            border-radius: 999px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(251, 191, 36, 0.2);
+            transform: scale(1.06);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* Pantallas superpuestas (Inicio y Game Over) */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(9, 13, 36, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            z-index: 20;
+            transition: opacity 0.25s ease;
+        }
+
+        .overlay.hidden {
+            display: none;
+        }
+
+        .card {
+            background: linear-gradient(165deg, rgba(30, 38, 86, 0.94) 0%, rgba(16, 20, 48, 0.96) 100%);
+            border: 2px solid rgba(251, 191, 36, 0.55);
+            border-radius: 24px;
+            padding: 24px 20px;
+            width: 100%;
+            max-width: 390px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Selector de Rey Mago */
+        .magi-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 16px 0 18px;
+        }
+
+        .magi-option {
+            background: rgba(255, 255, 255, 0.06);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 10px 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .magi-option:hover {
+            background: rgba(251, 191, 36, 0.14);
+            border-color: rgba(251, 191, 36, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .magi-option.selected {
+            background: rgba(251, 191, 36, 0.22);
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 16px rgba(251, 191, 36, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* Botón principal festivo */
+        .btn-play {
+            width: 100%;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+            color: #1e1538;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b45309, 0 12px 24px rgba(245, 158, 11, 0.4);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+        }
+
+        .btn-play:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+            box-shadow: 0 7px 0 #b45309, 0 14px 28px rgba(245, 158, 11, 0.48);
+        }
+
+        .btn-play:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b45309, 0 6px 14px rgba(245, 158, 11, 0.35);
+        }
+
+        /* Animación de corazón/corona perdida */
+        @keyframes pulseLost {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+
+        .life-icon {
+            width: 24px;
+            height: 24px;
+            transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .life-icon.lost {
+            opacity: 0.22;
+            filter: grayscale(1);
+            transform: scale(0.85);
+        }
+
+        /* Ajuste para pantallas muy pequeñas */
+        @media (max-width: 420px) {
+            body { padding: 8px; }
+            .game-shell { border-radius: 18px; max-height: 92vh; }
+            .card { padding: 18px 14px; }
+            .hud-pill { padding: 5px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-shell" id="gameShell">
+        <!-- Lienzo principal del juego -->
+        <canvas id="gameCanvas" aria-label="Juego de los Reyes Magos atrapando regalos"></canvas>
+
+        <!-- Barra superior (HUD) -->
+        <div class="hud-bar">
+            <!-- Vidas (3 coronas doradas) -->
+            <div class="hud-pill" id="livesContainer" aria-label="Vidas restantes">
+                <!-- Se rellena dinámicamente con SVG de coronas -->
+            </div>
+
+            <!-- Puntuación y botón de sonido -->
+            <div class="flex items-center gap-2">
+                <div class="hud-pill">
+                    <span class="text-xs uppercase tracking-wider text-amber-200 font-bold">Puntos</span>
+                    <span id="scoreDisplay" class="title-font text-xl font-bold text-amber-300 min-w-[28px] text-right">0</span>
+                </div>
+                <button class="icon-btn" id="soundToggle" title="Activar o silenciar sonido" aria-label="Activar o silenciar sonido">
+                    <!-- Icono de sonido ON -->
+                    <svg id="soundOnIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <!-- Icono de sonido OFF -->
+                    <svg id="soundOffIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE INICIO -->
+        <div class="overlay" id="startOverlay">
+            <div class="card">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-bold mb-2">
+                    <span>✨</span> Noche de Reyes
+                </div>
+                <h1 class="title-font text-3xl sm:text-4xl font-bold text-amber-300 drop-shadow mb-1">
+                    ¡Atrapando Regalos!
+                </h1>
+                <p class="text-sm text-indigo-100/90 leading-snug mb-3">
+                    Elige a tu Rey Mago y recoge todos los regalos antes de que caigan al suelo. Tienes <strong>3 vidas</strong>.
+                </p>
+
+                <!-- Selector de personaje: Melchor, Gaspar y Baltasar -->
+                <div class="magi-selector" role="radiogroup" aria-label="Elige tu Rey Mago">
+                    <button type="button" class="magi-option selected" data-magi="melchor">
+                        <canvas class="magi-preview" data-magi="melchor" width="54" height="54"></canvas>
+                        <span class="text-xs font-bold text-amber-100">Melchor</span>
+                    </button>
+                    <button type="button" class="magi-option" data-magi="gaspar">
+                        <canvas class="magi-preview" data-magi="gaspar" width="54" height="54"></canvas>
+                        <span class="text-xs font-bold text-amber-100">Gaspar</span>
+                    </button>
+                    <button type="button" class="magi-option" data-magi="baltasar">
+                        <canvas class="magi-preview" data-magi="baltasar" width="54" height="54"></canvas>
+                        <span class="text-xs font-bold text-amber-100">Baltasar</span>
+                    </button>
+                </div>
+
+                <button id="startBtn" class="btn-play">Jugar</button>
+
+                <div class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-indigo-200/80 font-semibold">
+                    <span>⌨️ Flechas / A-D</span>
+                    <span>•</span>
+                    <span>🖱️ Ratón</span>
+                    <span>•</span>
+                    <span>📱 Táctil / Deslizar</span>
+                </div>
+                <p class="mt-2 text-[11px] text-amber-200/90 font-bold">
+                    🎁 Regalo dorado = +3 puntos
+                </p>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE FIN DE PARTIDA (GAME OVER) -->
+        <div class="overlay hidden" id="gameOverOverlay">
+            <div class="card">
+                <div class="text-4xl mb-1">⭐</div>
+                <h2 class="title-font text-3xl font-bold text-amber-300 mb-1">
+                    ¡Fin de la partida!
+                </h2>
+                <p class="text-sm text-indigo-100/90 mb-4" id="gameOverSubtitle">
+                    ¡Gran trabajo ayudando a los Reyes Magos!
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 mb-5">
+                    <div class="rounded-2xl bg-white/10 border border-amber-300/30 p-3">
+                        <div class="text-[11px] uppercase tracking-wider text-indigo-200 font-bold">Puntuación</div>
+                        <div class="title-font text-3xl font-bold text-white" id="finalScore">0</div>
+                    </div>
+                    <div class="rounded-2xl bg-amber-400/15 border border-amber-300/50 p-3">
+                        <div class="text-[11px] uppercase tracking-wider text-amber-200 font-bold">Mejor récord</div>
+                        <div class="title-font text-3xl font-bold text-amber-300" id="bestScore">0</div>
+                    </div>
+                </div>
+
+                <div id="newRecordBadge" class="hidden mb-4 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-400 text-indigo-950 text-xs font-extrabold">
+                    🏆 ¡Nuevo récord!
+                </div>
+
+                <button id="restartBtn" class="btn-play">Volver a jugar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ¡Atrapando Regalos! - Videojuego de los Reyes Magos
+         * Todo el código está autocontenido en este archivo HTML.
+         */
+        (() => {
+            // Referencias al DOM
+            const gameShell = document.getElementById('gameShell');
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+            const livesContainer = document.getElementById('livesContainer');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const startOverlay = document.getElementById('startOverlay');
+            const gameOverOverlay = document.getElementById('gameOverOverlay');
+            const startBtn = document.getElementById('startBtn');
+            const restartBtn = document.getElementById('restartBtn');
+            const finalScoreEl = document.getElementById('finalScore');
+            const bestScoreEl = document.getElementById('bestScore');
+            const newRecordBadge = document.getElementById('newRecordBadge');
+            const soundToggle = document.getElementById('soundToggle');
+            const soundOnIcon = document.getElementById('soundOnIcon');
+            const soundOffIcon = document.getElementById('soundOffIcon');
+            const magiButtons = document.querySelectorAll('.magi-option');
+
+            // Constantes del juego
+            const MAX_LIVES = 3;
+            const STORAGE_KEY = 'reyes_magos_atrapando_regalos_record';
+
+            // Configuración visual de los tres Reyes Magos
+            const MAGI_CONFIG = {
+                melchor: {
+                    name: 'Melchor',
+                    skin: '#f6d1b8',
+                    beard: '#f1f5f9',
+                    hair: '#e2e8f0',
+                    robe: '#b91c1c',     // Rojo carmesí
+                    cape: '#7f1d1d',
+                    trim: '#fbbf24',
+                    crown: '#fde047',
+                    gem: '#38bdf8'
+                },
+                gaspar: {
+                    name: 'Gaspar',
+                    skin: '#f2c6a8',
+                    beard: '#b45309',    // Castaño / pelirrojo
+                    hair: '#92400e',
+                    robe: '#15803d',     // Verde esmeralda
+                    cape: '#14532d',
+                    trim: '#fbbf24',
+                    crown: '#fde047',
+                    gem: '#f43f5e'
+                },
+                baltasar: {
+                    name: 'Baltasar',
+                    skin: '#7c4a32',
+                    beard: '#2b1810',
+                    hair: '#1f120c',
+                    robe: '#6d28d9',     // Púrpura real
+                    cape: '#4c1d95',
+                    trim: '#fbbf24',
+                    crown: '#fde047',
+                    gem: '#34d399'
+                }
+            };
+
+            // Paletas de regalos normales
+            const GIFT_COLORS = [
+                { box: '#ef4444', ribbon: '#fde047' },
+                { box: '#3b82f6', ribbon: '#fbbf24' },
+                { box: '#10b981', ribbon: '#fef08a' },
+                { box: '#a855f7', ribbon: '#f472b6' },
+                { box: '#f97316', ribbon: '#fffbeb' }
+            ];
+
+            // Estado global del juego
+            let width = 480;
+            let height = 600;
+            let groundY = 520;
+            let state = 'start'; // 'start' | 'playing' | 'gameover'
+            let selectedMagi = 'melchor';
+            let score = 0;
+            let bestScore = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0;
+            let lives = MAX_LIVES;
+            let gifts = [];
+            let particles = [];
+            let floatingTexts = [];
+            let stars = [];
+            let shootingStars = [];
+            let spawnTimer = 0;
+            let shootingStarTimer = 2.5;
+            let lastTime = 0;
+            let shakeTime = 0;
+            let shakeIntensity = 0;
+            let soundEnabled = true;
+
+            // Personaje (Rey Mago)
+            const player = {
+                x: 240,
+                y: 470,
+                width: 68,
+                height: 76,
+                speed: 420,
+                targetX: null, // Usado por ratón / táctil
+                bobPhase: 0,
+                catchBounce: 0,
+                facing: 1
+            };
+
+            // Controles de teclado
+            const keys = {
+                left: false,
+                right: false
+            };
+
+            // --- SISTEMA DE AUDIO (Web Audio API sin archivos externos) ---
+            let audioCtx = null;
+
+            function ensureAudio() {
+                if (!soundEnabled) return null;
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                return audioCtx;
+            }
+
+            function playTone(freq, duration, type = 'sine', volume = 0.12, endFreq = null, delay = 0) {
+                const ctxA = ensureAudio();
+                if (!ctxA) return;
+                try {
+                    const osc = ctxA.createOscillator();
+                    const gain = ctxA.createGain();
+                    osc.type = type;
+                    const startAt = ctxA.currentTime + delay;
+                    osc.frequency.setValueAtTime(freq, startAt);
+                    if (endFreq !== null) {
+                        osc.frequency.exponentialRampToValueAtTime(endFreq, startAt + duration);
+                    }
+                    gain.gain.setValueAtTime(0.001, startAt);
+                    gain.gain.linearRampToValueAtTime(volume, startAt + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
+                    osc.connect(gain);
+                    gain.connect(ctxA.destination);
+                    osc.start(startAt);
+                    osc.stop(startAt + duration + 0.02);
+                } catch (e) {
+                    // Ignorar errores de audio en navegadores restrictivos
+                }
+            }
+
+            function sfxCatch(isGolden) {
+                if (isGolden) {
+                    playTone(587.33, 0.12, 'triangle', 0.14, 783.99, 0);
+                    playTone(783.99, 0.16, 'triangle', 0.14, 1046.5, 0.08);
+                    playTone(1046.5, 0.24, 'sine', 0.12, 1318.5, 0.16);
+                } else {
+                    playTone(523.25, 0.11, 'sine', 0.11, 783.99, 0);
+                    playTone(783.99, 0.13, 'triangle', 0.09, 987.77, 0.05);
+                }
+            }
+
+            function sfxMiss() {
+                playTone(260, 0.22, 'sawtooth', 0.08, 120, 0);
+                playTone(190, 0.25, 'sine', 0.1, 95, 0.06);
+            }
+
+            function sfxGameOver() {
+                playTone(392, 0.22, 'triangle', 0.11, 349.23, 0);
+                playTone(349.23, 0.22, 'triangle', 0.11, 311.13, 0.2);
+                playTone(261.63, 0.45, 'sine', 0.12, 196, 0.4);
+            }
+
+            function sfxClick() {
+                playTone(660, 0.08, 'sine', 0.08, 880, 0);
+            }
+
+            // --- INICIALIZACIÓN DEL LIENZO Y ESTRELLAS ---
+            function resizeCanvas() {
+                const rect = gameShell.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = Math.max(280, rect.width);
+                height = Math.max(360, rect.height);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                groundY = height - Math.max(54, height * 0.11);
+                player.y = groundY - player.height + 10;
+                player.x = clamp(player.x, player.width * 0.5, width - player.width * 0.5);
+                initStars();
+            }
+
+            function initStars() {
+                stars = [];
+                const count = Math.floor((width * height) / 4200);
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * (groundY - 40),
+                        r: Math.random() * 1.8 + 0.5,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 2 + 1
+                    });
+                }
+            }
+
+            function clamp(val, min, max) {
+                return Math.max(min, Math.min(max, val));
+            }
+
+            // --- INTERFAZ DE VIDAS (CORONAS) ---
+            function renderLives() {
+                livesContainer.innerHTML = '';
+                for (let i = 0; i < MAX_LIVES; i++) {
+                    const isLost = i >= lives;
+                    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                    svg.setAttribute('viewBox', '0 0 24 24');
+                    svg.classList.add('life-icon');
+                    if (isLost) svg.classList.add('lost');
+                    svg.innerHTML = `
+                        <path d="M2 18L4 7L9 12L12 5L15 12L20 7L22 18H2Z" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5" stroke-linejoin="round"/>
+                        <rect x="2" y="18" width="20" height="3" rx="1.2" fill="#f59e0b"/>
+                        <circle cx="12" cy="14" r="1.6" fill="#ef4444"/>
+                    `;
+                    livesContainer.appendChild(svg);
+                }
+            }
+
+            // --- DIBUJO DEL REY MAGO (REUTILIZABLE EN CANVAS Y SELECTOR) ---
+            function drawMagi(context, x, y, scale, magiKey, time = 0, catchBounce = 0, facing = 1) {
+                const c = MAGI_CONFIG[magiKey] || MAGI_CONFIG.melchor;
+                context.save();
+                context.translate(x, y);
+                const bounceScaleY = 1 - catchBounce * 0.12;
+                const bounceScaleX = 1 + catchBounce * 0.1;
+                context.scale(scale * bounceScaleX, scale * bounceScaleY);
+
+                // Capa ondeando suavemente detrás
+                const sway = Math.sin(time * 5) * 2.5;
+                context.fillStyle = c.cape;
+                context.beginPath();
+                context.moveTo(-22, -10);
+                context.quadraticCurveTo(-30 + sway, 18, -28 + sway, 32);
+                context.lineTo(28 + sway * 0.6, 32);
+                context.quadraticCurveTo(30, 16, 22, -10);
+                context.closePath();
+                context.fill();
+
+                // Túnica principal
+                context.fillStyle = c.robe;
+                context.beginPath();
+                context.moveTo(-19, -8);
+                context.lineTo(19, -8);
+                context.lineTo(24, 32);
+                context.lineTo(-24, 32);
+                context.closePath();
+                context.fill();
+
+                // Detalle dorado vertical de la túnica
+                context.fillStyle = c.trim;
+                context.fillRect(-5, -8, 10, 40);
+                context.fillRect(-24, 27, 48, 5);
+
+                // Cinturón dorado
+                context.fillStyle = '#d97706';
+                context.fillRect(-21, 10, 42, 6);
+
+                // Cabeza
+                context.fillStyle = c.skin;
+                context.beginPath();
+                context.arc(0, -18, 14, 0, Math.PI * 2);
+                context.fill();
+
+                // Cabello lateral
+                context.fillStyle = c.hair;
+                context.beginPath();
+                context.arc(-11, -18, 5, 0, Math.PI * 2);
+                context.arc(11, -18, 5, 0, Math.PI * 2);
+                context.fill();
+
+                // Barba (más frondosa en Melchor y Gaspar, recortada en Baltasar)
+                context.fillStyle = c.beard;
+                context.beginPath();
+                if (magiKey === 'baltasar') {
+                    context.arc(0, -10, 9.5, 0, Math.PI, false);
+                } else {
+                    context.moveTo(-13, -15);
+                    context.quadraticCurveTo(-15, 2, 0, 5);
+                    context.quadraticCurveTo(15, 2, 13, -15);
+                    context.quadraticCurveTo(6, -11, 0, -11);
+                    context.quadraticCurveTo(-6, -11, -13, -15);
+                }
+                context.closePath();
+                context.fill();
+
+                // Ojos alegres
+                context.fillStyle = '#1f2937';
+                const eyeShift = facing * 1.2;
+                context.beginPath();
+                context.arc(-5 + eyeShift, -20, 2, 0, Math.PI * 2);
+                context.arc(5 + eyeShift, -20, 2, 0, Math.PI * 2);
+                context.fill();
+
+                // Mejillas suaves
+                context.fillStyle = 'rgba(244, 114, 182, 0.35)';
+                context.beginPath();
+                context.arc(-8 + eyeShift, -15, 2.6, 0, Math.PI * 2);
+                context.arc(8 + eyeShift, -15, 2.6, 0, Math.PI * 2);
+                context.fill();
+
+                // Corona dorada real
+                context.fillStyle = c.crown;
+                context.strokeStyle = '#d97706';
+                context.lineWidth = 1.4;
+                context.beginPath();
+                context.moveTo(-13, -27);
+                context.lineTo(-14, -40);
+                context.lineTo(-6, -33);
+                context.lineTo(0, -44);
+                context.lineTo(6, -33);
+                context.lineTo(14, -40);
+                context.lineTo(13, -27);
+                context.closePath();
+                context.fill();
+                context.stroke();
+
+                // Joya de la corona
+                context.fillStyle = c.gem;
+                context.beginPath();
+                context.arc(0, -32, 3, 0, Math.PI * 2);
+                context.fill();
+
+                // Brazos y saco/cesta dorada listos para atrapar regalos
+                context.strokeStyle = c.robe;
+                context.lineWidth = 7;
+                context.lineCap = 'round';
+                context.beginPath();
+                context.moveTo(-18, -2);
+                context.lineTo(-27, 8);
+                context.moveTo(18, -2);
+                context.lineTo(27, 8);
+                context.stroke();
+
+                // Manos
+                context.fillStyle = c.skin;
+                context.beginPath();
+                context.arc(-27, 8, 4.2, 0, Math.PI * 2);
+                context.arc(27, 8, 4.2, 0, Math.PI * 2);
+                context.fill();
+
+                // Cesta / bandeja mágica dorada
+                context.fillStyle = '#d97706';
+                context.strokeStyle = '#fde047';
+                context.lineWidth = 2;
+                context.beginPath();
+                context.moveTo(-29, 8);
+                context.lineTo(29, 8);
+                context.lineTo(23, 21);
+                context.lineTo(-23, 21);
+                context.closePath();
+                context.fill();
+                context.stroke();
+
+                context.restore();
+            }
+
+            // Dibujar miniaturas del selector de Reyes Magos
+            function renderMagiPreviews() {
+                document.querySelectorAll('.magi-preview').forEach((previewCanvas) => {
+                    const pCtx = previewCanvas.getContext('2d');
+                    const key = previewCanvas.dataset.magi;
+                    pCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+                    drawMagi(pCtx, 27, 33, 0.56, key, 0, 0, 1);
+                });
+            }
+
+            // --- FONDO MÁGICO: ESTRELLAS, ESTRELLA DE BELÉN, TEJADOS Y PALMERAS ---
+            function drawBackground(time) {
+                // Degradado de cielo nocturno
+                const sky = ctx.createLinearGradient(0, 0, 0, height);
+                sky.addColorStop(0, '#070b1e');
+                sky.addColorStop(0.55, '#171f4b');
+                sky.addColorStop(1, '#31235c');
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, width, height);
+
+                // Estrellas parpadeantes
+                for (const s of stars) {
+                    const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * s.speed + s.phase));
+                    ctx.fillStyle = `rgba(255, 248, 220, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Estrellas fugaces
+                for (const st of shootingStars) {
+                    const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 0.14, st.y - st.vy * 0.14);
+                    grad.addColorStop(0, `rgba(254, 240, 138, ${st.life})`);
+                    grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2.4;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(st.x - st.vx * 0.14, st.y - st.vy * 0.14);
+                    ctx.stroke();
+                }
+
+                // Gran Estrella de Belén en lo alto
+                const starX = width * 0.82;
+                const starY = height * 0.15;
+                const glow = ctx.createRadialGradient(starX, starY, 2, starX, starY, 54);
+                glow.addColorStop(0, 'rgba(254, 240, 138, 0.75)');
+                glow.addColorStop(0.4, 'rgba(251, 191, 36, 0.22)');
+                glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(starX, starY, 54, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.translate(starX, starY);
+                ctx.fillStyle = '#fef08a';
+                const pulse = 1 + Math.sin(time * 2.5) * 0.08;
+                ctx.scale(pulse, pulse);
+                ctx.beginPath();
+                for (let i = 0; i < 8; i++) {
+                    const angle = (i * Math.PI) / 4;
+                    const rad = i % 2 === 0 ? 15 : 5;
+                    if (i === 0) ctx.moveTo(Math.cos(angle) * rad, Math.sin(angle) * rad);
+                    else ctx.lineTo(Math.cos(angle) * rad, Math.sin(angle) * rad);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                // Dunas / colinas lejanas
+                ctx.fillStyle = '#1b1840';
+                ctx.beginPath();
+                ctx.moveTo(0, groundY);
+                ctx.quadraticCurveTo(width * 0.28, groundY - 75, width * 0.56, groundY - 22);
+                ctx.quadraticCurveTo(width * 0.82, groundY - 82, width, groundY - 26);
+                ctx.lineTo(width, height);
+                ctx.lineTo(0, height);
+                ctx.closePath();
+                ctx.fill();
+
+                // Siluetas de casitas/tejados festivos
+                ctx.fillStyle = '#12102b';
+                const houses = [
+                    { x: width * 0.04, w: 54, h: 48 },
+                    { x: width * 0.16, w: 46, h: 66 },
+                    { x: width * 0.68, w: 58, h: 52 },
+                    { x: width * 0.82, w: 62, h: 68 }
+                ];
+                for (const h of houses) {
+                    ctx.fillRect(h.x, groundY - h.h, h.w, h.h);
+                    // Ventanita cálida iluminada
+                    ctx.fillStyle = 'rgba(251, 191, 36, 0.55)';
+                    ctx.fillRect(h.x + h.w * 0.35, groundY - h.h + 16, 10, 14);
+                    ctx.fillStyle = '#12102b';
+                }
+
+                // Palmeras mágicas a los lados
+                drawPalm(width * 0.11, groundY, 0.9, time);
+                drawPalm(width * 0.91, groundY, 0.78, time + 1.5);
+
+                // Suelo cálido dorado / arena nocturna
+                const groundGrad = ctx.createLinearGradient(0, groundY - 6, 0, height);
+                groundGrad.addColorStop(0, '#5c3b1e');
+                groundGrad.addColorStop(0.25, '#3b2416');
+                groundGrad.addColorStop(1, '#1e120d');
+                ctx.fillStyle = groundGrad;
+                ctx.fillRect(0, groundY, width, height - groundY);
+
+                // Línea dorada luminosa del suelo
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, groundY);
+                ctx.lineTo(width, groundY);
+                ctx.stroke();
+            }
+
+            function drawPalm(x, baseY, scale, time) {
+                ctx.save();
+                ctx.translate(x, baseY);
+                ctx.scale(scale, scale);
+                const sway = Math.sin(time * 1.4) * 3;
+                // Tronco
+                ctx.strokeStyle = '#0d0b1f';
+                ctx.lineWidth = 7;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-8, -36, sway, -68);
+                ctx.stroke();
+
+                // Hojas
+                ctx.translate(sway, -68);
+                ctx.strokeStyle = '#0d0b1f';
+                ctx.lineWidth = 4;
+                const angles = [-2.6, -2.0, -1.2, -0.5, 0.2];
+                for (const a of angles) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(Math.cos(a) * 18, Math.sin(a) * 16 - 6, Math.cos(a) * 32, Math.sin(a) * 20 + 6);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            // --- REGALOS ---
+            function spawnGift() {
+                const isGolden = Math.random() < 0.14; // 14% probabilidad de regalo dorado
+                const size = isGolden ? 34 : 30 + Math.random() * 8;
+                const margin = size;
+                const palette = isGolden
+                    ? { box: '#fbbf24', ribbon: '#fffbeb' }
+                    : GIFT_COLORS[Math.floor(Math.random() * GIFT_COLORS.length)];
+
+                // Dificultad progresiva según la puntuación
+                const level = Math.min(score / 12, 10);
+                const baseSpeed = 135 + level * 20;
+                const speed = (baseSpeed + Math.random() * 65) * (isGolden ? 1.18 : 1);
+
+                gifts.push({
+                    x: margin + Math.random() * (width - margin * 2),
+                    y: -size,
+                    size,
+                    speed,
+                    rotation: (Math.random() - 0.5) * 0.25,
+                    rotSpeed: (Math.random() - 0.5) * 1.4,
+                    box: palette.box,
+                    ribbon: palette.ribbon,
+                    isGolden
+                });
+            }
+
+            function drawGift(g, time) {
+                ctx.save();
+                ctx.translate(g.x, g.y);
+                ctx.rotate(g.rotation);
+
+                const s = g.size;
+                const half = s / 2;
+
+                // Brillo mágico si es regalo dorado
+                if (g.isGolden) {
+                    const aura = ctx.createRadialGradient(0, 0, 4, 0, 0, s * 0.95);
+                    aura.addColorStop(0, 'rgba(254, 240, 138, 0.75)');
+                    aura.addColorStop(1, 'rgba(254, 240, 138, 0)');
+                    ctx.fillStyle = aura;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, s * 0.95, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Caja
+                ctx.fillStyle = g.box;
+                ctx.beginPath();
+                ctx.roundRect(-half, -half, s, s, 6);
+                ctx.fill();
+
+                // Sombra sutil inferior
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+                ctx.fillRect(-half, half - 5, s, 5);
+
+                // Cinta vertical y horizontal
+                ctx.fillStyle = g.ribbon;
+                ctx.fillRect(-s * 0.12, -half, s * 0.24, s);
+                ctx.fillRect(-half, -s * 0.12, s, s * 0.24);
+
+                // Lazo superior
+                ctx.strokeStyle = g.ribbon;
+                ctx.lineWidth = 3.2;
+                ctx.beginPath();
+                ctx.ellipse(-6, -half - 3, 6, 4, -0.35, 0, Math.PI * 2);
+                ctx.ellipse(6, -half - 3, 6, 4, 0.35, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Borde brillante
+                ctx.strokeStyle = g.isGolden ? '#fef08a' : 'rgba(255,255,255,0.28)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.roundRect(-half, -half, s, s, 6);
+                ctx.stroke();
+
+                // Pequeño destello animado en regalo dorado
+                if (g.isGolden && Math.sin(time * 8) > 0) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(-half + 6, -half + 6, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                ctx.restore();
+            }
+
+            // --- EFECTOS DE PARTÍCULAS Y TEXTOS FLOTANTES ---
+            function spawnBurst(x, y, color, count = 12) {
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+                    const speed = 60 + Math.random() * 140;
+                    particles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 40,
+                        size: 2.5 + Math.random() * 3.5,
+                        color,
+                        life: 1
+                    });
+                }
+            }
+
+            function spawnFloatingText(x, y, text, color) {
+                floatingTexts.push({ x, y, text, color, life: 1 });
+            }
+
+            // --- LÓGICA DEL JUEGO ---
+            function startGame() {
+                ensureAudio();
+                sfxClick();
+                score = 0;
+                lives = MAX_LIVES;
+                gifts = [];
+                particles = [];
+                floatingTexts = [];
+                spawnTimer = 0.4;
+                player.x = width / 2;
+                player.targetX = null;
+                player.catchBounce = 0;
+                scoreDisplay.textContent = '0';
+                renderLives();
+
+                startOverlay.classList.add('hidden');
+                gameOverOverlay.classList.add('hidden');
+                state = 'playing';
+            }
+
+            function endGame() {
+                state = 'gameover';
+                sfxGameOver();
+                let isNewRecord = false;
+                if (score > bestScore) {
+                    bestScore = score;
+                    localStorage.setItem(STORAGE_KEY, String(bestScore));
+                    isNewRecord = true;
+                }
+                finalScoreEl.textContent = String(score);
+                bestScoreEl.textContent = String(bestScore);
+                newRecordBadge.classList.toggle('hidden', !isNewRecord);
+                gameOverOverlay.classList.remove('hidden');
+            }
+
+            function update(dt, time) {
+                // Estrellas fugaces (incluso en pantalla de inicio)
+                shootingStarTimer -= dt;
+                if (shootingStarTimer <= 0) {
+                    shootingStars.push({
+                        x: Math.random() * width * 0.8 + 40,
+                        y: Math.random() * (height * 0.3),
+                        vx: -260 - Math.random() * 140,
+                        vy: 110 + Math.random() * 80,
+                        life: 1
+                    });
+                    shootingStarTimer = 3.2 + Math.random() * 4;
+                }
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const st = shootingStars[i];
+                    st.x += st.vx * dt;
+                    st.y += st.vy * dt;
+                    st.life -= dt * 1.1;
+                    if (st.life <= 0) shootingStars.splice(i, 1);
+                }
+
+                // Vibración suave al perder vida
+                if (shakeTime > 0) {
+                    shakeTime = Math.max(0, shakeTime - dt);
+                }
+
+                if (state !== 'playing') {
+                    return;
+                }
+
+                // Movimiento del jugador (teclado o puntero/táctil)
+                let moveDir = 0;
+                if (keys.left) moveDir -= 1;
+                if (keys.right) moveDir += 1;
+
+                if (moveDir !== 0) {
+                    player.targetX = null;
+                    player.x += moveDir * player.speed * dt;
+                    player.facing = moveDir;
+                } else if (player.targetX !== null) {
+                    const diff = player.targetX - player.x;
+                    const maxStep = player.speed * 1.35 * dt;
+                    if (Math.abs(diff) > 2) {
+                        player.x += clamp(diff, -maxStep, maxStep);
+                        player.facing = diff > 0 ? 1 : -1;
+                    }
+                }
+
+                player.x = clamp(player.x, player.width * 0.45, width - player.width * 0.45);
+                player.catchBounce = Math.max(0, player.catchBounce - dt * 5);
+
+                // Generación progresiva de regalos
+                spawnTimer -= dt;
+                if (spawnTimer <= 0) {
+                    spawnGift();
+                    const level = Math.min(score / 15, 10);
+                    spawnTimer = Math.max(0.42, 1.15 - level * 0.068) + Math.random() * 0.22;
+                }
+
+                // Actualizar regalos y detectar colisiones
+                const catchTop = player.y - 6;
+                const catchBottom = player.y + player.height * 0.58;
+                const catchHalfW = player.width * 0.56;
+
+                for (let i = gifts.length - 1; i >= 0; i--) {
+                    const g = gifts[i];
+                    g.y += g.speed * dt;
+                    g.rotation += g.rotSpeed * dt;
+
+                    // Comprobar si el Rey Mago atrapa el regalo
+                    const hitX = Math.abs(g.x - player.x) <= catchHalfW + g.size * 0.35;
+                    const hitY = g.y + g.size * 0.4 >= catchTop && g.y - g.size * 0.4 <= catchBottom;
+
+                    if (hitX && hitY) {
+                        const pts = g.isGolden ? 3 : 1;
+                        score += pts;
+                        scoreDisplay.textContent = String(score);
+                        player.catchBounce = 1;
+                        sfxCatch(g.isGolden);
+                        spawnBurst(g.x, g.y, g.isGolden ? '#fde047' : g.box, g.isGolden ? 18 : 11);
+                        spawnFloatingText(g.x, g.y - 10, `+${pts}`, g.isGolden ? '#fde047' : '#ffffff');
+                        gifts.splice(i, 1);
+                        continue;
+                    }
+
+                    // Comprobar si el regalo cae al suelo
+                    if (g.y + g.size * 0.45 >= groundY) {
+                        lives -= 1;
+                        renderLives();
+                        sfxMiss();
+                        shakeTime = 0.24;
+                        shakeIntensity = 6;
+                        spawnBurst(g.x, groundY - 4, '#ef4444', 12);
+                        spawnFloatingText(g.x, groundY - 26, '-1 vida', '#fca5a5');
+                        gifts.splice(i, 1);
+
+                        if (lives <= 0) {
+                            endGame();
+                            return;
+                        }
+                    }
+                }
+
+                // Partículas
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.vy += 280 * dt;
+                    p.life -= dt * 1.9;
+                    if (p.life <= 0) particles.splice(i, 1);
+                }
+
+                // Textos flotantes
+                for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                    const t = floatingTexts[i];
+                    t.y -= 48 * dt;
+                    t.life -= dt * 1.35;
+                    if (t.life <= 0) floatingTexts.splice(i, 1);
+                }
+            }
+
+            function render(time) {
+                ctx.save();
+                if (shakeTime > 0) {
+                    const sx = (Math.random() - 0.5) * shakeIntensity * 2;
+                    const sy = (Math.random() - 0.5) * shakeIntensity * 2;
+                    ctx.translate(sx, sy);
+                }
+
+                drawBackground(time);
+
+                // Regalos cayendo
+                for (const g of gifts) {
+                    drawGift(g, time);
+                }
+
+                // Sombra bajo el Rey Mago
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+                ctx.beginPath();
+                ctx.ellipse(player.x, groundY + 4, 30, 8, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Rey Mago
+                drawMagi(
+                    ctx,
+                    player.x,
+                    player.y + 34,
+                    1.05,
+                    selectedMagi,
+                    time,
+                    player.catchBounce,
+                    player.facing
+                );
+
+                // Partículas
+                for (const p of particles) {
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+
+                // Textos flotantes
+                ctx.font = '700 20px "Fredoka", sans-serif';
+                ctx.textAlign = 'center';
+                for (const t of floatingTexts) {
+                    ctx.globalAlpha = Math.max(0, t.life);
+                    ctx.strokeStyle = 'rgba(11, 15, 38, 0.85)';
+                    ctx.lineWidth = 4;
+                    ctx.strokeText(t.text, t.x, t.y);
+                    ctx.fillStyle = t.color;
+                    ctx.fillText(t.text, t.x, t.y);
+                }
+                ctx.globalAlpha = 1;
+
+                ctx.restore();
+            }
+
+            // Bucle principal
+            function loop(timestamp) {
+                const time = timestamp / 1000;
+                const dt = Math.min((timestamp - lastTime) / 1000 || 0.016, 0.05);
+                lastTime = timestamp;
+
+                update(dt, time);
+                render(time);
+
+                requestAnimationFrame(loop);
+            }
+
+            // --- EVENTOS DE CONTROLES ---
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
+                    keys.left = true;
+                } else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') {
+                    keys.right = true;
+                } else if ((e.key === 'Enter' || e.key === ' ') && state !== 'playing') {
+                    e.preventDefault();
+                    startGame();
+                }
+            });
+
+            window.addEventListener('keyup', (e) => {
+                if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') {
+                    keys.left = false;
+                } else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') {
+                    keys.right = false;
+                }
+            });
+
+            // Control con ratón y pantalla táctil
+            function updatePointerTarget(clientX) {
+                if (state !== 'playing') return;
+                const rect = canvas.getBoundingClientRect();
+                player.targetX = clientX - rect.left;
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                ensureAudio();
+                updatePointerTarget(e.clientX);
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (e.pointerType === 'mouse' || e.buttons > 0) {
+                    updatePointerTarget(e.clientX);
+                }
+            });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches.length > 0) {
+                    updatePointerTarget(e.touches[0].clientX);
+                }
+            }, { passive: true });
+
+            // Selector de Rey Mago
+            magiButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    ensureAudio();
+                    sfxClick();
+                    selectedMagi = btn.dataset.magi;
+                    magiButtons.forEach((b) => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                });
+            });
+
+            // Botones de sonido y partida
+            soundToggle.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                soundOnIcon.classList.toggle('hidden', !soundEnabled);
+                soundOffIcon.classList.toggle('hidden', soundEnabled);
+                if (soundEnabled) {
+                    ensureAudio();
+                    sfxClick();
+                }
+            });
+
+            startBtn.addEventListener('click', startGame);
+            restartBtn.addEventListener('click', startGame);
+            window.addEventListener('resize', resizeCanvas);
+
+            // Arranque inicial
+            renderLives();
+            renderMagiPreviews();
+            resizeCanvas();
+            lastTime = performance.now();
+            requestAnimationFrame(loop);
+        })();
+    </script>
+</body>
+</html>
