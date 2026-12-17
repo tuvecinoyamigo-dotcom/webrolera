@@ -394,6 +394,84 @@ body.navidad #svj-tavern-widget{
   100%{transform:translateY(105vh) rotate(360deg)}
 }
 
+/* CABALGATA DE LOS TRES REYES MAGOS (SVG INSPIRADO EN TU DIBUJO) */
+.svj-cabalgata-container{
+  position:fixed;
+  bottom:65px;
+  left:0;
+  width:100%;
+  height:150px;
+  pointer-events:none;
+  z-index:82;
+  overflow:hidden
+}
+.svj-comitiva-reyes{
+  position:absolute;
+  bottom:0;
+  display:flex;
+  align-items:flex-end;
+  gap:14px;
+  white-space:nowrap;
+  animation:svj-cruzar-derecha-izquierda 22s linear infinite
+}
+.svj-estrella-belen{
+  font-size:42px;
+  margin-bottom:85px;
+  margin-right:12px;
+  filter:drop-shadow(0 0 10px #ffd700) drop-shadow(0 0 22px #ffae00);
+  animation:svj-brillo-estrella 1.4s ease-in-out infinite alternate
+}
+.svj-rey-svg{
+  width:82px;
+  height:126px;
+  overflow:visible;
+  filter:drop-shadow(2px 4px 5px rgba(0,0,0,.55));
+  animation:svj-paso-rey .9s ease-in-out infinite alternate
+}
+.svj-rey-svg.gaspar{animation-delay:.3s}
+.svj-rey-svg.baltasar{animation-delay:.6s}
+
+@keyframes svj-cruzar-derecha-izquierda{
+  0%{transform:translateX(108vw)}
+  100%{transform:translateX(-420px)}
+}
+@keyframes svj-brillo-estrella{
+  from{transform:scale(.92) rotate(-6deg);opacity:.88}
+  to{transform:scale(1.14) rotate(6deg);opacity:1}
+}
+@keyframes svj-paso-rey{
+  0%{transform:translateY(0) rotate(-1.2deg)}
+  100%{transform:translateY(-4px) rotate(1.2deg)}
+}
+
+/* Gesto de Baltasar justo al pasar por el centro de la pantalla (40% - 62%) */
+.baltasar-perfil{
+  animation:svj-baltasar-perfil 22s linear infinite
+}
+.baltasar-frente{
+  opacity:0;
+  animation:svj-baltasar-frente 22s linear infinite
+}
+.baltasar-pulgar{
+  transform-origin:48px 72px;
+  animation:svj-baltasar-pulgar 22s ease-in-out infinite
+}
+@keyframes svj-baltasar-perfil{
+  0%,38%{opacity:1}
+  41%,61%{opacity:0}
+  64%,100%{opacity:1}
+}
+@keyframes svj-baltasar-frente{
+  0%,38%{opacity:0}
+  41%,61%{opacity:1}
+  64%,100%{opacity:0}
+}
+@keyframes svj-baltasar-pulgar{
+  0%,40%{opacity:0;transform:scale(.4) translateY(10px)}
+  44%,58%{opacity:1;transform:scale(1.08) translateY(0)}
+  62%,100%{opacity:0;transform:scale(.4) translateY(10px)}
+}
+
 @media(max-width:850px){
   .puerta-grid{grid-template-columns:1fr}
   .puerta-menu{border-left:0;border-top:1px solid var(--dorado)}
@@ -414,9 +492,24 @@ body.navidad #svj-tavern-widget{
   .noticia{flex-direction:column}
   .noticia img.foto-noticia{width:100%;height:200px}
 }
-@media(max-width:650px){.form-grid,.detalle-grid{grid-template-columns:1fr}.campo.full{grid-column:auto}.perfil-form,.perfil-detalle{padding:18px}.detalle-pagina-contenedor{padding:20px}.titulo{font-size:25px}.detalle-cabecera{justify-content:center;text-align:center}.cookie-aviso{padding:18px 5%;max-height:85vh;overflow:auto}.cookie-botones{justify-content:stretch}.cookie-btn{flex:1 1 100%}.cartelera-grid{grid-template-columns:1fr}}
+@media(max-width:650px){
+  .form-grid,.detalle-grid{grid-template-columns:1fr}
+  .campo.full{grid-column:auto}
+  .perfil-form,.perfil-detalle{padding:18px}
+  .detalle-pagina-contenedor{padding:20px}
+  .titulo{font-size:25px}
+  .detalle-cabecera{justify-content:center;text-align:center}
+  .cookie-aviso{padding:18px 5%;max-height:85vh;overflow:auto}
+  .cookie-botones{justify-content:stretch}
+  .cookie-btn{flex:1 1 100%}
+  .cartelera-grid{grid-template-columns:1fr}
+  .svj-cabalgata-container{bottom:58px;height:115px}
+  .svj-rey-svg{width:62px;height:95px}
+  .svj-estrella-belen{font-size:32px;margin-bottom:65px}
+  .svj-comitiva-reyes,.baltasar-perfil,.baltasar-frente,.baltasar-pulgar{animation-duration:15s}
+}
 @media(max-width:480px){#svj-tavern-vol{display:none}#svj-tavern-widget{bottom:14px;left:14px;padding:5px 12px 5px 6px}.logo{font-size:18px}.logo .subtitulo{font-size:9px;letter-spacing:1.2px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.palabra-animada>span{animation:none!important}.palabra-animada>span:nth-child(1){opacity:1}.palabra-animada>span:nth-child(2){opacity:0}.discord-btn,#svj-tavern-widget.playing #svj-tavern-btn,.svj-luz,.svj-copo,.portada-bg{transition:none;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.palabra-animada>span{animation:none!important}.palabra-animada>span:nth-child(1){opacity:1}.palabra-animada>span:nth-child(2){opacity:0}.discord-btn,#svj-tavern-widget.playing #svj-tavern-btn,.svj-luz,.svj-copo,.portada-bg,.svj-comitiva-reyes,.svj-estrella-belen,.svj-rey-svg,.baltasar-perfil,.baltasar-frente,.baltasar-pulgar{transition:none;animation:none!important}.svj-cabalgata-container{display:none}}
 </style>
 </head>
 <body class="fuera comprobando">
@@ -734,6 +827,105 @@ body.navidad #svj-tavern-widget{
     contenedorNieve.appendChild(copo);
   }
   document.body.appendChild(contenedorNieve);
+
+  // 3. Cabalgata de los Tres Reyes Magos siguiendo la Estrella de Belén
+  const cabalgata = document.createElement('div');
+  cabalgata.className = 'svj-cabalgata-container';
+  cabalgata.setAttribute('aria-hidden', 'true');
+  cabalgata.innerHTML = `
+    <div class="svj-comitiva-reyes">
+      <!-- Estrella de Belén -->
+      <div class="svj-estrella-belen">🌟</div>
+
+      <!-- MELCHOR: Corona verde/dorada, barba blanca, túnica turquesa y verde -->
+      <svg class="svj-rey-svg melchor" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+        <path d="M58 48 C72 60 80 95 82 142 L26 142 C28 100 35 65 48 48 Z" fill="#0d6e52"/>
+        <path d="M46 52 L66 142 L24 142 C26 98 33 65 46 52 Z" fill="#0ea5a4"/>
+        <path d="M46 52 L62 142 L56 142 L42 56 Z" fill="#d4af37"/>
+        <rect x="26" y="114" width="44" height="28" fill="#0c5c43"/>
+        <circle cx="38" cy="126" r="4" fill="#e11d48"/>
+        <circle cx="52" cy="130" r="3.5" fill="#fbbf24"/>
+        <circle cx="62" cy="122" r="3" fill="#f8fafc"/>
+        <path d="M42 40 C30 50 26 66 28 78 C36 74 44 68 48 56 Z" fill="#f8fafc"/>
+        <path d="M42 29 L36 37 L42 41 L54 41 L54 29 Z" fill="#f5d0b5"/>
+        <circle cx="43" cy="34" r="1.4" fill="#1f2937"/>
+        <path d="M42 27 C42 13 62 13 62 27 Z" fill="#0f766e"/>
+        <path d="M40 29 L42 20 L48 26 L52 17 L56 26 L62 20 L64 29 Z" fill="#facc15" stroke="#b45309" stroke-width="1"/>
+        <circle cx="52" cy="12" r="2.6" fill="#facc15"/>
+        <path d="M36 62 L24 68 L28 76 L42 70 Z" fill="#0f766e"/>
+        <ellipse cx="22" cy="60" rx="8" ry="6" fill="#d97706"/>
+        <path d="M16 58 Q22 48 28 58 Z" fill="#fbbf24"/>
+        <circle cx="22" cy="51" r="2" fill="#fde047"/>
+      </svg>
+
+      <!-- GASPAR: Turbante blanco con cúpula azul, barba naranja/castaña, túnica azul real -->
+      <svg class="svj-rey-svg gaspar" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+        <path d="M55 48 C72 60 82 96 84 142 L24 142 C26 98 34 62 46 48 Z" fill="#1e3a8a"/>
+        <path d="M46 52 L60 142 L26 142 C28 96 36 66 46 52 Z" fill="#1d4ed8"/>
+        <path d="M44 52 L56 142 L50 142 L39 56 Z" fill="#eab308"/>
+        <circle cx="38" cy="120" r="2.2" fill="#fde047"/>
+        <circle cx="44" cy="129" r="2.2" fill="#fde047"/>
+        <circle cx="34" cy="133" r="2.2" fill="#fde047"/>
+        <path d="M42 40 C30 50 24 62 20 68 C30 72 42 64 49 52 Z" fill="#d97706"/>
+        <path d="M42 29 L35 37 L42 41 L55 41 L55 29 Z" fill="#f1c29b"/>
+        <circle cx="43" cy="34" r="1.4" fill="#1f2937"/>
+        <path d="M42 24 C44 10 60 10 62 24 Z" fill="#1e40af"/>
+        <ellipse cx="52" cy="27" rx="14" ry="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        <path d="M39 27 L43 19 L49 25 L52 16 L55 25 L61 19 L65 27 Z" fill="#facc15" stroke="#b45309" stroke-width="0.9"/>
+        <path d="M38 64 L22 70 L25 76 L42 70 Z" fill="#1d4ed8"/>
+        <line x1="22" y1="72" x2="22" y2="86" stroke="#facc15" stroke-width="1.5"/>
+        <ellipse cx="22" cy="92" rx="6" ry="9" fill="#f59e0b"/>
+        <path d="M16 90 L28 90 L22 82 Z" fill="#fde047"/>
+      </svg>
+
+      <!-- BALTASAR: Turbante rojo/dorado, barba negra, túnica granate, capa amarilla + PULGAR ARRIBA -->
+      <svg class="svj-rey-svg baltasar" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+        <path d="M52 46 C76 50 86 88 86 142 L56 142 C54 100 50 64 52 46 Z" fill="#facc15"/>
+        <path d="M44 50 L62 142 L24 142 C26 98 32 64 44 50 Z" fill="#881337"/>
+        <path d="M28 96 L46 96 L44 142 L24 142 Z" fill="#f8fafc"/>
+        <circle cx="35" cy="118" r="3" fill="#eab308"/>
+        <circle cx="31" cy="128" r="2.5" fill="#dc2626"/>
+        <circle cx="40" cy="130" r="2.5" fill="#15803d"/>
+        <rect x="44" y="54" width="6" height="88" fill="#d4af37"/>
+        <path d="M36 66 L22 72 L24 80 L40 74 Z" fill="#9f1239"/>
+        <ellipse cx="22" cy="64" rx="6.5" ry="7" fill="#f59e0b"/>
+        <ellipse cx="22" cy="57" rx="4.5" ry="3" fill="#fbbf24"/>
+
+        <!-- CABEZA DE PERFIL -->
+        <g class="baltasar-perfil">
+          <path d="M41 29 L34 37 L41 42 L56 42 L56 29 Z" fill="#6b3e26"/>
+          <path d="M41 40 C30 46 28 58 34 64 C44 64 52 54 54 42 Z" fill="#111827"/>
+          <circle cx="43" cy="34" r="1.4" fill="#111827"/>
+        </g>
+
+        <!-- CABEZA DE FRENTE SONRIENDO (al pasar por el centro) -->
+        <g class="baltasar-frente">
+          <circle cx="48" cy="36" r="11" fill="#6b3e26"/>
+          <path d="M37 38 C37 52 42 59 48 59 C54 59 59 52 59 38 C56 43 52 45 48 45 C44 45 40 43 37 38 Z" fill="#111827"/>
+          <circle cx="44" cy="33" r="1.7" fill="#ffffff"/>
+          <circle cx="44" cy="33" r="0.9" fill="#111827"/>
+          <circle cx="52" cy="33" r="1.7" fill="#ffffff"/>
+          <circle cx="52" cy="33" r="0.9" fill="#111827"/>
+          <path d="M44 40 Q48 43.5 52 40" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- Turbante rojo y dorado -->
+        <path d="M40 24 C42 12 60 12 62 24 Z" fill="#b91c1c"/>
+        <ellipse cx="50" cy="26" rx="14" ry="6.5" fill="#991b1b" stroke="#facc15" stroke-width="1.4"/>
+        <path d="M38 25 L43 18 L48 23 L51 16 L54 23 L59 18 L63 25 Z" fill="#facc15" stroke="#b45309" stroke-width="0.8"/>
+        <circle cx="51" cy="12" r="2.6" fill="#fde047"/>
+
+        <!-- BRAZO CON PULGAR ARRIBA -->
+        <g class="baltasar-pulgar">
+          <path d="M52 72 L68 62 L73 69 L56 80 Z" fill="#9f1239"/>
+          <rect x="67" y="54" width="12" height="11" rx="3" fill="#6b3e26"/>
+          <path d="M70 55 L70 46 C70 44 74 44 74 46 L74 55 Z" fill="#6b3e26"/>
+          <text x="76" y="47" font-size="11" fill="#fde047">✨</text>
+        </g>
+      </svg>
+    </div>
+  `;
+  document.body.appendChild(cabalgata);
 })();
 </script>
 
@@ -844,8 +1036,7 @@ body.navidad #svj-tavern-widget{
   const volSlider = document.getElementById('svj-tavern-vol');
   const anthemAudio = document.getElementById('svj-friday-anthem');
 
-  // Estado inicial de la etiqueta
-  let himnoCompletado = !ES_VIERNES; // Si no es viernes, se salta directamente a la taberna
+  let himnoCompletado = !ES_VIERNES;
   let himnoEnCurso = false;
 
   function actualizarCabeceraReposada() {
@@ -975,7 +1166,6 @@ body.navidad #svj-tavern-widget{
     }
   }
 
-  // Eventos del himno de los viernes
   if (anthemAudio) {
     anthemAudio.addEventListener('playing', () => {
       himnoEnCurso = true;
@@ -983,7 +1173,6 @@ body.navidad #svj-tavern-widget{
     });
 
     anthemAudio.addEventListener('ended', () => {
-      // Al acabar el himno del viernes, enlaza automáticamente con la música de taberna
       if (wantPlay) {
         iniciarTabernaYouTube();
       } else {
@@ -994,7 +1183,6 @@ body.navidad #svj-tavern-widget{
     });
 
     anthemAudio.addEventListener('error', () => {
-      // Si todavía no se ha subido himno-viernes.mp3 o falla, pasa directamente a la taberna sin bloquear el botón
       if (wantPlay) {
         iniciarTabernaYouTube();
       }
@@ -1012,9 +1200,7 @@ body.navidad #svj-tavern-widget{
     wantPlay = !wantPlay;
 
     if (wantPlay) {
-      // Si es viernes y aún no se ha escuchado el himno en esta visita, suena primero el himno
       if (ES_VIERNES && !himnoCompletado && anthemAudio) {
-        // Precargamos la API de YouTube en segundo plano para que el salto a la taberna sea instantáneo al acabar
         loadYouTubeAPI();
         anthemAudio.volume = currentVolumeFloat();
         setPlayingUI(false, true);
@@ -1025,7 +1211,6 @@ body.navidad #svj-tavern-widget{
         iniciarTabernaYouTube();
       }
     } else {
-      // Pausar lo que esté sonando
       if (himnoEnCurso && anthemAudio) {
         anthemAudio.pause();
         himnoEnCurso = false;
