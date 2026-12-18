@@ -1,5 +1,5 @@
 {
-  "actualizado": "17/12/2026, 22:30:40",
+  "actualizado": "18/12/2026, 21:15:43",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 17,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-17T20:20:26Z",
+      "lastUpdated": "2026-12-18T20:20:20Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -87,7 +87,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-17T20:20:26Z",
+      "lastUpdated": "2026-12-18T20:20:20Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -148,7 +148,7 @@
       "matchday": 17,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-17T20:20:26Z",
+      "lastUpdated": "2026-12-18T20:20:20Z",
       "homeTeam": {
         "id": 77,
         "name": "Athletic Club",
@@ -207,7 +207,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-17T20:20:26Z",
+      "lastUpdated": "2026-12-18T20:20:20Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -247,21 +247,21 @@
       "2",
       "6"
     ],
-    "fechaSorteo": "2026-12-14"
+    "fechaSorteo": "2026-12-18"
   },
-  "santoral": "San Modesto",
+  "santoral": "San Flanán",
   "santoralObj": {
-    "texto": "San Modesto",
-    "fecha": "2026-12-17"
+    "texto": "San Flanán",
+    "fecha": "2026-12-18"
   },
-  "fraseMotivadora": "\"After Climbing A Great Hill, One Only Finds That There Are Many More Hills To Climb.\" — Nelson Mandela",
+  "fraseMotivadora": "\"Religions have different names, and they all contain truth, expressed in different ways forms and times.\" — Muhammad Ali",
   "fraseMotivadoraObj": {
-    "texto": "\"After Climbing A Great Hill, One Only Finds That There Are Many More Hills To Climb.\" — Nelson Mandela",
-    "fecha": "2026-12-17"
+    "texto": "\"Religions have different names, and they all contain truth, expressed in different ways forms and times.\" — Muhammad Ali",
+    "fecha": "2026-12-18"
   },
-  "chisteDia": "¿Qué es un terapeuta? — 1024 Gigapeutas",
+  "chisteDia": "¿Por qué C consigue todas las chicas y Java no tiene ninguna? — Porque C no las trata como objetos.",
   "chisteDiaObj": {
-    "texto": "¿Qué es un terapeuta? — 1024 Gigapeutas",
-    "fecha": "2026-12-17"
+    "texto": "¿Por qué C consigue todas las chicas y Java no tiene ninguna? — Porque C no las trata como objetos.",
+    "fecha": "2026-12-18"
   }
 }
