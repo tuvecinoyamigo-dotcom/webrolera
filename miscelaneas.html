@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Misceláneas de la taberna: santoral semanal, fiestas patronales, frase motivadora, chiste del día, Cuponazo de la ONCE, próximos partidos del Sevilla FC y Real Betis, acertijo semanal, minijuego de los Reyes Magos y tablón de búsqueda de jugadores y másteres.">
+<meta name="description" content="Misceláneas de la taberna: santoral semanal, fiestas patronales, frase motivadora, chiste del día, Cuponazo de la ONCE, próximos partidos del Sevilla FC y Real Betis, acertijo semanal, minijuego de los Reyes Magos, Street Fighter Navideño y tablón de búsqueda de jugadores y másteres.">
 <title>MISCELÁNEAS | SI VIERNES, JUEGAS</title>
 <link rel="icon" type="image/png" href="favicon.png">
 
@@ -93,6 +93,28 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .juego-marco{width:100%;background:#0a0908;border:1px solid #493b26;border-radius:6px;overflow:hidden}
 .juego-marco iframe{width:100%;height:700px;border:0;display:block}
 @media(max-width:700px){.juego-seccion{padding:18px}.juego-marco iframe{height:600px}}
+
+/* STREET FIGHTER NAVIDEÑO */
+.sf-panel{background:#0f0d0b;border:1px solid #493b26;border-radius:6px;padding:18px}
+.sf-selectores{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.sf-sel-bloque h3{font-family:Cinzel,serif;font-size:14px;color:var(--dorado);margin-bottom:10px;letter-spacing:1px;text-transform:uppercase}
+.sf-roster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sf-char-btn{background:#181410;border:1px solid #393126;color:var(--texto);padding:8px 6px;border-radius:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;transition:.2s}
+.sf-char-btn .sf-ico{font-size:22px;line-height:1}
+.sf-char-btn .sf-nom{font-weight:700;text-align:center;line-height:1.15}
+.sf-char-btn:hover{border-color:var(--dorado);background:#241e16}
+.sf-char-btn.activo-p1{border:2px solid #38bdf8;background:#122430;box-shadow:0 0 10px rgba(56,189,248,.35)}
+.sf-char-btn.activo-p2{border:2px solid #ef4444;background:#2b1414;box-shadow:0 0 10px rgba(239,68,68,.35)}
+.sf-hud-info{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;padding:10px 14px;background:#16120e;border:1px solid #332a1e;border-radius:4px;font-size:12px;color:#ccc}
+.sf-canvas-wrap{position:relative;width:100%;max-width:960px;margin:0 auto;border:2px solid var(--dorado);border-radius:4px;overflow:hidden;background:#0a0e14;box-shadow:0 10px 26px rgba(0,0,0,.7)}
+#sfCanvas{width:100%;height:auto;display:block;aspect-ratio:16/9}
+.sf-controles-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:12px;color:#bbb}
+.sf-controles-bar kbd{background:#241e17;border:1px solid #5a4830;color:var(--dorado);padding:2px 6px;border-radius:3px;font-size:11px;font-family:monospace}
+.sf-touch-controls{display:none;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;user-select:none}
+.sf-touch-group{display:flex;gap:8px;flex-wrap:wrap}
+.sf-touch-btn{background:#241e17;border:1px solid var(--dorado);color:var(--dorado);font-weight:700;padding:12px 14px;border-radius:6px;font-size:13px;min-width:48px;text-align:center;cursor:pointer;touch-action:manipulation}
+.sf-touch-btn:active{background:var(--dorado);color:#111}
+@media(max-width:850px){.sf-selectores{grid-template-columns:1fr}.sf-touch-controls{display:flex}}
 
 .tablon-seccion{max-width:1280px;margin:48px auto 0;background:#16120e;border:2px solid #493b26;padding:34px;box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.75)}
 .tablon-cabecera{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-bottom:1px solid #393126;padding-bottom:18px;margin-bottom:26px}
@@ -193,7 +215,7 @@ body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#16241
 
 <main>
   <h1 class="titulo">MISCELÁNEAS DE LA TABERNA</h1>
-  <p class="descripcion">Actualidad automática de nuestra tierra: santoral semanal y fiestas patronales, frase y chiste del día, el Cuponazo de la ONCE del viernes, la agenda del Sevilla FC y del Real Betis, el acertijo semanal, nuestro minijuego de los Reyes Magos y el tablón de búsqueda de grupo.</p>
+  <p class="descripcion">Actualidad automática de nuestra tierra: santoral semanal y fiestas patronales, frase y chiste del día, el Cuponazo de la ONCE del viernes, la agenda del Sevilla FC y del Real Betis, el acertijo semanal, nuestros minijuegos navideños y el tablón de búsqueda de grupo.</p>
   <p class="actualizado-info" id="estadoActualizacion">Consultando pergaminos automáticos...</p>
 
   <div class="misc-grid">
@@ -257,6 +279,57 @@ body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#16241
     </div>
     <div class="juego-marco">
       <iframe src="atrapando_regalos.html" loading="lazy" title="Atrapando Regalos - Minijuego de los Reyes Magos"></iframe>
+    </div>
+  </section>
+
+  <!-- NUEVO MINIJUEGO: STREET FIGHTER NAVIDEÑO -->
+  <section class="juego-seccion" id="street-fighter-navideno" aria-label="Street Fighter Navideño">
+    <div class="juego-cabecera">
+      <div>
+        <h2>🥊 HOLIDAY FIGHTER EX · NOCHE DE PAZ TURBO</h2>
+        <p style="color:#bbb;font-size:13px;margin-top:6px">Elige tu luchador y tu rival entre los 9 héroes y villanos de la Navidad. Llena la barra de Jolgorio para lanzar tu Super.</p>
+      </div>
+      <button type="button" class="boton" id="sfStartBtn">⚔️ ¡EMPEZAR COMBATE!</button>
+    </div>
+
+    <div class="sf-panel">
+      <div class="sf-selectores">
+        <div class="sf-sel-bloque">
+          <h3>Jugador 1 (Tú)</h3>
+          <div class="sf-roster-grid" id="sfRosterP1"></div>
+        </div>
+        <div class="sf-sel-bloque">
+          <h3>Rival (CPU)</h3>
+          <div class="sf-roster-grid" id="sfRosterP2"></div>
+        </div>
+      </div>
+
+      <div class="sf-hud-info">
+        <span id="sfInfoP1"><strong>P1:</strong> Melchor · Especial: Oro Shoryuken</span>
+        <span id="sfInfoP2"><strong>CPU:</strong> El Grinch · Especial: Bola de Nieve Clavo</span>
+      </div>
+
+      <div class="sf-canvas-wrap">
+        <canvas id="sfCanvas" width="960" height="540" aria-label="Arena de combate de Holiday Fighter EX"></canvas>
+      </div>
+
+      <div class="sf-controles-bar">
+        <span>Mover: <kbd>A</kbd> <kbd>D</kbd> o <kbd>←</kbd> <kbd>→</kbd> · Saltar: <kbd>W</kbd>/<kbd>↑</kbd> · Agachar: <kbd>S</kbd>/<kbd>↓</kbd></span>
+        <span>Golpe: <kbd>J</kbd>/<kbd>Z</kbd> · Proyectil: <kbd>K</kbd>/<kbd>X</kbd> · Super (100%): <kbd>L</kbd>/<kbd>C</kbd></span>
+      </div>
+
+      <div class="sf-touch-controls" id="sfTouchControls">
+        <div class="sf-touch-group">
+          <button type="button" class="sf-touch-btn" data-key="left">◀</button>
+          <button type="button" class="sf-touch-btn" data-key="right">▶</button>
+          <button type="button" class="sf-touch-btn" data-key="jump">▲</button>
+        </div>
+        <div class="sf-touch-group">
+          <button type="button" class="sf-touch-btn" data-key="punch">👊</button>
+          <button type="button" class="sf-touch-btn" data-key="special">✨</button>
+          <button type="button" class="sf-touch-btn" data-key="super">🔥</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -544,6 +617,416 @@ cargarMiscelaneas();
     btnAcierto.textContent = '✅ ¡Anotado en tu hoja!';
     btnAcierto.disabled = true;
   });
+})();
+</script>
+
+<!-- MOTOR DEL STREET FIGHTER NAVIDEÑO -->
+<script>
+(function(){
+  const canvas = document.getElementById('sfCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const GROUND_Y = 455;
+  const GRAVITY = 0.72;
+
+  const ROSTER = [
+    { id:'melchor',  nombre:'Melchor',        icono:'🤴', color:'#d4af37', sec:'#7c2d12', proj:'👑', special:'Oro Shoryuken',       super:'Estrella de Oriente', spd:5.2, pwr:10, hp:100 },
+    { id:'gaspar',   nombre:'Gaspar',         icono:'👳', color:'#2563eb', sec:'#1e3a8a', proj:'💨', special:'Mirra Vortex',        super:'Incienso Supremo',    spd:5.8, pwr:9,  hp:96  },
+    { id:'baltasar', nombre:'Baltasar',       icono:'👑', color:'#7e22ce', sec:'#581c87', proj:'🪨', special:'Carbón Volley',       super:'Furia del Desierto',  spd:4.8, pwr:12, hp:108 },
+    { id:'papanoel', nombre:'Papá Noel',      icono:'🎅', color:'#dc2626', sec:'#f8fafc', proj:'🎁', special:'Sack Hadouken',       super:'Trineo Express',      spd:4.6, pwr:11, hp:110 },
+    { id:'reno',     nombre:'Un Reno',        icono:'🦌', color:'#92400e', sec:'#ef4444', proj:'🔴', special:'Nariz Láser',         super:'Rudolph Overdrive',   spd:6.8, pwr:8,  hp:90  },
+    { id:'camello',  nombre:'Un Camello',     icono:'🐪', color:'#ca8a04', sec:'#713f12', proj:'💦', special:'Saliva Ácida',        super:'Duna Implacable',     spd:4.2, pwr:13, hp:118 },
+    { id:'cartero',  nombre:'Cartero Real',   icono:'📮', color:'#0284c7', sec:'#facc15', proj:'✉️', special:'Sobre Bomba',         super:'Correo Certificado',  spd:5.5, pwr:9,  hp:98  },
+    { id:'mamanoel', nombre:'Mamá Noel',      icono:'🤶', color:'#be123c', sec:'#fbcfe8', proj:'🍪', special:'Cookie Shuriken',     super:'Horno a 250°',        spd:6.1, pwr:10, hp:96  },
+    { id:'grinch',   nombre:'El Grinch',      icono:'👹', color:'#16a34a', sec:'#14532d', proj:'❄️', special:'Bola de Nieve Clavo', super:'Robo de la Navidad',  spd:5.7, pwr:10, hp:100 }
+  ];
+
+  let p1Pick = ROSTER[0];
+  let p2Pick = ROSTER[8];
+
+  const r1El = document.getElementById('sfRosterP1');
+  const r2El = document.getElementById('sfRosterP2');
+  const info1El = document.getElementById('sfInfoP1');
+  const info2El = document.getElementById('sfInfoP2');
+  const startBtn = document.getElementById('sfStartBtn');
+
+  function renderRoster() {
+    r1El.innerHTML = '';
+    r2El.innerHTML = '';
+    ROSTER.forEach(ch => {
+      const b1 = document.createElement('button');
+      b1.type = 'button';
+      b1.className = 'sf-char-btn' + (ch.id === p1Pick.id ? ' activo-p1' : '');
+      b1.innerHTML = `<span class="sf-ico">${ch.icono}</span><span class="sf-nom">${ch.nombre}</span>`;
+      b1.addEventListener('click', () => { p1Pick = ch; renderRoster(); });
+      r1El.appendChild(b1);
+
+      const b2 = document.createElement('button');
+      b2.type = 'button';
+      b2.className = 'sf-char-btn' + (ch.id === p2Pick.id ? ' activo-p2' : '');
+      b2.innerHTML = `<span class="sf-ico">${ch.icono}</span><span class="sf-nom">${ch.nombre}</span>`;
+      b2.addEventListener('click', () => { p2Pick = ch; renderRoster(); });
+      r2El.appendChild(b2);
+    });
+    info1El.innerHTML = `<strong>P1:</strong> ${p1Pick.nombre} · Especial: ${p1Pick.special} · Super: ${p1Pick.super}`;
+    info2El.innerHTML = `<strong>CPU:</strong> ${p2Pick.nombre} · Especial: ${p2Pick.special} · Super: ${p2Pick.super}`;
+  }
+  renderRoster();
+
+  const keys = {};
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k) && gameState === 'playing') {
+      e.preventDefault();
+    }
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+  document.querySelectorAll('#sfTouchControls .sf-touch-btn').forEach(btn => {
+    const map = { left:'a', right:'d', jump:'w', punch:'j', special:'k', super:'l' };
+    const k = map[btn.dataset.key];
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = true; });
+    btn.addEventListener('pointerup', e => { e.preventDefault(); keys[k] = false; });
+    btn.addEventListener('pointerleave', () => { keys[k] = false; });
+  });
+
+  const snow = Array.from({length: 45}, () => ({
+    x: Math.random()*W, y: Math.random()*H, r: Math.random()*2.5+1, v: Math.random()*1.2+0.6
+  }));
+
+  let gameState = 'menu'; // menu | playing | over
+  let timer = 99;
+  let timerTick = 0;
+  let bannerText = 'PULSA EMPEZAR COMBATE';
+  let projectiles = [];
+  let particles = [];
+  let shake = 0;
+
+  function makeFighter(data, x, facing) {
+    return {
+      data, x, y: GROUND_Y, vx: 0, vy: 0, facing,
+      w: 56, h: 108, hp: data.hp, maxHp: data.hp, meter: 25,
+      atkTimer: 0, atkType: '', hitFlash: 0, specCd: 0, aiCd: 0, crouch: false
+    };
+  }
+
+  let p1 = makeFighter(p1Pick, 210, 1);
+  let p2 = makeFighter(p2Pick, W - 266, -1);
+
+  function spawnParticles(x, y, color, count=10) {
+    for (let i=0; i<count; i++) {
+      particles.push({
+        x, y, vx:(Math.random()-0.5)*9, vy:(Math.random()-0.8)*8,
+        life: 18 + Math.random()*14, color, r: Math.random()*4+2
+      });
+    }
+  }
+
+  function startMatch() {
+    p1 = makeFighter(p1Pick, 200, 1);
+    p2 = makeFighter(p2Pick, W - 256, -1);
+    projectiles = [];
+    particles = [];
+    timer = 99;
+    timerTick = 0;
+    gameState = 'playing';
+    bannerText = '¡ROUND 1 · FIGHT!';
+    setTimeout(() => { if (gameState === 'playing') bannerText = ''; }, 1300);
+  }
+  startBtn.addEventListener('click', startMatch);
+
+  function doAttack(f, type) {
+    if (f.atkTimer > 0) return;
+    if (type === 'punch') {
+      f.atkTimer = 18;
+      f.atkType = 'punch';
+    } else if (type === 'special' && f.specCd <= 0) {
+      f.atkTimer = 22;
+      f.atkType = 'special';
+      f.specCd = 55;
+      projectiles.push({
+        owner: f === p1 ? 1 : 2,
+        x: f.facing === 1 ? f.x + f.w + 4 : f.x - 24,
+        y: f.y - 62,
+        vx: f.facing * 9.5,
+        icono: f.data.proj,
+        color: f.data.color,
+        dmg: f.data.pwr,
+        isSuper: false
+      });
+      f.meter = Math.min(100, f.meter + 8);
+    } else if (type === 'super' && f.meter >= 100) {
+      f.meter = 0;
+      f.atkTimer = 32;
+      f.atkType = 'super';
+      bannerText = `¡${f.data.super.toUpperCase()}!`;
+      setTimeout(() => { if (gameState === 'playing') bannerText = ''; }, 1200);
+      shake = 12;
+      for (let i=0; i<3; i++) {
+        projectiles.push({
+          owner: f === p1 ? 1 : 2,
+          x: f.facing === 1 ? f.x + f.w + i*26 : f.x - 32 - i*26,
+          y: f.y - 78 + i*22,
+          vx: f.facing * 12.5,
+          icono: f.data.proj,
+          color: '#facc15',
+          dmg: Math.round(f.data.pwr * 1.45),
+          isSuper: true
+        });
+      }
+      spawnParticles(f.x + f.w/2, f.y - 50, '#facc15', 22);
+    }
+  }
+
+  function applyDamage(target, attacker, amount) {
+    target.hp = Math.max(0, target.hp - amount);
+    target.hitFlash = 10;
+    target.vx = attacker.facing * 5.5;
+    attacker.meter = Math.min(100, attacker.meter + 12);
+    target.meter = Math.min(100, target.meter + 9);
+    shake = Math.max(shake, amount > 12 ? 9 : 4);
+    spawnParticles(target.x + target.w/2, target.y - 56, '#fbbf24', 12);
+  }
+
+  function update() {
+    snow.forEach(s => {
+      s.y += s.v;
+      s.x += Math.sin(s.y * 0.02) * 0.4;
+      if (s.y > H) { s.y = -6; s.x = Math.random()*W; }
+    });
+
+    if (shake > 0) shake *= 0.85;
+    if (gameState !== 'playing') return;
+
+    timerTick++;
+    if (timerTick >= 60) {
+      timerTick = 0;
+      timer = Math.max(0, timer - 1);
+      if (timer === 0) finishMatch();
+    }
+
+    // P1 input
+    p1.crouch = !!(keys['s'] || keys['arrowdown']);
+    let move = 0;
+    if (keys['a'] || keys['arrowleft']) move = -1;
+    if (keys['d'] || keys['arrowright']) move = 1;
+    if (p1.atkTimer <= 6 && !p1.crouch) p1.vx = move * p1.data.spd;
+    else p1.vx *= 0.8;
+    if ((keys['w'] || keys['arrowup']) && p1.y >= GROUND_Y) p1.vy = -14.5;
+    if (keys['j'] || keys['z']) doAttack(p1, 'punch');
+    if (keys['k'] || keys['x']) doAttack(p1, 'special');
+    if (keys['l'] || keys['c']) doAttack(p1, 'super');
+
+    // CPU AI
+    p2.aiCd--;
+    const dist = Math.abs(p1.x - p2.x);
+    if (p2.aiCd <= 0) {
+      p2.aiCd = 16 + Math.floor(Math.random()*20);
+      if (p2.meter >= 100 && Math.random() < 0.65) doAttack(p2, 'super');
+      else if (dist < 105 && Math.random() < 0.6) doAttack(p2, 'punch');
+      else if (dist > 180 && p2.specCd <= 0 && Math.random() < 0.45) doAttack(p2, 'special');
+      else if (Math.random() < 0.14 && p2.y >= GROUND_Y) p2.vy = -14;
+    }
+    if (p2.atkTimer <= 4) {
+      if (dist > 95) p2.vx = (p1.x < p2.x ? -1 : 1) * p2.data.spd * 0.72;
+      else if (dist < 58) p2.vx = (p1.x < p2.x ? 1 : -1) * p2.data.spd * 0.45;
+      else p2.vx *= 0.75;
+    } else p2.vx *= 0.82;
+
+    [p1, p2].forEach(f => {
+      f.facing = (f === p1 ? p2.x >= p1.x : p1.x >= p2.x) ? 1 : -1;
+      f.vy += GRAVITY;
+      f.x += f.vx;
+      f.y += f.vy;
+      if (f.y >= GROUND_Y) { f.y = GROUND_Y; f.vy = 0; }
+      f.x = Math.max(24, Math.min(W - f.w - 24, f.x));
+      if (f.atkTimer > 0) f.atkTimer--;
+      if (f.hitFlash > 0) f.hitFlash--;
+      if (f.specCd > 0) f.specCd--;
+    });
+
+    // Punch hitboxes
+    if (p1.atkTimer === 12 && p1.atkType === 'punch' && Math.abs(p1.x - p2.x) < 105 && Math.abs(p1.y - p2.y) < 85) {
+      applyDamage(p2, p1, p1.data.pwr);
+    }
+    if (p2.atkTimer === 12 && p2.atkType === 'punch' && Math.abs(p2.x - p1.x) < 105 && Math.abs(p2.y - p1.y) < 85) {
+      applyDamage(p1, p2, p2.data.pwr);
+    }
+
+    // Projectiles
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const pr = projectiles[i];
+      pr.x += pr.vx;
+      const target = pr.owner === 1 ? p2 : p1;
+      const attacker = pr.owner === 1 ? p1 : p2;
+      if (pr.x > target.x && pr.x < target.x + target.w && pr.y > target.y - target.h && pr.y < target.y) {
+        applyDamage(target, attacker, pr.dmg);
+        projectiles.splice(i, 1);
+        continue;
+      }
+      if (pr.x < -60 || pr.x > W + 60) projectiles.splice(i, 1);
+    }
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.x += pt.vx;
+      pt.y += pt.vy;
+      pt.vy += 0.35;
+      pt.life--;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+
+    if (p1.hp <= 0 || p2.hp <= 0) finishMatch();
+  }
+
+  function finishMatch() {
+    gameState = 'over';
+    if (p1.hp > p2.hp) bannerText = `🏆 K.O. · ¡GANA ${p1.data.nombre.toUpperCase()}!`;
+    else if (p2.hp > p1.hp) bannerText = `💀 K.O. · GANA ${p2.data.nombre.toUpperCase()}`;
+    else bannerText = '🤝 ¡EMPATE NAVIDEÑO!';
+    startBtn.textContent = '🔄 REVANCHA';
+  }
+
+  function drawBackground() {
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#0f172a');
+    sky.addColorStop(0.55, '#1e293b');
+    sky.addColorStop(1, '#3b1d1d');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Moon
+    ctx.fillStyle = 'rgba(254, 240, 138, 0.9)';
+    ctx.beginPath(); ctx.arc(W/2, 110, 42, 0, Math.PI*2); ctx.fill();
+
+    // Silhouettes
+    ctx.fillStyle = '#111827';
+    for (let x=40; x<W; x+=120) {
+      ctx.beginPath();
+      ctx.moveTo(x, GROUND_Y);
+      ctx.lineTo(x+38, GROUND_Y-95-(x%3)*18);
+      ctx.lineTo(x+76, GROUND_Y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Ground
+    const floor = ctx.createLinearGradient(0, GROUND_Y, 0, H);
+    floor.addColorStop(0, '#e2e8f0');
+    floor.addColorStop(0.25, '#94a3b8');
+    floor.addColorStop(1, '#1e293b');
+    ctx.fillStyle = floor;
+    ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+
+    ctx.strokeStyle = '#c5a45e';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, GROUND_Y); ctx.lineTo(W, GROUND_Y); ctx.stroke();
+
+    // Snow
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    snow.forEach(s => { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill(); });
+  }
+
+  function drawFighter(f) {
+    ctx.save();
+    const h = f.crouch ? 76 : f.h;
+    const topY = f.y - h;
+
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.beginPath(); ctx.ellipse(f.x + f.w/2, GROUND_Y + 4, 34, 9, 0, 0, Math.PI*2); ctx.fill();
+
+    // Body
+    ctx.fillStyle = f.hitFlash > 0 ? '#ffffff' : f.data.color;
+    ctx.strokeStyle = f.data.sec;
+    ctx.lineWidth = 3;
+    ctx.fillRect(f.x, topY + 26, f.w, h - 26);
+    ctx.strokeRect(f.x, topY + 26, f.w, h - 26);
+
+    // Attack arm
+    if (f.atkTimer > 6 && f.atkType === 'punch') {
+      ctx.fillStyle = '#fde68a';
+      const ax = f.facing === 1 ? f.x + f.w : f.x - 38;
+      ctx.fillRect(ax, topY + 44, 38, 16);
+    }
+
+    // Head / Icon
+    ctx.font = '46px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(f.data.icono, f.x + f.w/2, topY + 28);
+    ctx.restore();
+  }
+
+  function drawHUD() {
+    const barW = 360, barH = 24, pad = 28;
+
+    // P1 HP
+    ctx.fillStyle = '#1f1a16'; ctx.fillRect(pad, 24, barW, barH);
+    const p1Ratio = p1.hp / p1.maxHp;
+    ctx.fillStyle = p1Ratio > 0.35 ? '#22c55e' : '#ef4444';
+    ctx.fillRect(pad + barW*(1-p1Ratio), 24, barW*p1Ratio, barH);
+    ctx.strokeStyle = '#c5a45e'; ctx.lineWidth = 2; ctx.strokeRect(pad, 24, barW, barH);
+
+    // P2 HP
+    ctx.fillStyle = '#1f1a16'; ctx.fillRect(W - pad - barW, 24, barW, barH);
+    const p2Ratio = p2.hp / p2.maxHp;
+    ctx.fillStyle = p2Ratio > 0.35 ? '#22c55e' : '#ef4444';
+    ctx.fillRect(W - pad - barW, 24, barW*p2Ratio, barH);
+    ctx.strokeStyle = '#c5a45e'; ctx.strokeRect(W - pad - barW, 24, barW, barH);
+
+    // Meter P1 & P2
+    ctx.fillStyle = '#111'; ctx.fillRect(pad, 54, 180, 10);
+    ctx.fillStyle = p1.meter >= 100 ? '#facc15' : '#38bdf8';
+    ctx.fillRect(pad, 54, 180 * (p1.meter/100), 10);
+
+    ctx.fillStyle = '#111'; ctx.fillRect(W - pad - 180, 54, 180, 10);
+    ctx.fillStyle = p2.meter >= 100 ? '#facc15' : '#f87171';
+    ctx.fillRect(W - pad - 180*(p2.meter/100), 54, 180 * (p2.meter/100), 10);
+
+    // Names
+    ctx.fillStyle = '#f3e5ab'; ctx.font = 'bold 15px Cinzel, serif';
+    ctx.textAlign = 'left'; ctx.fillText(p1.data.nombre.toUpperCase(), pad, 86);
+    ctx.textAlign = 'right'; ctx.fillText(p2.data.nombre.toUpperCase(), W - pad, 86);
+
+    // Timer
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 34px Cinzel, serif';
+    ctx.textAlign = 'center'; ctx.fillText(String(timer).padStart(2,'0'), W/2, 48);
+
+    if (bannerText) {
+      ctx.fillStyle = 'rgba(0,0,0,0.6)';
+      ctx.fillRect(0, H/2 - 42, W, 84);
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 34px Cinzel, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(bannerText, W/2, H/2 + 12);
+    }
+  }
+
+  function loop() {
+    update();
+    ctx.save();
+    if (shake > 0.5) ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+    drawBackground();
+    drawFighter(p1);
+    drawFighter(p2);
+
+    projectiles.forEach(pr => {
+      ctx.font = pr.isSuper ? '38px sans-serif' : '28px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(pr.icono, pr.x, pr.y);
+    });
+    particles.forEach(pt => {
+      ctx.fillStyle = pt.color;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI*2); ctx.fill();
+    });
+    ctx.restore();
+    drawHUD();
+    requestAnimationFrame(loop);
+  }
+  loop();
 })();
 </script>
 
