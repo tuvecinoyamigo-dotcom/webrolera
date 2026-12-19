@@ -1,5 +1,5 @@
 {
-  "actualizado": "18/12/2026, 21:30:43",
+  "actualizado": "19/12/2026, 8:00:19",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 17,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-18T20:20:20Z",
+      "lastUpdated": "2026-12-19T05:20:28Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -87,7 +87,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-18T20:20:20Z",
+      "lastUpdated": "2026-12-19T05:20:28Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -148,7 +148,7 @@
       "matchday": 17,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-18T20:20:20Z",
+      "lastUpdated": "2026-12-19T05:20:28Z",
       "homeTeam": {
         "id": 77,
         "name": "Athletic Club",
@@ -207,7 +207,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-18T20:20:20Z",
+      "lastUpdated": "2026-12-19T05:20:28Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -241,27 +241,27 @@
     }
   ],
   "cuponazo": {
-    "numero": "25496",
-    "serie": "116",
+    "numero": "34930",
+    "serie": "034",
     "reintegros": [
       "2",
       "6"
     ],
     "fechaSorteo": "2026-12-18"
   },
-  "santoral": "San Flanán",
+  "santoral": "San Anastasio",
   "santoralObj": {
-    "texto": "San Flanán",
-    "fecha": "2026-12-18"
+    "texto": "San Anastasio",
+    "fecha": "2026-12-19"
   },
-  "fraseMotivadora": "\"Religions have different names, and they all contain truth, expressed in different ways forms and times.\" — Muhammad Ali",
+  "fraseMotivadora": "\"It Is Normal To Give Away A Little Of One'S Life In Order Not To Lose It All.\" — Albert Camus",
   "fraseMotivadoraObj": {
-    "texto": "\"Religions have different names, and they all contain truth, expressed in different ways forms and times.\" — Muhammad Ali",
-    "fecha": "2026-12-18"
+    "texto": "\"It Is Normal To Give Away A Little Of One'S Life In Order Not To Lose It All.\" — Albert Camus",
+    "fecha": "2026-12-19"
   },
-  "chisteDia": "¿Por qué C consigue todas las chicas y Java no tiene ninguna? — Porque C no las trata como objetos.",
+  "chisteDia": "Sólo hay 10 tipos de personas en este mundo, las que entienden binario y las que no.",
   "chisteDiaObj": {
-    "texto": "¿Por qué C consigue todas las chicas y Java no tiene ninguna? — Porque C no las trata como objetos.",
-    "fecha": "2026-12-18"
+    "texto": "Sólo hay 10 tipos de personas en este mundo, las que entienden binario y las que no.",
+    "fecha": "2026-12-19"
   }
 }
