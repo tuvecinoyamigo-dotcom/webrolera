@@ -1,5 +1,5 @@
 {
-  "actualizado": "19/12/2026, 8:00:19",
+  "actualizado": "20/12/2026, 8:00:19",
   "sevilla": [
     {
       "area": {
@@ -22,26 +22,26 @@
         "currentMatchday": 23,
         "winner": null
       },
-      "id": 564797,
-      "utcDate": "2026-12-19T13:00:00Z",
+      "id": 564806,
+      "utcDate": "2027-01-03T13:00:00Z",
       "status": "TIMED",
-      "matchday": 17,
+      "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-19T05:20:28Z",
+      "lastUpdated": "2026-12-20T05:20:29Z",
       "homeTeam": {
+        "id": 94,
+        "name": "Villarreal CF",
+        "shortName": "Villarreal",
+        "tla": "VIL",
+        "crest": "https://crests.football-data.org/94.png"
+      },
+      "awayTeam": {
         "id": 559,
         "name": "Sevilla FC",
         "shortName": "Sevilla FC",
         "tla": "SEV",
         "crest": "https://crests.football-data.org/559.png"
-      },
-      "awayTeam": {
-        "id": 5335,
-        "name": "Real Racing Club de Santander",
-        "shortName": "Santander",
-        "tla": "SAN",
-        "crest": "https://crests.football-data.org/5335.png"
       },
       "score": {
         "winner": null,
@@ -81,26 +81,26 @@
         "currentMatchday": 23,
         "winner": null
       },
-      "id": 564806,
-      "utcDate": "2027-01-03T13:00:00Z",
+      "id": 564815,
+      "utcDate": "2027-01-11T20:00:00Z",
       "status": "TIMED",
-      "matchday": 18,
+      "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-19T05:20:28Z",
+      "lastUpdated": "2026-12-20T05:20:29Z",
       "homeTeam": {
-        "id": 94,
-        "name": "Villarreal CF",
-        "shortName": "Villarreal",
-        "tla": "VIL",
-        "crest": "https://crests.football-data.org/94.png"
-      },
-      "awayTeam": {
         "id": 559,
         "name": "Sevilla FC",
         "shortName": "Sevilla FC",
         "tla": "SEV",
         "crest": "https://crests.football-data.org/559.png"
+      },
+      "awayTeam": {
+        "id": 558,
+        "name": "RC Celta de Vigo",
+        "shortName": "Celta",
+        "tla": "CEL",
+        "crest": "https://crests.football-data.org/558.png"
       },
       "score": {
         "winner": null,
@@ -148,7 +148,7 @@
       "matchday": 17,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-19T05:20:28Z",
+      "lastUpdated": "2026-12-20T05:20:29Z",
       "homeTeam": {
         "id": 77,
         "name": "Athletic Club",
@@ -207,7 +207,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-19T05:20:28Z",
+      "lastUpdated": "2026-12-20T05:20:29Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -249,19 +249,19 @@
     ],
     "fechaSorteo": "2026-12-18"
   },
-  "santoral": "San Anastasio",
+  "santoral": "San Fachanan",
   "santoralObj": {
-    "texto": "San Anastasio",
-    "fecha": "2026-12-19"
+    "texto": "San Fachanan",
+    "fecha": "2026-12-20"
   },
-  "fraseMotivadora": "\"It Is Normal To Give Away A Little Of One'S Life In Order Not To Lose It All.\" — Albert Camus",
+  "fraseMotivadora": "\"Silence is an ocean. Speech is a river. When the ocean is searching for you, don't walk into the river. Listen to the ocean.\" — Rumi",
   "fraseMotivadoraObj": {
-    "texto": "\"It Is Normal To Give Away A Little Of One'S Life In Order Not To Lose It All.\" — Albert Camus",
-    "fecha": "2026-12-19"
+    "texto": "\"Silence is an ocean. Speech is a river. When the ocean is searching for you, don't walk into the river. Listen to the ocean.\" — Rumi",
+    "fecha": "2026-12-20"
   },
-  "chisteDia": "Sólo hay 10 tipos de personas en este mundo, las que entienden binario y las que no.",
+  "chisteDia": "¿Qué es el hardware? — El que recibe los golpes cuando falla el software.",
   "chisteDiaObj": {
-    "texto": "Sólo hay 10 tipos de personas en este mundo, las que entienden binario y las que no.",
-    "fecha": "2026-12-19"
+    "texto": "¿Qué es el hardware? — El que recibe los golpes cuando falla el software.",
+    "fecha": "2026-12-20"
   }
 }
