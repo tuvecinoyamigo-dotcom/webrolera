@@ -1,5 +1,5 @@
 {
-  "actualizado": "21/12/2026, 8:00:19",
+  "actualizado": "22/12/2026, 8:00:20",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-21T05:20:28Z",
+      "lastUpdated": "2026-12-22T05:20:29Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -87,7 +87,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-21T05:20:28Z",
+      "lastUpdated": "2026-12-22T05:20:29Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -142,26 +142,26 @@
         "currentMatchday": 23,
         "winner": null
       },
-      "id": 564788,
-      "utcDate": "2026-12-21T20:00:00Z",
+      "id": 564803,
+      "utcDate": "2027-01-04T20:00:00Z",
       "status": "TIMED",
-      "matchday": 17,
+      "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-21T05:20:28Z",
+      "lastUpdated": "2026-12-22T05:20:29Z",
       "homeTeam": {
-        "id": 77,
-        "name": "Athletic Club",
-        "shortName": "Athletic",
-        "tla": "ATH",
-        "crest": "https://crests.football-data.org/77.png"
-      },
-      "awayTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
         "shortName": "Real Betis",
         "tla": "BET",
         "crest": "https://crests.football-data.org/90.png"
+      },
+      "awayTeam": {
+        "id": 263,
+        "name": "Deportivo Alavés",
+        "shortName": "Alavés",
+        "tla": "ALA",
+        "crest": "https://crests.football-data.org/263.png"
       },
       "score": {
         "winner": null,
@@ -201,26 +201,26 @@
         "currentMatchday": 23,
         "winner": null
       },
-      "id": 564803,
-      "utcDate": "2027-01-04T20:00:00Z",
+      "id": 564816,
+      "utcDate": "2027-01-10T15:15:00Z",
       "status": "TIMED",
-      "matchday": 18,
+      "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-21T05:20:28Z",
+      "lastUpdated": "2026-12-22T05:20:29Z",
       "homeTeam": {
+        "id": 80,
+        "name": "RCD Espanyol de Barcelona",
+        "shortName": "Espanyol",
+        "tla": "ESP",
+        "crest": "https://crests.football-data.org/80.png"
+      },
+      "awayTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
         "shortName": "Real Betis",
         "tla": "BET",
         "crest": "https://crests.football-data.org/90.png"
-      },
-      "awayTeam": {
-        "id": 263,
-        "name": "Deportivo Alavés",
-        "shortName": "Alavés",
-        "tla": "ALA",
-        "crest": "https://crests.football-data.org/263.png"
       },
       "score": {
         "winner": null,
@@ -249,19 +249,19 @@
     ],
     "fechaSorteo": "2026-12-18"
   },
-  "santoral": "San Pedro Canisio",
+  "santoral": "San Queremón",
   "santoralObj": {
-    "texto": "San Pedro Canisio",
-    "fecha": "2026-12-21"
+    "texto": "San Queremón",
+    "fecha": "2026-12-22"
   },
-  "fraseMotivadora": "\"The lamps are different, but the Light is the same. One matter, one energy, one Light, one Light-mind, endlessly emanating all things.\" — Rumi",
+  "fraseMotivadora": "\"The fight is won or lost far away from witnesses - behind the lines, in the gym, and out there on the road, long before I dance under those lights.\" — Muhammad Ali",
   "fraseMotivadoraObj": {
-    "texto": "\"The lamps are different, but the Light is the same. One matter, one energy, one Light, one Light-mind, endlessly emanating all things.\" — Rumi",
-    "fecha": "2026-12-21"
+    "texto": "\"The fight is won or lost far away from witnesses - behind the lines, in the gym, and out there on the road, long before I dance under those lights.\" — Muhammad Ali",
+    "fecha": "2026-12-22"
   },
-  "chisteDia": "No te despedirán del trabajo, si nunca comentas tu código y además eres el único que sabe cómo funciona",
+  "chisteDia": "¿Qué es un terapeuta? — 1024 Gigapeutas",
   "chisteDiaObj": {
-    "texto": "No te despedirán del trabajo, si nunca comentas tu código y además eres el único que sabe cómo funciona",
-    "fecha": "2026-12-21"
+    "texto": "¿Qué es un terapeuta? — 1024 Gigapeutas",
+    "fecha": "2026-12-22"
   }
 }
