@@ -1,5 +1,5 @@
 {
-  "actualizado": "22/12/2026, 8:00:20",
+  "actualizado": "23/12/2026, 8:00:19",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-22T05:20:29Z",
+      "lastUpdated": "2026-12-23T05:20:26Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -87,7 +87,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-22T05:20:29Z",
+      "lastUpdated": "2026-12-23T05:20:26Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -148,7 +148,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-22T05:20:29Z",
+      "lastUpdated": "2026-12-23T05:20:26Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -207,7 +207,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-22T05:20:29Z",
+      "lastUpdated": "2026-12-23T05:20:26Z",
       "homeTeam": {
         "id": 80,
         "name": "RCD Espanyol de Barcelona",
@@ -249,19 +249,19 @@
     ],
     "fechaSorteo": "2026-12-18"
   },
-  "santoral": "San Queremón",
+  "santoral": "San Juan de Kety",
   "santoralObj": {
-    "texto": "San Queremón",
-    "fecha": "2026-12-22"
+    "texto": "San Juan de Kety",
+    "fecha": "2026-12-23"
   },
-  "fraseMotivadora": "\"The fight is won or lost far away from witnesses - behind the lines, in the gym, and out there on the road, long before I dance under those lights.\" — Muhammad Ali",
+  "fraseMotivadora": "\"If You Judge People, You Have No Time To Love Them.\" — Mother Teresa",
   "fraseMotivadoraObj": {
-    "texto": "\"The fight is won or lost far away from witnesses - behind the lines, in the gym, and out there on the road, long before I dance under those lights.\" — Muhammad Ali",
-    "fecha": "2026-12-22"
+    "texto": "\"If You Judge People, You Have No Time To Love Them.\" — Mother Teresa",
+    "fecha": "2026-12-23"
   },
   "chisteDia": "¿Qué es un terapeuta? — 1024 Gigapeutas",
   "chisteDiaObj": {
     "texto": "¿Qué es un terapeuta? — 1024 Gigapeutas",
-    "fecha": "2026-12-22"
+    "fecha": "2026-12-23"
   }
 }
