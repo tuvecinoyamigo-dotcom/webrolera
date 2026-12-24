@@ -1,5 +1,5 @@
 {
-  "actualizado": "24/12/2026, 8:00:19",
+  "actualizado": "24/12/2026, 22:30:40",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-24T05:20:25Z",
+      "lastUpdated": "2026-12-24T20:20:30Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -87,7 +87,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-24T05:20:25Z",
+      "lastUpdated": "2026-12-24T20:20:30Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -148,7 +148,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-24T05:20:25Z",
+      "lastUpdated": "2026-12-24T20:20:30Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -207,7 +207,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-24T05:20:25Z",
+      "lastUpdated": "2026-12-24T20:20:30Z",
       "homeTeam": {
         "id": 80,
         "name": "RCD Espanyol de Barcelona",
