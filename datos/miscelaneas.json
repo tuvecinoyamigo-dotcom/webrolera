@@ -1,5 +1,5 @@
 {
-  "actualizado": "23/12/2026, 8:00:19",
+  "actualizado": "24/12/2026, 8:00:19",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-23T05:20:26Z",
+      "lastUpdated": "2026-12-24T05:20:25Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -87,7 +87,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-23T05:20:26Z",
+      "lastUpdated": "2026-12-24T05:20:25Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -148,7 +148,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-23T05:20:26Z",
+      "lastUpdated": "2026-12-24T05:20:25Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -207,7 +207,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-23T05:20:26Z",
+      "lastUpdated": "2026-12-24T05:20:25Z",
       "homeTeam": {
         "id": 80,
         "name": "RCD Espanyol de Barcelona",
@@ -249,19 +249,19 @@
     ],
     "fechaSorteo": "2026-12-18"
   },
-  "santoral": "San Juan de Kety",
+  "santoral": "San Delfín",
   "santoralObj": {
-    "texto": "San Juan de Kety",
-    "fecha": "2026-12-23"
+    "texto": "San Delfín",
+    "fecha": "2026-12-24"
   },
-  "fraseMotivadora": "\"If You Judge People, You Have No Time To Love Them.\" — Mother Teresa",
+  "fraseMotivadora": "\"The Lack Of Money Is The Root Of All Evil.\" — Mark Twain",
   "fraseMotivadoraObj": {
-    "texto": "\"If You Judge People, You Have No Time To Love Them.\" — Mother Teresa",
-    "fecha": "2026-12-23"
+    "texto": "\"The Lack Of Money Is The Root Of All Evil.\" — Mark Twain",
+    "fecha": "2026-12-24"
   },
-  "chisteDia": "¿Qué es un terapeuta? — 1024 Gigapeutas",
+  "chisteDia": "¿Qué es el hardware? — El que recibe los golpes cuando falla el software.",
   "chisteDiaObj": {
-    "texto": "¿Qué es un terapeuta? — 1024 Gigapeutas",
-    "fecha": "2026-12-23"
+    "texto": "¿Qué es el hardware? — El que recibe los golpes cuando falla el software.",
+    "fecha": "2026-12-24"
   }
 }
