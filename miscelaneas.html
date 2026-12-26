@@ -106,9 +106,12 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .cartel-pergamino:nth-child(even){transform:rotate(0.6deg)}
 .cartel-pergamino:hover{transform:rotate(0deg) translateY(-4px);z-index:2}
 .cartel-pergamino::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#b83232,#4a0e0e);box-shadow:0 2px 4px rgba(0,0,0,.65)}
-.cartel-tipo{display:inline-block;font-family:Cinzel,serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:4px 9px;margin-top:8px;margin-bottom:10px}
+.cartel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-top:8px;margin-bottom:10px}
+.cartel-tipo{display:inline-block;font-family:Cinzel,serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:4px 9px}
 .cartel-tipo.jugadores{background:#7c2424;color:#fff}
 .cartel-tipo.master{background:#234d2c;color:#fff}
+.cartel-borrar{background:rgba(35,25,15,.12);color:#5c1919;border:1px solid rgba(92,25,25,.35);border-radius:3px;padding:3px 8px;font-size:11px;font-weight:700;line-height:1.2;cursor:pointer;transition:.2s;flex-shrink:0}
+.cartel-borrar:hover{background:#7c2424;color:#fff;border-color:#7c2424}
 .cartel-titulo{font-family:Cinzel,serif;font-size:17px;font-weight:700;color:#1b1209;margin-bottom:8px;line-height:1.35}
 .cartel-meta{font-size:12px;font-weight:700;color:#5a4228;margin-bottom:10px}
 .cartel-desc{font-size:13px;line-height:1.55;color:#2f2215;margin-bottom:14px}
@@ -550,6 +553,8 @@ cargarMiscelaneas();
 <script>
 (function(){
   const TABLON_ENDPOINT = `${WORKER_MISCELANEAS_URL}/tablon`;
+  const CLAVE_LOCALES = 'svj_carteles_locales';
+  const CLAVE_OCULTOS = 'svj_carteles_ocultos';
   const CARTELES_EJEMPLO = [
     {
       id: 'demo-1',
@@ -580,47 +585,153 @@ cargarMiscelaneas();
   const form = document.getElementById('formCartel');
   const estado = document.getElementById('cartelEstado');
 
+  function leerJSONStorage(clave, defecto) {
+    try {
+      const raw = localStorage.getItem(clave);
+      return raw ? JSON.parse(raw) : defecto;
+    } catch {
+      return defecto;
+    }
+  }
+
+  function guardarJSONStorage(clave, valor) {
+    try {
+      localStorage.setItem(clave, JSON.stringify(valor));
+    } catch {}
+  }
+
+  function puedeBorrarCartel(cartel) {
+    if (cartel._local) return true;
+    if (cartel.id && String(cartel.id).startsWith('demo-')) return true;
+    return Boolean(obtenerTokenSesionActual());
+  }
+
   function pintarCarteles() {
+    const ocultos = new Set(leerJSONStorage(CLAVE_OCULTOS, []));
+    const visibles = cartelesActuales.filter(c => !ocultos.has(String(c.id || '')));
     const filtrados = filtroActual === 'todos'
-      ? cartelesActuales
-      : cartelesActuales.filter(c => c.tipo === filtroActual);
+      ? visibles
+      : visibles.filter(c => c.tipo === filtroActual);
 
     if (!filtrados.length) {
       grid.innerHTML = '<div class="vacio" style="grid-column:1/-1">No hay pergaminos en esta categoría ahora mismo. ¡Sé el primero en clavar el tuyo!</div>';
       return;
     }
 
-    grid.innerHTML = filtrados.map(c => `
-      <article class="cartel-pergamino">
-        <span class="cartel-tipo ${c.tipo === 'master' ? 'master' : 'jugadores'}">
-          ${c.tipo === 'master' ? '🧙‍♂️ Busco Máster' : '⚔️ Busco Jugadores'}
-        </span>
-        <h3 class="cartel-titulo">${escapar(c.titulo)}</h3>
-        <div class="cartel-meta">🎲 ${escapar(c.sistema)} · ${escapar(c.modalidad)}</div>
-        <p class="cartel-desc">${escapar(c.desc)}</p>
-        <div class="cartel-pie">
-          <span>💬 ${escapar(c.contacto)}</span>
-          <span>${escapar(c.fecha || 'Reciente')}</span>
-        </div>
-      </article>
-    `).join('');
+    grid.innerHTML = filtrados.map(c => {
+      const idEsc = escapar(c.id || '');
+      const tipoClase = c.tipo === 'master' ? 'master' : 'jugadores';
+      const tipoTexto = c.tipo === 'master' ? '🧙‍♂️ Busco Máster' : '⚔️ Busco Jugadores';
+      const btnBorrar = puedeBorrarCartel(c)
+        ? `<button type="button" class="cartel-borrar" data-borrar="${idEsc}" title="Quitar cartel del tablón" aria-label="Quitar cartel del tablón">🗑 Quitar</button>`
+        : '';
+
+      return `
+        <article class="cartel-pergamino" data-id="${idEsc}">
+          <div class="cartel-top">
+            <span class="cartel-tipo ${tipoClase}">${tipoTexto}</span>
+            ${btnBorrar}
+          </div>
+          <h3 class="cartel-titulo">${escapar(c.titulo)}</h3>
+          <div class="cartel-meta">🎲 ${escapar(c.sistema)} · ${escapar(c.modalidad)}</div>
+          <p class="cartel-desc">${escapar(c.desc)}</p>
+          <div class="cartel-pie">
+            <span>💬 ${escapar(c.contacto)}</span>
+            <span>${escapar(c.fecha || 'Reciente')}</span>
+          </div>
+        </article>
+      `;
+    }).join('');
   }
 
   async function cargarCarteles() {
-    const locales = JSON.parse(localStorage.getItem('svj_carteles_locales') || '[]');
+    const locales = leerJSONStorage(CLAVE_LOCALES, []).map((c, i) => ({
+      ...c,
+      id: c.id || `local-${i}-${Date.now()}`,
+      _local: true
+    }));
+
     try {
       let res = await fetch(`./datos/tablon.json?t=${Math.floor(Date.now() / 60000)}`);
       if (!res.ok) res = await fetch(TABLON_ENDPOINT);
       if (!res.ok) throw new Error('Sin datos');
       const data = await res.json();
-      cartelesActuales = Array.isArray(data.carteles) && data.carteles.length
-        ? data.carteles
-        : [...locales, ...CARTELES_EJEMPLO];
+      const remotos = Array.isArray(data.carteles) ? data.carteles : [];
+      cartelesActuales = remotos.length ? [...locales, ...remotos] : [...locales, ...CARTELES_EJEMPLO];
     } catch (_) {
       cartelesActuales = [...locales, ...CARTELES_EJEMPLO];
     }
     pintarCarteles();
   }
+
+  async function eliminarCartel(id) {
+    if (!id) return;
+    const objetivo = cartelesActuales.find(c => String(c.id) === String(id));
+    if (!objetivo) return;
+
+    if (!confirm(`¿Quitar el cartel "${objetivo.titulo || 'sin título'}" del tablón?`)) return;
+
+    estado.textContent = 'Retirando pergamino...';
+
+    if (objetivo._local) {
+      const locales = leerJSONStorage(CLAVE_LOCALES, []).filter(c => String(c.id) !== String(id));
+      guardarJSONStorage(CLAVE_LOCALES, locales);
+      cartelesActuales = cartelesActuales.filter(c => String(c.id) !== String(id));
+      pintarCarteles();
+      estado.textContent = '🗑 Cartel local eliminado.';
+      return;
+    }
+
+    if (String(id).startsWith('demo-')) {
+      const ocultos = new Set(leerJSONStorage(CLAVE_OCULTOS, []));
+      ocultos.add(String(id));
+      guardarJSONStorage(CLAVE_OCULTOS, Array.from(ocultos));
+      pintarCarteles();
+      estado.textContent = '🗑 Cartel de ejemplo ocultado en este navegador.';
+      return;
+    }
+
+    const token = obtenerTokenSesionActual();
+    const headers = {
+      'Content-Type': 'application/json',
+      ...(token ? { 'Authorization': 'Bearer ' + token } : {})
+    };
+
+    try {
+      let res = await fetch(`${TABLON_ENDPOINT}/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers
+      });
+      if (!res.ok && res.status === 405) {
+        res = await fetch(TABLON_ENDPOINT, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ action: 'delete', id })
+        });
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      cartelesActuales = cartelesActuales.filter(c => String(c.id) !== String(id));
+      const ocultos = new Set(leerJSONStorage(CLAVE_OCULTOS, []));
+      ocultos.delete(String(id));
+      guardarJSONStorage(CLAVE_OCULTOS, Array.from(ocultos));
+      pintarCarteles();
+      estado.textContent = '🗑 Cartel eliminado del tablón.';
+    } catch (err) {
+      // Si no hay permiso/backend disponible para borrar remoto, lo ocultamos localmente como respaldo
+      const ocultos = new Set(leerJSONStorage(CLAVE_OCULTOS, []));
+      ocultos.add(String(id));
+      guardarJSONStorage(CLAVE_OCULTOS, Array.from(ocultos));
+      pintarCarteles();
+      estado.textContent = '⚠️ No se pudo borrar en el servidor; se ha ocultado en este navegador.';
+    }
+  }
+
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-borrar]');
+    if (!btn) return;
+    eliminarCartel(btn.getAttribute('data-borrar'));
+  });
 
   document.querySelectorAll('.filtro-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -634,13 +745,15 @@ cargarMiscelaneas();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const nuevoCartel = {
+      id: 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
       tipo: document.getElementById('cartelTipo').value,
       sistema: document.getElementById('cartelSistema').value.trim(),
       titulo: document.getElementById('cartelTitulo').value.trim(),
       modalidad: document.getElementById('cartelModalidad').value.trim(),
       desc: document.getElementById('cartelDesc').value.trim(),
       contacto: document.getElementById('cartelContacto').value.trim(),
-      fecha: 'Hoy'
+      fecha: 'Hoy',
+      _local: true
     };
 
     estado.textContent = 'Clavando pergamino...';
@@ -659,9 +772,9 @@ cargarMiscelaneas();
       await cargarCarteles();
       estado.textContent = '✅ ¡Cartel clavado en el tablón para toda la comunidad!';
     } catch (_) {
-      const locales = JSON.parse(localStorage.getItem('svj_carteles_locales') || '[]');
+      const locales = leerJSONStorage(CLAVE_LOCALES, []);
       locales.unshift(nuevoCartel);
-      localStorage.setItem('svj_carteles_locales', JSON.stringify(locales));
+      guardarJSONStorage(CLAVE_LOCALES, locales);
       cartelesActuales.unshift(nuevoCartel);
       pintarCarteles();
       estado.textContent = '✅ ¡Cartel clavado en el tablón!';
