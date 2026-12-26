@@ -1,5 +1,5 @@
 {
-  "actualizado": "24/12/2026, 22:30:40",
+  "actualizado": "26/12/2026, 8:00:20",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-24T20:20:30Z",
+      "lastUpdated": "2026-12-26T05:20:26Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -87,7 +87,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-24T20:20:30Z",
+      "lastUpdated": "2026-12-26T05:20:27Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -148,7 +148,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-24T20:20:30Z",
+      "lastUpdated": "2026-12-26T05:20:26Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -207,7 +207,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-24T20:20:30Z",
+      "lastUpdated": "2026-12-26T05:20:26Z",
       "homeTeam": {
         "id": 80,
         "name": "RCD Espanyol de Barcelona",
@@ -241,27 +241,27 @@
     }
   ],
   "cuponazo": {
-    "numero": "34930",
-    "serie": "034",
+    "numero": "13538",
+    "serie": "094",
     "reintegros": [
       "2",
       "6"
     ],
-    "fechaSorteo": "2026-12-18"
+    "fechaSorteo": "2026-12-25"
   },
-  "santoral": "San Delfín",
+  "santoral": "San Esteban",
   "santoralObj": {
-    "texto": "San Delfín",
-    "fecha": "2026-12-24"
+    "texto": "San Esteban",
+    "fecha": "2026-12-26"
   },
-  "fraseMotivadora": "\"The Lack Of Money Is The Root Of All Evil.\" — Mark Twain",
+  "fraseMotivadora": "\"Travel brings power and love back into your life.\" — Rumi",
   "fraseMotivadoraObj": {
-    "texto": "\"The Lack Of Money Is The Root Of All Evil.\" — Mark Twain",
-    "fecha": "2026-12-24"
+    "texto": "\"Travel brings power and love back into your life.\" — Rumi",
+    "fecha": "2026-12-26"
   },
-  "chisteDia": "¿Qué es el hardware? — El que recibe los golpes cuando falla el software.",
+  "chisteDia": "¿Por qué C consigue todas las chicas y Java no tiene ninguna? — Porque C no las trata como objetos.",
   "chisteDiaObj": {
-    "texto": "¿Qué es el hardware? — El que recibe los golpes cuando falla el software.",
-    "fecha": "2026-12-24"
+    "texto": "¿Por qué C consigue todas las chicas y Java no tiene ninguna? — Porque C no las trata como objetos.",
+    "fecha": "2026-12-26"
   }
 }
