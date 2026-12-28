@@ -1,5 +1,5 @@
 {
-  "actualizado": "27/12/2026, 8:00:19",
+  "actualizado": "28/12/2026, 8:00:20",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-27T05:20:27Z",
+      "lastUpdated": "2026-12-28T05:20:29Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -87,7 +87,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-27T05:20:27Z",
+      "lastUpdated": "2026-12-28T05:20:29Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -148,7 +148,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-27T05:20:27Z",
+      "lastUpdated": "2026-12-28T05:20:29Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -207,7 +207,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-27T05:20:27Z",
+      "lastUpdated": "2026-12-28T05:20:29Z",
       "homeTeam": {
         "id": 80,
         "name": "RCD Espanyol de Barcelona",
@@ -249,19 +249,19 @@
     ],
     "fechaSorteo": "2026-12-25"
   },
-  "santoral": "San Juan",
+  "santoral": "San Teonas",
   "santoralObj": {
-    "texto": "San Juan",
-    "fecha": "2026-12-27"
+    "texto": "San Teonas",
+    "fecha": "2026-12-28"
   },
-  "fraseMotivadora": "\"Drag Your Thoughts Away From Your Troubles... By The Ears, By The Heels, Or Any Other Way You Can Manage It.\" — Mark Twain",
+  "fraseMotivadora": "\"The best deed of a great man is to forgive and forget.\" — Ali ibn Abi Talib (R.A)",
   "fraseMotivadoraObj": {
-    "texto": "\"Drag Your Thoughts Away From Your Troubles... By The Ears, By The Heels, Or Any Other Way You Can Manage It.\" — Mark Twain",
-    "fecha": "2026-12-27"
+    "texto": "\"The best deed of a great man is to forgive and forget.\" — Ali ibn Abi Talib (R.A)",
+    "fecha": "2026-12-28"
   },
-  "chisteDia": "¿Qué es un terapeuta? — 1024 Gigapeutas",
+  "chisteDia": "¿Por qué C consigue todas las chicas y Java no tiene ninguna? — Porque C no las trata como objetos.",
   "chisteDiaObj": {
-    "texto": "¿Qué es un terapeuta? — 1024 Gigapeutas",
-    "fecha": "2026-12-27"
+    "texto": "¿Por qué C consigue todas las chicas y Java no tiene ninguna? — Porque C no las trata como objetos.",
+    "fecha": "2026-12-28"
   }
 }
