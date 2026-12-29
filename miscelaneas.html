@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Misceláneas de la taberna: santoral semanal, fiestas patronales, frase motivadora, chiste del día, Cuponazo de la ONCE, próximos partidos del Sevilla FC y Real Betis, acertijo semanal, minijuego de los Reyes Magos y tablón de búsqueda de jugadores y másteres.">
+<meta name="description" content="Misceláneas de la taberna: santoral semanal, fiestas patronales, frase motivadora, chiste del día, efemérides, el tiempo en Sevilla, menú rolero, generador de nombres, encuesta semanal, Cuponazo de la ONCE, próximos partidos del Sevilla FC y Real Betis, acertijo semanal, minijuego de los Reyes Magos y tablón de búsqueda de jugadores y másteres.">
 <title>MISCELÁNEAS | SI VIERNES, JUEGAS</title>
 <link rel="icon" type="image/png" href="favicon.png">
 
@@ -45,6 +45,7 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .misc-badge{display:inline-block;background:var(--rojo);color:#fff;padding:6px 11px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;align-self:flex-start;margin-bottom:14px}
 .misc-badge.verde{background:#2d5a36}
 .misc-badge.dorado{background:#65502f;color:#f3e5ab}
+.misc-badge.azul{background:#23475c;color:#d6edf8}
 .misc-card h2{font-family:Cinzel,serif;color:var(--dorado);font-size:21px;margin-bottom:18px;border-bottom:1px solid #332a1e;padding-bottom:12px}
 
 .santoral-lista{list-style:none;display:flex;flex-direction:column;gap:12px}
@@ -57,6 +58,7 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .diario-extras{margin-top:16px;padding-top:16px;border-top:1px solid #332a1e;display:flex;flex-direction:column;gap:12px}
 .diario-bloque{background:#100e0c;border:1px solid #2e261c;border-left:4px solid #65502f;padding:12px 14px}
 .diario-bloque.chiste{border-left-color:var(--rojo)}
+.diario-bloque.menu{border-left-color:#2d5a36}
 .diario-etiqueta{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--dorado);font-weight:700;margin-bottom:6px}
 .diario-texto{font-size:13px;color:#e8e1d5;line-height:1.6;white-space:pre-line}
 
@@ -85,6 +87,33 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .btn-secundario{background:#241e17;color:var(--dorado);border:1px solid var(--dorado);padding:9px 15px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s}
 .btn-secundario:hover:not(:disabled){background:var(--dorado);color:#111}
 .btn-secundario:disabled{opacity:.75;cursor:default}
+
+/* NUEVOS MÓDULOS: EFEMÉRIDES, TIEMPO, GENERADOR, ENCUESTA */
+.efem-lista{list-style:none;display:flex;flex-direction:column;gap:10px}
+.efem-item{background:#100e0c;border:1px solid #2e261c;border-left:3px solid var(--dorado);padding:11px 13px;font-size:13px;line-height:1.55;color:#e8e1d5}
+.efem-anio{font-family:Cinzel,serif;color:var(--dorado);font-weight:700;margin-right:6px}
+
+.tiempo-caja{background:linear-gradient(145deg,#121a1f,#0d0c0a);border:1px solid #2b495c;padding:20px;display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.tiempo-icono{font-size:44px;line-height:1;flex-shrink:0}
+.tiempo-datos{flex:1}
+.tiempo-temp{font-family:Cinzel,serif;font-size:32px;font-weight:700;color:#fff}
+.tiempo-desc{font-size:13px;color:#b8d7e8;margin-top:4px}
+.tiempo-meta{font-size:11px;color:#8fa6b3;margin-top:6px;text-transform:uppercase;letter-spacing:0.8px}
+.tiempo-consejo{background:#100e0c;border:1px solid #2e261c;border-left:4px solid #2b495c;padding:12px 14px;font-size:13px;color:#e8e1d5;line-height:1.6;font-style:italic}
+
+.gen-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.gen-resultado{background:#100e0c;border:1px solid #3d3122;padding:18px;min-height:92px;display:flex;flex-direction:column;justify-content:center;margin-bottom:14px}
+.gen-etiqueta{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--dorado);margin-bottom:6px;font-weight:700}
+.gen-texto{font-family:Cinzel,serif;font-size:16px;color:#fff;line-height:1.5}
+
+.encuesta-pregunta{font-size:15px;color:#f3e5ab;font-weight:500;line-height:1.55;margin-bottom:14px}
+.encuesta-opciones{display:flex;flex-direction:column;gap:10px}
+.encuesta-btn{width:100%;text-align:left;background:#100e0c;color:#e8e1d5;border:1px solid #393126;padding:11px 14px;font-size:13px;cursor:pointer;position:relative;overflow:hidden;transition:.2s}
+.encuesta-btn:hover:not(:disabled){border-color:var(--dorado);background:#1b1610}
+.encuesta-btn:disabled{cursor:default}
+.encuesta-barra{position:absolute;left:0;top:0;bottom:0;background:rgba(197,164,94,.22);z-index:0;transition:width .4s ease}
+.encuesta-fila{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px}
+.encuesta-nota{font-size:12px;color:#aaa;margin-top:12px;line-height:1.5}
 
 /* SECCIÓN MINIJUEGO EN MISCELÁNEAS */
 .juego-seccion{max-width:1280px;margin:48px auto 0;background:var(--panel);border:2px solid var(--dorado);padding:28px;box-shadow:0 12px 32px rgba(0,0,0,.55)}
@@ -196,10 +225,11 @@ body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#16241
 
 <main>
   <h1 class="titulo">MISCELÁNEAS DE LA TABERNA</h1>
-  <p class="descripcion">Actualidad automática de nuestra tierra: santoral semanal y fiestas patronales, frase y chiste del día, el Cuponazo de la ONCE del viernes, la agenda del Sevilla FC y del Real Betis, el acertijo semanal, nuestro minijuego de los Reyes Magos y el tablón de búsqueda de grupo.</p>
+  <p class="descripcion">Actualidad automática de nuestra tierra: santoral semanal y fiestas patronales, frase y chiste del día, menú rolero, efemérides, el tiempo en Sevilla, el Cuponazo de la ONCE, la agenda del Sevilla FC y del Real Betis, generador de nombres, encuesta semanal, el acertijo, nuestro minijuego y el tablón de búsqueda de grupo.</p>
   <p class="actualizado-info" id="estadoActualizacion">Consultando pergaminos automáticos...</p>
 
   <div class="misc-grid">
+    <!-- 1. SANTORAL + FRASE + CHISTE + MENÚ -->
     <article class="misc-card">
       <span class="misc-badge dorado">Calendario</span>
       <h2>SANTORAL Y FIESTAS PATRONALES</h2>
@@ -215,9 +245,14 @@ body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#16241
           <div class="diario-etiqueta">😄 Chiste del día</div>
           <div class="diario-texto" id="textoChisteDia">Cargando chiste del día...</div>
         </div>
+        <div class="diario-bloque menu">
+          <div class="diario-etiqueta">🍺 Especial del tabernero hoy</div>
+          <div class="diario-texto" id="textoMenuDia">Preparando la mesa...</div>
+        </div>
       </div>
     </article>
 
+    <!-- 2. CUPONAZO -->
     <article class="misc-card">
       <span class="misc-badge verde">Sorteo del Viernes</span>
       <h2>CUPONAZO DE LA ONCE</h2>
@@ -226,6 +261,7 @@ body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#16241
       </div>
     </article>
 
+    <!-- 3. FÚTBOL -->
     <article class="misc-card">
       <span class="misc-badge">Fútbol Sevillano</span>
       <h2>SEVILLA FC Y REAL BETIS</h2>
@@ -234,6 +270,7 @@ body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#16241
       </div>
     </article>
 
+    <!-- 4. ACERTIJO -->
     <article class="misc-card">
       <span class="misc-badge dorado">Desafío Semanal</span>
       <h2>EL ACERTIJO DEL TABERNERO</h2>
@@ -247,6 +284,49 @@ body.navidad #svj-tavern-widget{background:linear-gradient(135deg,#2b1313,#16241
         <div class="reto-respuesta" id="retoRespuesta"></div>
       </div>
       <p style="font-size:13px;color:#aaa;line-height:1.6;margin-top:auto">Cada lunes aparece un nuevo enigma sobre rol, fantasía o lógica en la taberna. Pon a prueba tu ingenio antes de abrir la solución.</p>
+    </article>
+
+    <!-- 5. NUEVO: EL TIEMPO EN SEVILLA -->
+    <article class="misc-card">
+      <span class="misc-badge azul">Clima Local</span>
+      <h2>EL TIEMPO EN SEVILLA</h2>
+      <div id="bloqueTiempo">
+        <div class="vacio">Mirando al cielo desde la torre...</div>
+      </div>
+    </article>
+
+    <!-- 6. NUEVO: EFEMÉRIDES DIARIAS -->
+    <article class="misc-card">
+      <span class="misc-badge dorado">Un día como hoy</span>
+      <h2>EFEMÉRIDES DEL DÍA</h2>
+      <div id="bloqueEfemerides">
+        <div class="vacio">Revisando las crónicas históricas...</div>
+      </div>
+    </article>
+
+    <!-- 7. NUEVO: GENERADOR DE NOMBRES Y GANCHOS -->
+    <article class="misc-card">
+      <span class="misc-badge">Inspiración Rolera</span>
+      <h2>GENERADOR DE LA TABERNA</h2>
+      <div class="gen-tabs">
+        <button type="button" class="btn-secundario" id="btnGenPj">🧝‍♂️ Personaje</button>
+        <button type="button" class="btn-secundario" id="btnGenTaberna">🍺 Taberna</button>
+        <button type="button" class="btn-secundario" id="btnGenGancho">📜 Gancho</button>
+      </div>
+      <div class="gen-resultado">
+        <div class="gen-etiqueta" id="genEtiqueta">Pulsa un botón</div>
+        <div class="gen-texto" id="genTexto">¿Necesitas un nombre rápido o una chispa para tu próxima partida?</div>
+      </div>
+      <p style="font-size:13px;color:#aaa;line-height:1.6;margin-top:auto">Genera nombres de personajes de fantasía, posadas o semillas de aventura al instante.</p>
+    </article>
+
+    <!-- 8. NUEVO: ENCUESTA SEMANAL -->
+    <article class="misc-card">
+      <span class="misc-badge verde">Voz de la Comunidad</span>
+      <h2>ENCUESTA SEMANAL</h2>
+      <p class="encuesta-pregunta" id="encuestaPregunta">Cargando pregunta...</p>
+      <div class="encuesta-opciones" id="encuestaOpciones"></div>
+      <p class="encuesta-nota" id="encuestaNota">Cada lunes cambia la pregunta de la taberna.</p>
     </article>
   </div>
 
@@ -494,10 +574,26 @@ async function obtenerDiarioAutomatico(datosServidor = {}) {
   return resultado;
 }
 
+function obtenerMenuTabernaHoy() {
+  const menus = [
+    'Estofado de jabalí con romero y jarra de hidromiel especiada.',
+    'Hogaza de pan de lembas recién horneada con té de hierbas élficas.',
+    'Cerveza de mantequilla bien espumosa y empanada de carne del camino.',
+    'Sopa caliente de hongos del bosque oscuro con queso curado de enano.',
+    'Costillas a la brasa con salsa de bayas rojas y vino tinto de Luthadel.',
+    'Trucha ahumada del río Anduin con patatas asadas y sidra dorada.',
+    'Pastel de carne al estilo de la Comarca con cerveza negra de la posada.'
+  ];
+  const hoy = new Date();
+  const diaDelAnio = Math.floor((hoy - new Date(hoy.getFullYear(), 0, 0)) / 86400000);
+  return menus[diaDelAnio % menus.length];
+}
+
 async function pintarDiario(datos) {
   const diario = await obtenerDiarioAutomatico(datos);
   document.getElementById('textoFraseDia').textContent = diario.frase;
   document.getElementById('textoChisteDia').textContent = diario.chiste;
+  document.getElementById('textoMenuDia').textContent = obtenerMenuTabernaHoy();
 }
 
 function pintarCuponazo(cupon) {
@@ -570,6 +666,219 @@ async function cargarMiscelaneas() {
 }
 
 cargarMiscelaneas();
+</script>
+
+<!-- NUEVO: EL TIEMPO EN SEVILLA (Open-Meteo) -->
+<script>
+(async function cargarTiempoSevilla() {
+  const cont = document.getElementById('bloqueTiempo');
+  if (!cont) return;
+
+  function describirWMO(code) {
+    if (code === 0) return { texto: 'Cielo despejado', icono: '☀️' };
+    if (code <= 3) return { texto: 'Parcialmente nublado', icono: '⛅' };
+    if (code <= 48) return { texto: 'Niebla en el camino', icono: '🌫️' };
+    if (code <= 67) return { texto: 'Lluvia', icono: '🌧️' };
+    if (code <= 77) return { texto: 'Nieve', icono: '❄️' };
+    if (code <= 82) return { texto: 'Chubascos', icono: '🌦️' };
+    if (code >= 95) return { texto: 'Tormenta', icono: '⛈️' };
+    return { texto: 'Variable', icono: '🌤️' };
+  }
+
+  function consejoRolero(temp, code) {
+    if (code >= 51) return 'Llueve ahí fuera: día perfecto para cerrar las contraventanas, encender la chimenea y sacar los dados.';
+    if (temp >= 30) return 'Calor digno del desierto de Anauro: mejor quedarse en la taberna con algo bien frío.';
+    if (temp <= 10) return 'Refresca en las calles de Sevilla: buena ocasión para una capa gruesa o una partida de rol bajo techo.';
+    return 'Buen tiempo para viajar por el camino real... aunque una partida en la taberna siempre apetece.';
+  }
+
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=37.3886&longitude=-5.9823&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FMadrid&forecast_days=1';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Sin datos');
+    const data = await res.json();
+
+    const temp = Math.round(data.current.temperature_2m);
+    const code = data.current.weather_code;
+    const viento = Math.round(data.current.wind_speed_10m);
+    const max = Math.round(data.daily.temperature_2m_max[0]);
+    const min = Math.round(data.daily.temperature_2m_min[0]);
+    const info = describirWMO(code);
+
+    cont.innerHTML = `
+      <div class="tiempo-caja">
+        <div class="tiempo-icono" aria-hidden="true">${info.icono}</div>
+        <div class="tiempo-datos">
+          <div class="tiempo-temp">${temp}°C</div>
+          <div class="tiempo-desc">${escapar(info.texto)} · Sevilla</div>
+          <div class="tiempo-meta">Máx ${max}° · Mín ${min}° · Viento ${viento} km/h</div>
+        </div>
+      </div>
+      <div class="tiempo-consejo">«${escapar(consejoRolero(temp, code))}»</div>
+    `;
+  } catch {
+    cont.innerHTML = '<div class="vacio">No se pudo consultar el clima de Sevilla en este momento.</div>';
+  }
+})();
+</script>
+
+<!-- NUEVO: EFEMÉRIDES DEL DÍA (Wikipedia en español) -->
+<script>
+(async function cargarEfemerides() {
+  const cont = document.getElementById('bloqueEfemerides');
+  if (!cont) return;
+
+  const hoy = new Date();
+  const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+  const dd = String(hoy.getDate()).padStart(2, '0');
+  const CACHE_KEY = `svj_efem_${mm}_${dd}`;
+
+  function pintar(lista) {
+    if (!Array.isArray(lista) || !lista.length) {
+      cont.innerHTML = '<div class="vacio">No hay efemérides disponibles hoy.</div>';
+      return;
+    }
+    cont.innerHTML = `<ul class="efem-lista">${lista.map(item => `
+      <li class="efem-item"><span class="efem-anio">${escapar(item.year)}:</span>${escapar(item.text)}</li>
+    `).join('')}</ul>`;
+  }
+
+  try {
+    const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (Array.isArray(cache) && cache.length) {
+      pintar(cache);
+      return;
+    }
+  } catch {}
+
+  try {
+    const res = await fetch(`https://es.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`);
+    if (!res.ok) throw new Error('Error Wikipedia');
+    const data = await res.json();
+    const eventos = Array.isArray(data.events) ? data.events.slice(0, 4).map(ev => ({
+      year: ev.year,
+      text: ev.text
+    })) : [];
+    if (eventos.length) {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(eventos)); } catch {}
+    }
+    pintar(eventos);
+  } catch {
+    cont.innerHTML = '<div class="vacio">No se pudieron cargar las efemérides de hoy.</div>';
+  }
+})();
+</script>
+
+<!-- NUEVO: GENERADOR DE NOMBRES Y GANCHOS -->
+<script>
+(function(){
+  const nombres = ['Aldric', 'Lyra', 'Thoren', 'Seraphina', 'Kael', 'Mireya', 'Garrick', 'Nyx', 'Elandra', 'Bram', 'Isolde', 'Dorian', 'Vespera', 'Orin'];
+  const apellidos = ['Vientonorte', 'Cuervonegro', 'Martillo de Plata', 'Sombrafría', 'Piedraalta', 'Luzdebruma', 'Hojafirme', 'Ceniza', 'Rojoalba', 'Escudohierro'];
+  const razas = ['Humano', 'Elfo', 'Enano', 'Mediano', 'Semielfo', 'Gnomo', 'Tiefling'];
+  const clases = ['guerrero', 'pícaro', 'mago', 'clérigo', 'explorador', 'bardo', 'paladín', 'brujo'];
+
+  const tabAdj = ['El Cuervo', 'La Jarra', 'El Dado', 'El Dragón', 'La Espada', 'El Gato', 'La Luna', 'El Barril'];
+  const tabNom = ['Tuerto', 'Oxidado', 'Errante', 'Dormido', 'Roto', 'Plateado', 'Borroso', 'Afortunado'];
+
+  const ganchos = [
+    'Un mapa arrugado aparece cosido en el forro de la capa de un cliente que acaba de huir sin pagar.',
+    'Las campanas de la vieja abadía han empezado a sonar solas a medianoche tras diez años en silencio.',
+    'Un mercader ofrece el triple de su peso en oro por recuperar un reloj de arena que corre al revés.',
+    'En el tablón del pueblo alguien ha clavado un cartel de "Se busca" con el retrato de uno de los personajes.',
+    'Una caravana enana llega sin mercancía y con una sola advertencia: no cavéis bajo el pozo norte.',
+    'Un bardo amnésico tararea una canción prohibida que hace que las cerraduras se abran solas.'
+  ];
+
+  const azar = arr => arr[Math.floor(Math.random() * arr.length)];
+  const etiquetaEl = document.getElementById('genEtiqueta');
+  const textoEl = document.getElementById('genTexto');
+
+  document.getElementById('btnGenPj')?.addEventListener('click', () => {
+    etiquetaEl.textContent = '🧝‍♂️ Personaje de fantasía';
+    textoEl.textContent = `${azar(nombres)} ${azar(apellidos)} — ${azar(razas)} ${azar(clases)}`;
+  });
+  document.getElementById('btnGenTaberna')?.addEventListener('click', () => {
+    etiquetaEl.textContent = '🍺 Nombre de taberna';
+    textoEl.textContent = `«${azar(tabAdj)} ${azar(tabNom)}»`;
+  });
+  document.getElementById('btnGenGancho')?.addEventListener('click', () => {
+    etiquetaEl.textContent = '📜 Gancho de aventura';
+    textoEl.textContent = azar(ganchos);
+  });
+})();
+</script>
+
+<!-- NUEVO: ENCUESTA SEMANAL -->
+<script>
+(function(){
+  const ENCUESTAS = [
+    {
+      pregunta: '¿Qué prefieres para una noche de viernes?',
+      opciones: ['Campaña larga con trama épica', 'One-shot rápido y autoconclusivo', 'Juegos de mesa variados']
+    },
+    {
+      pregunta: 'Cuando juegas a rol, ¿qué papel sueles elegir?',
+      opciones: ['Combate y vanguardia', 'Magia o soporte', 'Sigilo, labia y resolver enigmas', 'Suelo ser el Máster']
+    },
+    {
+      pregunta: '¿Qué ambientación te tira más ahora mismo?',
+      opciones: ['Fantasía medieval clásica', 'Terror e investigación', 'Ciencia ficción / Cyberpunk', 'Misterio ochentero']
+    }
+  ];
+
+  const hoy = new Date();
+  const inicioAnio = new Date(hoy.getFullYear(), 0, 1);
+  const semana = Math.floor(((hoy - inicioAnio) / 86400000 + inicioAnio.getDay() + 1) / 7);
+  const actual = ENCUESTAS[semana % ENCUESTAS.length];
+
+  const CLAVE_VOTO = `svj_encuesta_${hoy.getFullYear()}_${semana}`;
+  const pregEl = document.getElementById('encuestaPregunta');
+  const opsEl = document.getElementById('encuestaOpciones');
+  const notaEl = document.getElementById('encuestaNota');
+  if (!pregEl || !opsEl) return;
+
+  pregEl.textContent = actual.pregunta;
+
+  function obtenerResultados() {
+    // Base simulada estable para que se vea viva antes de conectar a Worker si algún día quieres
+    const base = actual.opciones.map((_, i) => 4 + ((semana + i * 3) % 7));
+    const voto = localStorage.getItem(CLAVE_VOTO);
+    if (voto !== null) base[Number(voto)] = (base[Number(voto)] || 0) + 1;
+    return { base, voto: voto !== null ? Number(voto) : null };
+  }
+
+  function pintar() {
+    const { base, voto } = obtenerResultados();
+    const total = base.reduce((a, b) => a + b, 0) || 1;
+    const yaVoto = voto !== null;
+
+    opsEl.innerHTML = actual.opciones.map((texto, idx) => {
+      const pct = Math.round((base[idx] / total) * 100);
+      return `
+        <button type="button" class="encuesta-btn" data-idx="${idx}" ${yaVoto ? 'disabled' : ''}>
+          <span class="encuesta-barra" style="width:${yaVoto ? pct : 0}%"></span>
+          <span class="encuesta-fila">
+            <span>${voto === idx ? '✅ ' : ''}${escapar(texto)}</span>
+            <strong>${yaVoto ? pct + '%' : ''}</strong>
+          </span>
+        </button>
+      `;
+    }).join('');
+
+    notaEl.textContent = yaVoto
+      ? '¡Gracias por votar! Tu elección ha quedado anotada esta semana.'
+      : 'Pulsa una opción para ver cómo va la encuesta de la taberna.';
+  }
+
+  opsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.encuesta-btn');
+    if (!btn || localStorage.getItem(CLAVE_VOTO) !== null) return;
+    localStorage.setItem(CLAVE_VOTO, btn.dataset.idx);
+    pintar();
+  });
+
+  pintar();
+})();
 </script>
 
 <script>
