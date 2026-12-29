@@ -1,0 +1,53 @@
+SI VIEЯRNES, JUEGAS — PRIMERA ENTREGA
+Fecha: 12/12/2026
+
+CONTENIDO
+- index.html: portada renovada, tablón principal, registro nuevo por correo/contraseña, acceso de miembros antiguos por código, contadores y contenido público.
+- siviernesjuegas-api.js: Worker de API actualizado. Añade registro/login, recuperación de contraseña, sesiones compatibles, directorio público con consentimiento, contadores y API del tablón. Conserva los perfiles y archivos existentes.
+- siviernesjuegas-diario.js: Worker independiente de datos diarios/tablón antiguo, actualizado para exigir una sesión válida al publicar desde su endpoint antiguo.
+- partidas-de-rol-en-sevilla.html, buscar-jugadores-de-rol.html, partidas-de-rol-online.html: páginas SEO de entrada.
+- partidas.html, jugadores.html, eventos.html, noticias.html: páginas públicas de contenido.
+- normas.html: normas básicas de convivencia y contacto para moderación.
+- sitemap.xml y robots.txt: rastreo e indexación.
+
+ORDEN DE PUBLICACIÓN
+1. Haz una copia de seguridad del Worker actual siviernesjuegas-api y del index.html publicado.
+2. En Cloudflare, abre el Worker siviernesjuegas-api y conserva sus bindings actuales con estos nombres exactos: db, ARCHIVOS y SVJ-KV. No borres ni recrees D1, R2 o KV.
+3. Configura en Variables y Secrets del Worker:
+   - RESEND_API_KEY: como SECRET, con la clave API de Resend.
+   - EMAIL_FROM: como variable de texto, con un remitente de tu dominio que ya esté verificado en Resend.
+   Conserva también ADMIN_PASSWORD y los bindings que ya existen.
+4. Publica el contenido de siviernesjuegas-api.js en el Worker siviernesjuegas-api. No lo pegues en el Worker diario.
+5. Publica index.html en la raíz de la web. Sube también todos los HTML auxiliares, normas.html, robots.txt y sitemap.xml a esa misma raíz.
+6. Actualiza el Worker diario siviernesjuegas con siviernesjuegas-diario.js para cerrar su antigua publicación pública directa. Es un Worker distinto de la API.
+7. Prueba primero en una ventana privada: registro nuevo, cierre de sesión, login por correo, recuperación de contraseña, login de miembro antiguo con su código, publicación/eliminación de anuncio y lectura pública.
+
+RECUPERACIÓN POR CORREO
+La recuperación no enviará mensajes hasta configurar RESEND_API_KEY y EMAIL_FROM y verificar el remitente/dominio en Resend. El enlace de recuperación caduca en una hora y solo puede utilizarse una vez.
+
+PRIVACIDAD — IMPORTANTE ANTES DE ABRIR EL DIRECTORIO
+Los perfiles antiguos no se hacen públicos automáticamente. Solo se muestran en el directorio abierto los perfiles nuevos cuyo titular marque expresamente la casilla de visibilidad pública. La política actual seguridad.html debe actualizarse para explicar este consentimiento opcional, qué campos se publican (nombre rolero, ubicación e intereses), cómo retirarlo y cómo solicitar la eliminación. No publiques esta entrega hasta revisar esa política y confirmar que refleja este funcionamiento.
+
+NOTAS TÉCNICAS
+- No se modifica la base de datos ni se elimina información existente. Los perfiles antiguos conservan su _tokenHash y sus archivos.
+- Las cuentas nuevas almacenan el correo y la contraseña de forma privada; la contraseña se deriva con PBKDF2-SHA256 y sal individual. Los endpoints públicos no devuelven credenciales ni hashes.
+- Las colecciones de noticias, actividades, cartelera y galería pasan a tener lectura pública para que el contenido pueda indexarse. La escritura y borrado siguen requiriendo webmaster.
+- Los anuncios del tablón se guardan en la clave KV tablon_carteles ya existente y caducan a los 30 días.
+- El contador de partidas cuenta actividades futuras de tipo “Rol”; el contador de eventos cuenta las demás actividades futuras no históricas.
+- La portada incluye una URL canónica raíz y las nuevas páginas tienen canonical propio. Aún hay que configurar en Cloudflare una redirección 301 de /index.html a / y decidir la política www/no-www; no se ha modificado el Worker que sirve el sitio porque no se ha facilitado su código.
+- Las páginas de noticias/eventos son páginas de listado indexables. Para URLs SEO individuales por cada noticia o evento, y para el resto de rutas dinámicas, hace falta una segunda fase en el Worker que sirve la web.
+
+PRUEBAS REALIZADAS EN ESTA ENTREGA
+- Sintaxis JavaScript de los dos Workers y del JavaScript principal comprobada.
+- Simulación local de registro, login, validación de sesión, perfil público con consentimiento, tablón, edición de perfil y segundo login simultáneo.
+- Revisión de una etiqueta H1 y ausencia de IDs duplicados en las páginas HTML entregadas.
+- No se ha desplegado nada en Cloudflare ni se ha probado contra la base de datos real.
+
+COMPROBACIÓN DEL KV COMPARTIDO
+El Worker de API lee y escribe el tablón en el binding SVJ-KV. El Worker diario conserva su binding KV. Comprueba en Cloudflare que ambos bindings apuntan al MISMO namespace KV que ya contiene la clave tablon_carteles. Si no apuntan al mismo namespace, asigna el namespace existente a SVJ-KV en la API; no crees uno nuevo ni borres el actual.
+
+REDIRECCIONES CANÓNICAS PENDIENTES EN CLOUDFLARE
+Crea Redirect Rules 301 para:
+- https://siviernesjuegas.com/index.html -> https://siviernesjuegas.com/
+- https://www.siviernesjuegas.com/* -> https://siviernesjuegas.com/$1
+Mantén los enlaces internos usando siempre el dominio sin www y las rutas .html que aparecen en sitemap.xml.
