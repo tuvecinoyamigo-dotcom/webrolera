@@ -463,16 +463,19 @@ function escapar(valor = '') {
 
 function obtenerTokenSesionActual() {
   try {
-    const admin = localStorage.getItem('svj_admin_clave');
-    if (admin) return admin;
+    // 1. Primero buscamos el token REAL de la sesión del usuario logueado
     const ses = JSON.parse(localStorage.getItem('svj_sesion') || 'null');
     if (ses && ses.id) {
       const tok = localStorage.getItem('svj_perfil_token_' + ses.id);
       if (tok) return tok;
     }
+    // 2. Si no coincide el ID, buscamos cualquier token de perfil guardado
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.startsWith('svj_perfil_token_')) return localStorage.getItem(k);
+      if (k && k.startsWith('svj_perfil_token_')) {
+        const val = localStorage.getItem(k);
+        if (val) return val;
+      }
     }
   } catch {}
   return '';
@@ -840,7 +843,6 @@ cargarMiscelaneas();
   pregEl.textContent = actual.pregunta;
 
   function obtenerResultados() {
-    // Base simulada estable para que se vea viva antes de conectar a Worker si algún día quieres
     const base = actual.opciones.map((_, i) => 4 + ((semana + i * 3) % 7));
     const voto = localStorage.getItem(CLAVE_VOTO);
     if (voto !== null) base[Number(voto)] = (base[Number(voto)] || 0) + 1;
@@ -939,7 +941,6 @@ cargarMiscelaneas();
 <script>
 (function(){
   const TABLON_ENDPOINT = `${WORKER_MISCELANEAS_URL}/tablon`;
-  const CLAVE_LOCALES = 'svj_carteles_locales';
   const CLAVE_OCULTOS = 'svj_carteles_ocultos';
   const CARTELES_EJEMPLO = [
     {
@@ -987,7 +988,6 @@ cargarMiscelaneas();
   }
 
   function puedeBorrarCartel(cartel) {
-    if (cartel._local) return true;
     if (cartel.id && String(cartel.id).startsWith('demo-')) return true;
     return Boolean(obtenerTokenSesionActual());
   }
@@ -1031,23 +1031,17 @@ cargarMiscelaneas();
   }
 
   async function cargarCarteles() {
-    const locales = leerJSONStorage(CLAVE_LOCALES, []).map((c, i) => ({
-      ...c,
-      id: c.id || `local-${i}-${Date.now()}`,
-      _local: true
-    }));
-
     try {
-      // 1. Leer primero del Worker para ver los carteles en tiempo real (sin caché de GitHub)
+      // 1. Leer siempre primero del Worker en tiempo real (sin mezclar carteles locales)
       let res = await fetch(`${TABLON_ENDPOINT}?t=${Date.now()}`, { cache: 'no-store' });
       // 2. Respaldo: archivo estático de GitHub
       if (!res.ok) res = await fetch(`./datos/tablon.json?t=${Math.floor(Date.now() / 60000)}`);
       if (!res.ok) throw new Error('Sin datos');
       const data = await res.json();
       const remotos = Array.isArray(data.carteles) ? data.carteles : [];
-      cartelesActuales = remotos.length ? [...locales, ...remotos] : [...locales, ...CARTELES_EJEMPLO];
+      cartelesActuales = remotos.length ? remotos : CARTELES_EJEMPLO;
     } catch (_) {
-      cartelesActuales = [...locales, ...CARTELES_EJEMPLO];
+      cartelesActuales = CARTELES_EJEMPLO;
     }
     pintarCarteles();
   }
@@ -1061,15 +1055,6 @@ cargarMiscelaneas();
 
     estado.textContent = 'Retirando pergamino...';
 
-    if (objetivo._local) {
-      const locales = leerJSONStorage(CLAVE_LOCALES, []).filter(c => String(c.id) !== String(id));
-      guardarJSONStorage(CLAVE_LOCALES, locales);
-      cartelesActuales = cartelesActuales.filter(c => String(c.id) !== String(id));
-      pintarCarteles();
-      estado.textContent = '🗑 Cartel local eliminado.';
-      return;
-    }
-
     if (String(id).startsWith('demo-')) {
       const ocultos = new Set(leerJSONStorage(CLAVE_OCULTOS, []));
       ocultos.add(String(id));
@@ -1081,7 +1066,7 @@ cargarMiscelaneas();
 
     const token = obtenerTokenSesionActual();
     if (!token) {
-      estado.textContent = '⚠️ Debes iniciar sesión (o tener clave de admin) para quitar carteles del servidor.';
+      estado.textContent = '⚠️ Debes iniciar sesión para quitar carteles del servidor.';
       return;
     }
 
@@ -1128,10 +1113,6 @@ cargarMiscelaneas();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const token = obtenerTokenSesionActual();
-    if (!token) {
-      estado.textContent = '⚠️ Debes iniciar sesión en tu perfil para clavar un cartel visible para toda la comunidad.';
-      return;
-    }
 
     const nuevoCartel = {
       tipo: document.getElementById('cartelTipo').value,
@@ -1149,7 +1130,7 @@ cargarMiscelaneas();
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + token
+          ...(token ? { 'Authorization': 'Bearer ' + token } : {})
         },
         body: JSON.stringify(nuevoCartel)
       });
