@@ -58,7 +58,7 @@ main{flex:1;padding:60px 8%;background:radial-gradient(ellipse at top,#211b15 0%
 .diario-bloque{background:#100e0c;border:1px solid #2e261c;border-left:4px solid #65502f;padding:12px 14px}
 .diario-bloque.chiste{border-left-color:var(--rojo)}
 .diario-etiqueta{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--dorado);font-weight:700;margin-bottom:6px}
-.diario-texto{font-size:13px;color:#e8e1d5;line-height:1.6}
+.diario-texto{font-size:13px;color:#e8e1d5;line-height:1.6;white-space:pre-line}
 
 .cupon-caja{background:linear-gradient(145deg,#131814,#0d0c0a);border:1px solid #2d5a36;padding:24px 18px;text-align:center;margin-bottom:16px}
 .cupon-etiqueta{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#9fc9a7;margin-bottom:10px}
@@ -418,9 +418,86 @@ function pintarSantoral(datos) {
   }
 }
 
-function pintarDiario(datos) {
-  document.getElementById('textoFraseDia').textContent = datos.fraseMotivadora || 'Cada día trae una oportunidad nueva de hacerlo un poco mejor.';
-  document.getElementById('textoChisteDia').textContent = datos.chisteDia || '—¿Cuál es el colmo de un electricista? —No encontrar su corriente.';
+async function obtenerDiarioAutomatico(datosServidor = {}) {
+  const hoyKey = new Date().toISOString().split('T')[0];
+  const CACHE_KEY = 'svj_diario_auto';
+
+  try {
+    const cache = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cache && cache.fecha === hoyKey && cache.frase && cache.chiste) {
+      return cache;
+    }
+  } catch {}
+
+  let frase = datosServidor.fraseMotivadora || '';
+  let chiste = datosServidor.chisteDia || '';
+
+  try {
+    const resChiste = await fetch(
+      'https://v2.jokeapi.dev/joke/Any?lang=es&blacklistFlags=nsfw,racist,sexist,explicit'
+    );
+    if (resChiste.ok) {
+      const data = await resChiste.json();
+      if (!data.error) {
+        chiste = data.type === 'single'
+          ? data.joke
+          : `${data.setup}\n— ${data.delivery}`;
+      }
+    }
+  } catch (e) {
+    console.warn('No se pudo obtener chiste de JokeAPI:', e);
+  }
+
+  if (!frase) {
+    try {
+      const resFrase = await fetch(
+        'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://zenquotes.io/api/today')
+      );
+      if (resFrase.ok) {
+        const dataF = await resFrase.json();
+        if (Array.isArray(dataF) && dataF[0]?.q) {
+          const textoOriginal = dataF[0].q;
+          const autor = dataF[0].a ? ` — ${dataF[0].a}` : '';
+          try {
+            const resTrad = await fetch(
+              `https://api.mymemory.translated.net/get?q=${encodeURIComponent(textoOriginal)}&langpair=en|es`
+            );
+            if (resTrad.ok) {
+              const dataT = await resTrad.json();
+              const traducida = dataT?.responseData?.translatedText;
+              frase = (traducida || textoOriginal) + autor;
+            } else {
+              frase = textoOriginal + autor;
+            }
+          } catch {
+            frase = textoOriginal + autor;
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('No se pudo obtener frase externa:', e);
+    }
+  }
+
+  if (!frase) {
+    frase = 'Cada día trae una oportunidad nueva de hacerlo un poco mejor.';
+  }
+  if (!chiste) {
+    chiste = '—¿Cuál es el colmo de un electricista? —No encontrar su corriente.';
+  }
+
+  const resultado = { fecha: hoyKey, frase, chiste };
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(resultado));
+  } catch {}
+
+  return resultado;
+}
+
+async function pintarDiario(datos) {
+  const diario = await obtenerDiarioAutomatico(datos);
+  document.getElementById('textoFraseDia').textContent = diario.frase;
+  document.getElementById('textoChisteDia').textContent = diario.chiste;
 }
 
 function pintarCuponazo(cupon) {
@@ -718,7 +795,6 @@ cargarMiscelaneas();
       pintarCarteles();
       estado.textContent = '🗑 Cartel eliminado del tablón.';
     } catch (err) {
-      // Si no hay permiso/backend disponible para borrar remoto, lo ocultamos localmente como respaldo
       const ocultos = new Set(leerJSONStorage(CLAVE_OCULTOS, []));
       ocultos.add(String(id));
       guardarJSONStorage(CLAVE_OCULTOS, Array.from(ocultos));
