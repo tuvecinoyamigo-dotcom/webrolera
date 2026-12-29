@@ -1,6 +1,19 @@
 {
   "carteles": [
     {
+      "id": "1798574285653-sr7uh",
+      "tipo": "jugadores",
+      "autorId": "anonimo",
+      "autorNombre": "torrmaster",
+      "sistema": "DARK MAZE",
+      "titulo": "EL TESORO DE LOS 10.000 REYES",
+      "modalidad": "Discord - Cueva del Rol",
+      "desc": "Partida Online para 4 jugadores. Aventuras en Terra  Magna, piratas y gorgonas bajo la atenta mirada de los dioses.",
+      "contacto": "torrmaster",
+      "fecha": "29 dic",
+      "creadoEn": 1798574285653
+    },
+    {
       "id": "1798574227287-8r4o5",
       "tipo": "jugadores",
       "autorId": "anonimo",
