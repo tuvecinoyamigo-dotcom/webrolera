@@ -1038,8 +1038,10 @@ cargarMiscelaneas();
     }));
 
     try {
-      let res = await fetch(`./datos/tablon.json?t=${Math.floor(Date.now() / 60000)}`);
-      if (!res.ok) res = await fetch(TABLON_ENDPOINT);
+      // 1. Leer primero del Worker para ver los carteles en tiempo real (sin caché de GitHub)
+      let res = await fetch(`${TABLON_ENDPOINT}?t=${Date.now()}`, { cache: 'no-store' });
+      // 2. Respaldo: archivo estático de GitHub
+      if (!res.ok) res = await fetch(`./datos/tablon.json?t=${Math.floor(Date.now() / 60000)}`);
       if (!res.ok) throw new Error('Sin datos');
       const data = await res.json();
       const remotos = Array.isArray(data.carteles) ? data.carteles : [];
@@ -1078,37 +1080,33 @@ cargarMiscelaneas();
     }
 
     const token = obtenerTokenSesionActual();
-    const headers = {
-      'Content-Type': 'application/json',
-      ...(token ? { 'Authorization': 'Bearer ' + token } : {})
-    };
+    if (!token) {
+      estado.textContent = '⚠️ Debes iniciar sesión (o tener clave de admin) para quitar carteles del servidor.';
+      return;
+    }
 
     try {
-      let res = await fetch(`${TABLON_ENDPOINT}/${encodeURIComponent(id)}`, {
+      const res = await fetch(`${TABLON_ENDPOINT}?id=${encodeURIComponent(id)}`, {
         method: 'DELETE',
-        headers
+        headers: {
+          'Authorization': 'Bearer ' + token
+        }
       });
-      if (!res.ok && res.status === 405) {
-        res = await fetch(TABLON_ENDPOINT, {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({ action: 'delete', id })
-        });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        estado.textContent = `⚠️ ${data.error || 'No se pudo borrar en el servidor.'}`;
+        return;
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       cartelesActuales = cartelesActuales.filter(c => String(c.id) !== String(id));
       const ocultos = new Set(leerJSONStorage(CLAVE_OCULTOS, []));
       ocultos.delete(String(id));
       guardarJSONStorage(CLAVE_OCULTOS, Array.from(ocultos));
       pintarCarteles();
-      estado.textContent = '🗑 Cartel eliminado del tablón.';
+      estado.textContent = '🗑 Cartel eliminado del tablón para toda la comunidad.';
     } catch (err) {
-      const ocultos = new Set(leerJSONStorage(CLAVE_OCULTOS, []));
-      ocultos.add(String(id));
-      guardarJSONStorage(CLAVE_OCULTOS, Array.from(ocultos));
-      pintarCarteles();
-      estado.textContent = '⚠️ No se pudo borrar en el servidor; se ha ocultado en este navegador.';
+      estado.textContent = '⚠️ Error de conexión al intentar borrar el cartel.';
     }
   }
 
@@ -1129,43 +1127,45 @@ cargarMiscelaneas();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const token = obtenerTokenSesionActual();
+    if (!token) {
+      estado.textContent = '⚠️ Debes iniciar sesión en tu perfil para clavar un cartel visible para toda la comunidad.';
+      return;
+    }
+
     const nuevoCartel = {
-      id: 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
       tipo: document.getElementById('cartelTipo').value,
       sistema: document.getElementById('cartelSistema').value.trim(),
       titulo: document.getElementById('cartelTitulo').value.trim(),
       modalidad: document.getElementById('cartelModalidad').value.trim(),
       desc: document.getElementById('cartelDesc').value.trim(),
-      contacto: document.getElementById('cartelContacto').value.trim(),
-      fecha: 'Hoy',
-      _local: true
+      contacto: document.getElementById('cartelContacto').value.trim()
     };
 
-    estado.textContent = 'Clavando pergamino...';
-    const token = obtenerTokenSesionActual();
+    estado.textContent = 'Clavando pergamino en el tablón...';
 
     try {
       const res = await fetch(TABLON_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(token ? { 'Authorization': 'Bearer ' + token } : {})
+          'Authorization': 'Bearer ' + token
         },
         body: JSON.stringify(nuevoCartel)
       });
-      if (!res.ok) throw new Error('Guardado local');
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        estado.textContent = `⚠️ ${data.error || 'No se pudo publicar el cartel.'}`;
+        return;
+      }
+
       await cargarCarteles();
       estado.textContent = '✅ ¡Cartel clavado en el tablón para toda la comunidad!';
+      form.reset();
     } catch (_) {
-      const locales = leerJSONStorage(CLAVE_LOCALES, []);
-      locales.unshift(nuevoCartel);
-      guardarJSONStorage(CLAVE_LOCALES, locales);
-      cartelesActuales.unshift(nuevoCartel);
-      pintarCarteles();
-      estado.textContent = '✅ ¡Cartel clavado en el tablón!';
+      estado.textContent = '⚠️ Error de conexión con el servidor. Inténtalo de nuevo en un momento.';
     }
-
-    form.reset();
   });
 
   cargarCarteles();
