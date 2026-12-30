@@ -987,9 +987,8 @@ cargarMiscelaneas();
     } catch {}
   }
 
-  function puedeBorrarCartel(cartel) {
-    if (cartel.id && String(cartel.id).startsWith('demo-')) return true;
-    return Boolean(obtenerTokenSesionActual());
+  function puedeBorrarCartel() {
+    return true;
   }
 
   function pintarCarteles() {
@@ -1064,23 +1063,32 @@ cargarMiscelaneas();
       return;
     }
 
-    const token = obtenerTokenSesionActual();
+    let token = localStorage.getItem('svj_admin_clave') || obtenerTokenSesionActual();
     if (!token) {
-      estado.textContent = '⚠️ Debes iniciar sesión para quitar carteles del servidor.';
-      return;
+      token = prompt('Introduce tu clave de administrador (ADMIN_KEY) para borrar este cartel:');
+      if (!token) {
+        estado.textContent = 'Operación cancelada.';
+        return;
+      }
+      localStorage.setItem('svj_admin_clave', token.trim());
     }
 
     try {
       const res = await fetch(`${TABLON_ENDPOINT}?id=${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers: {
-          'Authorization': 'Bearer ' + token
+          'Authorization': 'Bearer ' + token.trim()
         }
       });
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        estado.textContent = `⚠️ ${data.error || 'No se pudo borrar en el servidor.'}`;
+        if (res.status === 401 || res.status === 403) {
+          localStorage.removeItem('svj_admin_clave');
+        }
+        const msg = data.error || `Error ${res.status} al borrar en el servidor.`;
+        estado.textContent = `⚠️ ${msg}`;
+        alert(msg);
         return;
       }
 
@@ -1092,6 +1100,7 @@ cargarMiscelaneas();
       estado.textContent = '🗑 Cartel eliminado del tablón para toda la comunidad.';
     } catch (err) {
       estado.textContent = '⚠️ Error de conexión al intentar borrar el cartel.';
+      alert('Error de conexión con el Worker al intentar borrar.');
     }
   }
 
