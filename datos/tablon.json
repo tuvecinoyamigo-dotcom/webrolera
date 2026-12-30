@@ -1,6 +1,19 @@
 {
   "carteles": [
     {
+      "id": "1798622962344-7m6wh",
+      "tipo": "master",
+      "autorId": "anonimo",
+      "autorNombre": "TORRMASTER",
+      "sistema": "La Llamada de Cthulhu",
+      "titulo": "Grupo de Detectives",
+      "modalidad": "Presencial - Viernes cualquiera - 22:00",
+      "desc": "Somos un grupo de 3 Detectives que buscamos un master que nos dirija en presencial una campaña corta o aventura de La Llamada de Cthulhu. Nuestro Local se encuentra en la C/Recuerdos 2 41020 SEVILLA ESTE. Gracias.",
+      "contacto": "TORRMASTER",
+      "fecha": "30 dic",
+      "creadoEn": 1798622962344
+    },
+    {
       "id": "1798574285653-sr7uh",
       "tipo": "jugadores",
       "autorId": "anonimo",
