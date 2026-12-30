@@ -1,6 +1,19 @@
 {
   "carteles": [
     {
+      "id": "1798623440468-qdliv",
+      "tipo": "master",
+      "autorId": "anonimo",
+      "autorNombre": "torrmaster",
+      "sistema": "Charla Amena a la Par de Interesante",
+      "titulo": "Celebrando el Año nuevo 2027",
+      "modalidad": "Discord - Cueva del Rol - 00:01 1 de ENERO",
+      "desc": "Hola amigos del canal, os emplazo para tener una charla amena a la par de interesante, dentro de lo posible. Con el fín de celebrar el nuevo año que se nos presenta. \n1º Punto a Tratar: Partidas que queremos Dirigir o Jugar este año 2027.",
+      "contacto": "torrmaster",
+      "fecha": "30 dic",
+      "creadoEn": 1798623440468
+    },
+    {
       "id": "1798622962344-7m6wh",
       "tipo": "master",
       "autorId": "anonimo",
