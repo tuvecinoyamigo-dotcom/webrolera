@@ -1,5 +1,5 @@
 {
-  "actualizado": "30/12/2026, 8:00:19",
+  "actualizado": "31/12/2026, 22:30:40",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-30T05:20:24Z",
+      "lastUpdated": "2026-12-31T20:20:25Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -87,7 +87,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-30T05:20:24Z",
+      "lastUpdated": "2026-12-31T20:20:25Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -148,7 +148,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-30T05:20:24Z",
+      "lastUpdated": "2026-12-31T20:20:25Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -207,7 +207,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-30T05:20:24Z",
+      "lastUpdated": "2026-12-31T20:20:25Z",
       "homeTeam": {
         "id": 80,
         "name": "RCD Espanyol de Barcelona",
@@ -249,19 +249,19 @@
     ],
     "fechaSorteo": "2026-12-25"
   },
-  "santoral": "San Félix",
+  "santoral": "San Silvestre",
   "santoralObj": {
-    "texto": "San Félix",
-    "fecha": "2026-12-30"
+    "texto": "San Silvestre",
+    "fecha": "2026-12-31"
   },
-  "fraseMotivadora": "\"Good actions are a guard against the blows of adversity.\" — Abu Bakr (R.A)",
+  "fraseMotivadora": "\"The Quality, Not The Longevity, Of One'S Life Is What Is Important.\" — Martin Luther King, Jr.",
   "fraseMotivadoraObj": {
-    "texto": "\"Good actions are a guard against the blows of adversity.\" — Abu Bakr (R.A)",
-    "fecha": "2026-12-30"
+    "texto": "\"The Quality, Not The Longevity, Of One'S Life Is What Is Important.\" — Martin Luther King, Jr.",
+    "fecha": "2026-12-31"
   },
-  "chisteDia": "¿Qué le dice un .GIF a un .JPEG? — Anímate viejo.",
+  "chisteDia": "Sólo hay 10 tipos de personas en este mundo, las que entienden binario y las que no.",
   "chisteDiaObj": {
-    "texto": "¿Qué le dice un .GIF a un .JPEG? — Anímate viejo.",
-    "fecha": "2026-12-30"
+    "texto": "Sólo hay 10 tipos de personas en este mundo, las que entienden binario y las que no.",
+    "fecha": "2026-12-31"
   }
 }
