@@ -1,5 +1,5 @@
 {
-  "actualizado": "1/1/2027, 21:15:43",
+  "actualizado": "2/1/2027, 8:00:20",
   "sevilla": [
     {
       "area": {
@@ -28,7 +28,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2027-01-01T20:20:31Z",
+      "lastUpdated": "2027-01-02T05:20:29Z",
       "homeTeam": {
         "id": 94,
         "name": "Villarreal CF",
@@ -87,7 +87,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2027-01-01T20:20:31Z",
+      "lastUpdated": "2027-01-02T05:20:29Z",
       "homeTeam": {
         "id": 559,
         "name": "Sevilla FC",
@@ -148,7 +148,7 @@
       "matchday": 18,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-31T00:20:27Z",
+      "lastUpdated": "2027-01-02T05:20:29Z",
       "homeTeam": {
         "id": 90,
         "name": "Real Betis Balompié",
@@ -207,7 +207,7 @@
       "matchday": 19,
       "stage": "REGULAR_SEASON",
       "group": null,
-      "lastUpdated": "2026-12-31T00:20:27Z",
+      "lastUpdated": "2027-01-02T05:20:29Z",
       "homeTeam": {
         "id": 80,
         "name": "RCD Espanyol de Barcelona",
@@ -241,27 +241,27 @@
     }
   ],
   "cuponazo": {
-    "numero": "98577",
-    "serie": "045",
+    "numero": "93198",
+    "serie": "128",
     "reintegros": [
       "2",
       "6"
     ],
     "fechaSorteo": "2027-01-01"
   },
-  "santoral": "San Basilio",
+  "santoral": "San Basilio Magno",
   "santoralObj": {
-    "texto": "San Basilio",
-    "fecha": "2027-01-01"
+    "texto": "San Basilio Magno",
+    "fecha": "2027-01-02"
   },
-  "fraseMotivadora": "\"That's how you came here, like a star without a name. Move across the night sky with those anonymous lights.\" — Rumi",
+  "fraseMotivadora": "\"Fanatics Are Picturesque, Mankind Would Rather See Gestures Than Listen To Reasons.\" — Friedrich Nietzsche",
   "fraseMotivadoraObj": {
-    "texto": "\"That's how you came here, like a star without a name. Move across the night sky with those anonymous lights.\" — Rumi",
-    "fecha": "2027-01-01"
+    "texto": "\"Fanatics Are Picturesque, Mankind Would Rather See Gestures Than Listen To Reasons.\" — Friedrich Nietzsche",
+    "fecha": "2027-01-02"
   },
-  "chisteDia": "¿Qué le dice un .GIF a un .JPEG? — Anímate viejo.",
+  "chisteDia": "No te despedirán del trabajo, si nunca comentas tu código y además eres el único que sabe cómo funciona",
   "chisteDiaObj": {
-    "texto": "¿Qué le dice un .GIF a un .JPEG? — Anímate viejo.",
-    "fecha": "2027-01-01"
+    "texto": "No te despedirán del trabajo, si nunca comentas tu código y además eres el único que sabe cómo funciona",
+    "fecha": "2027-01-02"
   }
 }
